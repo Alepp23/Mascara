@@ -4,140 +4,389 @@
   const paper = panel.querySelector("canvas");
   const context = paper.getContext("2d");
   const texture = document.createElement("canvas");
-  texture.width = texture.height = 512;
+  const paint = document.createElement("canvas");
+  const regions = document.createElement("canvas");
+  const strokeLayer = document.createElement("canvas");
+  const strokeBase = document.createElement("canvas");
+  for (const canvas of [texture, paint, regions, strokeLayer, strokeBase]) canvas.width = canvas.height = 512;
   const ctx = texture.getContext("2d");
-  const strokes = [];
+  const paintContext = paint.getContext("2d", { willReadFrequently: true });
+  const regionContext = regions.getContext("2d", { willReadFrequently: true });
+  const strokeContext = strokeLayer.getContext("2d");
+  const baseContext = strokeBase.getContext("2d");
+  const outline = new Path2D("M 256 20 C 138 14 72 100 72 220 C 76 357 141 459 256 483 C 371 459 436 357 440 220 C 440 100 374 14 256 20 Z");
+  const undo = [];
+  const redo = [];
+  const hint = panel.querySelector(".creator-hint");
+  let tool = "pen";
   let stroke;
   let pending;
-  const outline = new Path2D("M 256 20 C 138 14 72 100 72 220 C 76 357 141 459 256 483 C 371 459 436 357 440 220 C 440 100 374 14 256 20 Z");
+  let eye;
+  let mouth;
 
-  function value(name) { return panel.querySelector(`[name="${name}"]`).value; }
+  function value(name) { return panel.querySelector('[name="' + name + '"]').value; }
+  function number(name) { return Number(value(name)); }
 
-  function refresh() {
-    pending = undefined;
-    ctx.clearRect(0, 0, 512, 512);
-    ctx.fillStyle = value("base");
-    ctx.fillRect(0, 0, 512, 512);
-    ctx.save();
+  function updateHistory() {
+    panel.querySelector('[data-action="undo"]').disabled = !undo.length || Boolean(stroke);
+    panel.querySelector('[data-action="redo"]').disabled = !redo.length || Boolean(stroke);
+    panel.querySelector('[data-action="clear"]').disabled = !undo.length || Boolean(stroke);
+  }
+
+  function remember() {
+    undo.push(paintContext.getImageData(0, 0, 512, 512));
+    if (undo.length > 24) undo.shift();
+    redo.length = 0;
+    updateHistory();
+  }
+
+  function makeEye() {
+    const shape = new Path2D();
+    switch (value("eyes")) {
+      case "angular":
+        shape.moveTo(-40, -8); shape.lineTo(8, -18); shape.lineTo(42, 5); shape.lineTo(-4, 17); shape.closePath();
+        break;
+      case "round":
+        shape.ellipse(0, 0, 37, 19, -0.06, 0, Math.PI * 2);
+        break;
+      case "cat":
+        shape.moveTo(-43, -19); shape.quadraticCurveTo(-3, -8, 40, 0);
+        shape.quadraticCurveTo(5, 26, -27, 9); shape.closePath();
+        break;
+      case "diamond":
+        shape.moveTo(-42, 0); shape.lineTo(0, -22); shape.lineTo(42, 0); shape.lineTo(0, 22); shape.closePath();
+        break;
+      default:
+        shape.moveTo(-39, -1); shape.bezierCurveTo(-21, -22, 21, -20, 39, 0);
+        shape.bezierCurveTo(22, 22, -24, 20, -39, 5); shape.closePath();
+    }
+    const transform = new DOMMatrix()
+      .translate(169 - number("eye-spacing"), 205)
+      .rotate(number("eye-tilt"))
+      .scale(number("eye-width") / 100, number("eye-height") / 100);
+    const result = new Path2D();
+    result.addPath(shape, transform);
+    result.addPath(shape, new DOMMatrix([-1, 0, 0, 1, 512, 0]).multiply(transform));
+    return result;
+  }
+
+  function makeMouth() {
+    const shape = new Path2D();
+    if (value("mouth-shape") === "angular") {
+      shape.moveTo(-68, -25); shape.lineTo(68, -25); shape.lineTo(58, 29);
+      shape.quadraticCurveTo(0, 52, -58, 29); shape.closePath();
+    } else {
+      shape.ellipse(0, 0, value("mouth-shape") === "round" ? 45 : 71, 38, 0, 0, Math.PI * 2);
+    }
+    const result = new Path2D();
+    result.addPath(shape, new DOMMatrix().translate(256, 365).scale(number("mouth-width") / 100, number("mouth-height") / 100));
+    return result;
+  }
+
+  function drawEmblem(target) {
+    target.save();
+    target.translate(256 + number("emblem-x"), number("emblem-y"));
+    target.rotate(number("emblem-angle") * Math.PI / 180);
+    target.scale(number("emblem-size") / 100, number("emblem-size") / 100);
+    target.fillStyle = value("symbol");
+    const symbol = new Path2D();
+    switch (value("emblem")) {
+      case "star":
+        for (let i = 0; i < 10; i++) {
+          const angle = i * Math.PI / 5 - Math.PI / 2;
+          const radius = i % 2 ? 19 : 44;
+          symbol.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
+        }
+        symbol.closePath();
+        break;
+      case "bolt":
+        symbol.addPath(new Path2D("M 5 -48 L -32 9 L -7 8 L -15 53 L 35 -13 L 7 -11 L 24 -48 Z"));
+        break;
+      case "cross":
+        symbol.rect(-12, -44, 24, 88); symbol.rect(-36, -21, 72, 22);
+        break;
+      case "flame":
+        symbol.addPath(new Path2D("M 0 45 C -55 31 -37 -5 -13 -21 Q -5 -32 -10 -52 C 35 -28 13 -5 31 -20 C 65 27 30 48 0 45 Z"));
+        break;
+      case "diamond":
+        symbol.addPath(new Path2D("M 0 -45 L 34 0 L 0 45 L -34 0 Z"));
+        break;
+      case "crown":
+        symbol.addPath(new Path2D("M -45 -26 L -20 -9 L 0 -39 L 20 -9 L 45 -26 L 33 30 L -33 30 Z"));
+        break;
+      case "heart":
+        symbol.addPath(new Path2D("M 0 37 C -90 -12 -26 -66 0 -29 C 26 -66 90 -12 0 37 Z"));
+        break;
+    }
+    target.fill(symbol);
+    target.restore();
+  }
+
+  function cutOpenings(target) {
+    target.save();
+    target.globalCompositeOperation = "destination-out";
+    target.fillStyle = "#000";
+    target.fill(eye);
+    if (value("coverage") === "mouth") target.fill(mouth);
+    if (value("coverage") === "half") target.fillRect(0, number("cutoff"), 512, 512);
+    if (value("coverage") === "domino") {
+      target.fillRect(0, 0, 512, 162);
+      target.fillRect(0, 263, 512, 249);
+    }
+    target.restore();
+  }
+
+  function drawDetails(target) {
+    target.lineJoin = "round";
+    target.lineWidth = number("eye-trim");
+    target.strokeStyle = value("trim");
+    if (target.lineWidth > 0 && number("eye-trim") > 0) {
+      target.stroke(eye);
+      if (value("coverage") === "mouth") target.stroke(mouth);
+    }
+    drawEmblem(target);
+  }
+
+  function fabric() {
     const material = value("material");
+    const strength = number("finish") / 100;
+    if (material === "matte") return;
+    ctx.save();
     const shine = ctx.createLinearGradient(80, 0, 410, 512);
     shine.addColorStop(0, "#00000065");
     shine.addColorStop(0.38, value("surface"));
     shine.addColorStop(0.54, "#00000020");
     shine.addColorStop(0.75, value("surface"));
     shine.addColorStop(1, "#00000090");
-    ctx.globalAlpha = material === "metallic" ? 0.68 : material === "satin" ? 0.28 : 0.12;
+    const intensity = { metallic: 1.15, satin: 0.52, leather: 0.25, mesh: 0.22, carbon: 0.38 };
+    ctx.globalAlpha = Math.min(1, strength * intensity[material]);
     ctx.fillStyle = shine;
     ctx.fillRect(0, 0, 512, 512);
-    ctx.globalAlpha = 0.27;
+    ctx.globalAlpha = strength * 0.5;
     ctx.fillStyle = value("surface");
-    if (material === "mesh") {
-      for (let y = 0; y < 512; y += 6) for (let x = 0; x < 512; x += 6) ctx.fillRect(x, y, 2, 2);
-    } else if (material === "leather") {
-      for (let y = 0; y < 512; y += 5) for (let x = 0; x < 512; x += 7) ctx.fillRect(x + (y % 3), y, 1, 2);
-    } else {
-      for (let y = 0; y < 512; y += 3) ctx.fillRect(0, y, 512, 0.5);
-    }
-    ctx.restore();
-
-    const eyeShape = value("eyes");
-    const eye = new Path2D();
-    if (eyeShape === "angular") {
-      eye.moveTo(126, 197); eye.lineTo(177, 187); eye.lineTo(210, 210); eye.lineTo(164, 220); eye.closePath();
-    } else if (eyeShape === "round") {
-      eye.ellipse(169, 205, 37, 19, -0.06, 0, Math.PI * 2);
-    } else {
-      eye.moveTo(130, 204); eye.bezierCurveTo(148, 183, 190, 185, 208, 205);
-      eye.bezierCurveTo(191, 227, 145, 225, 130, 210); eye.closePath();
-    }
-    const mouth = new Path2D();
-    mouth.ellipse(256, 365, 71, 38, 0, 0, Math.PI * 2);
-
-    ctx.lineJoin = "round";
-    ctx.lineWidth = 16;
-    ctx.strokeStyle = value("trim");
-    ctx.stroke(eye);
-    ctx.save(); ctx.translate(512, 0); ctx.scale(-1, 1); ctx.stroke(eye); ctx.restore();
-    if (value("coverage") === "mouth") ctx.stroke(mouth);
-
-    ctx.save();
-    ctx.translate(256, 113);
-    ctx.fillStyle = value("symbol");
-    const emblem = value("emblem");
-    ctx.beginPath();
-    if (emblem === "star") {
-      for (let i = 0; i < 10; i++) {
-        const angle = i * Math.PI / 5 - Math.PI / 2;
-        const radius = i % 2 ? 19 : 44;
-        ctx.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
+    const spacing = number("texture-scale");
+    for (let y = 0; y < 512; y += spacing) {
+      if (material === "satin" || material === "metallic") {
+        ctx.fillRect(0, y, 512, 0.5);
+        continue;
       }
-      ctx.closePath(); ctx.fill();
-    } else if (emblem === "bolt") {
-      ctx.fill(new Path2D("M 5 -48 L -32 9 L -7 8 L -15 53 L 35 -13 L 7 -11 L 24 -48 Z"));
-    } else if (emblem === "cross") {
-      ctx.fillRect(-12, -44, 24, 88); ctx.fillRect(-36, -21, 72, 22);
+      for (let x = 0; x < 512; x += spacing) {
+        if (material === "carbon") ctx.fillRect(x + (y % (spacing * 2) ? spacing / 2 : 0), y, spacing * 0.64, spacing * 0.38);
+        else ctx.fillRect(x + (material === "leather" ? y % 3 : 0), y, material === "mesh" ? 2 : 1, 2);
+      }
     }
     ctx.restore();
+  }
 
-    ctx.lineCap = ctx.lineJoin = "round";
-    for (const line of strokes) {
-      ctx.strokeStyle = line.color;
-      ctx.fillStyle = line.color;
-      ctx.lineWidth = line.size;
-      const [first, ...rest] = line.points;
-      ctx.beginPath();
-      ctx.moveTo(first.x, first.y);
-      for (const point of rest) ctx.lineTo(point.x, point.y);
-      if (!rest.length) {
-        ctx.arc(first.x, first.y, line.size / 2, 0, Math.PI * 2);
-        ctx.fill();
-      } else ctx.stroke();
+  function refresh() {
+    pending = undefined;
+    for (const name of ["mouth-shape", "mouth-width", "mouth-height"]) {
+      panel.querySelector('[name="' + name + '"]').closest("label").hidden = value("coverage") !== "mouth";
     }
+    panel.querySelector('[name="cutoff"]').closest("label").hidden = value("coverage") !== "half";
+    eye = makeEye();
+    mouth = makeMouth();
+    ctx.clearRect(0, 0, 512, 512);
+    ctx.fillStyle = value("base");
+    ctx.fillRect(0, 0, 512, 512);
+    fabric();
+    drawDetails(ctx);
+    ctx.drawImage(paint, 0, 0);
+    cutOpenings(ctx);
 
-    // Cutouts are applied last so paint never obscures the wearer's eyes or mouth.
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.fillStyle = "#000";
-    ctx.fill(eye);
-    ctx.save(); ctx.translate(512, 0); ctx.scale(-1, 1); ctx.fill(eye); ctx.restore();
-    if (value("coverage") === "mouth") ctx.fill(mouth);
-    if (value("coverage") === "half") ctx.fillRect(0, 290, 512, 222);
-    ctx.globalCompositeOperation = "source-over";
+    // The fill map omits fabric grain and lighting so a bucket reaches the whole section.
+    regionContext.clearRect(0, 0, 512, 512);
+    regionContext.fillStyle = value("base");
+    regionContext.fillRect(0, 0, 512, 512);
+    drawDetails(regionContext);
+    regionContext.drawImage(paint, 0, 0);
+    cutOpenings(regionContext);
+    regionContext.save();
+    regionContext.globalCompositeOperation = "destination-in";
+    regionContext.fill(outline);
+    regionContext.restore();
 
     context.clearRect(0, 0, 512, 512);
     context.save();
     context.clip(outline);
     context.drawImage(texture, 0, 0);
     context.restore();
-    context.strokeStyle = "#ffffff55";
-    context.lineWidth = 2;
+    context.strokeStyle = "#b8becb";
+    context.lineWidth = 1.5;
     context.stroke(outline);
     studio.dispatchEvent(new CustomEvent("mask-design-change", { detail: { canvas: texture } }));
-    panel.querySelector('[data-action="undo"]').disabled = strokes.length === 0;
-    panel.querySelector('[data-action="clear"]').disabled = strokes.length === 0;
+    updateHistory();
   }
 
   function schedule() { pending ??= requestAnimationFrame(refresh); }
+
+  function fillArea(at) {
+    if (pending !== undefined) cancelAnimationFrame(pending);
+    refresh();
+    const x = Math.max(0, Math.min(511, Math.floor(at.x)));
+    const y = Math.max(0, Math.min(511, Math.floor(at.y)));
+    const image = regionContext.getImageData(0, 0, 512, 512);
+    const pixels = image.data;
+    const seed = y * 512 + x;
+    if (pixels[seed * 4 + 3] < 128) return;
+    const target = pixels.slice(seed * 4, seed * 4 + 3);
+    const color = value("brush").match(/[a-f\d]{2}/gi).map(hex => parseInt(hex, 16));
+    const alpha = number("opacity") / 100;
+    const tolerance = number("tolerance");
+    const queue = new Uint32Array(512 * 512);
+    const visited = new Uint8Array(512 * 512);
+    const artwork = paintContext.getImageData(0, 0, 512, 512);
+    const output = artwork.data;
+    let head = 0;
+    let tail = 1;
+    queue[0] = seed;
+    visited[seed] = 1;
+    remember();
+
+    while (head < tail) {
+      const index = queue[head++];
+      const offset = index * 4;
+      if (pixels[offset + 3] < 128 ||
+        Math.max(Math.abs(pixels[offset] - target[0]), Math.abs(pixels[offset + 1] - target[1]), Math.abs(pixels[offset + 2] - target[2])) > tolerance) continue;
+      const oldAlpha = output[offset + 3] / 255;
+      const combined = alpha + oldAlpha * (1 - alpha);
+      for (let channel = 0; channel < 3; channel++) {
+        output[offset + channel] = (color[channel] * alpha + output[offset + channel] * oldAlpha * (1 - alpha)) / combined;
+      }
+      output[offset + 3] = combined * 255;
+      const neighbors = [];
+      if (index % 512 > 0) neighbors.push(index - 1);
+      if (index % 512 < 511) neighbors.push(index + 1);
+      if (index >= 512) neighbors.push(index - 512);
+      if (index < 512 * 511) neighbors.push(index + 512);
+      for (const neighbor of neighbors) {
+        if (visited[neighbor]) continue;
+        visited[neighbor] = 1;
+        queue[tail++] = neighbor;
+      }
+    }
+    paintContext.putImageData(artwork, 0, 0);
+    hint.textContent = "Area filled. Undo brings back the previous color.";
+    schedule();
+  }
+
+  function dab(at, settings) {
+    strokeContext.save();
+    strokeContext.fillStyle = settings.color;
+    if (settings.tool === "airbrush") {
+      const radius = settings.size / 2;
+      const fade = strokeContext.createRadialGradient(at.x, at.y, 0, at.x, at.y, radius);
+      fade.addColorStop(0, settings.color + "45");
+      fade.addColorStop(1, settings.color + "00");
+      strokeContext.fillStyle = fade;
+    }
+    strokeContext.beginPath();
+    if (settings.tool === "marker") {
+      strokeContext.translate(at.x, at.y);
+      strokeContext.rotate(-Math.PI / 6);
+      strokeContext.rect(-settings.size / 2, -settings.size / 5, settings.size, settings.size / 2.5);
+    } else {
+      strokeContext.arc(at.x, at.y, settings.size / 2, 0, Math.PI * 2);
+    }
+    strokeContext.fill();
+    strokeContext.restore();
+  }
+
+  function compositeStroke() {
+    paintContext.clearRect(0, 0, 512, 512);
+    paintContext.drawImage(strokeBase, 0, 0);
+    paintContext.save();
+    paintContext.globalAlpha = stroke.opacity;
+    paintContext.globalCompositeOperation = stroke.tool === "eraser" ? "destination-out" : "source-over";
+    paintContext.drawImage(strokeLayer, 0, 0);
+    paintContext.restore();
+    schedule();
+  }
+
+  function drawTo(at) {
+    const distance = Math.hypot(at.x - stroke.last.x, at.y - stroke.last.y);
+    const spacing = stroke.tool === "marker" ? 0.65 : Math.max(0.7, stroke.size / 9);
+    const steps = Math.max(1, Math.ceil(distance / spacing));
+    for (let step = 1; step <= steps; step++) {
+      const progress = step / steps;
+      dab({ x: stroke.last.x + (at.x - stroke.last.x) * progress, y: stroke.last.y + (at.y - stroke.last.y) * progress }, stroke);
+    }
+    stroke.last = at;
+  }
+
   function point(event) {
     const bounds = paper.getBoundingClientRect();
     return { x: (event.clientX - bounds.left) * 512 / bounds.width, y: (event.clientY - bounds.top) * 512 / bounds.height };
   }
-  paper.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0 || stroke) return;
-    paper.setPointerCapture(event.pointerId);
-    stroke = { color: value("brush"), size: Number(value("size")), points: [point(event)], pointer: event.pointerId };
-    strokes.push(stroke);
-    schedule();
-  });
-  paper.addEventListener("pointermove", (event) => {
+
+  function finishStroke(event) {
     if (!stroke || event.pointerId !== stroke.pointer) return;
-    stroke.points.push(point(event));
+    stroke = undefined;
+    if (paper.hasPointerCapture(event.pointerId)) paper.releasePointerCapture(event.pointerId);
+    updateHistory();
+  }
+
+  paper.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || stroke) return;
+    const at = point(event);
+    if (!context.isPointInPath(outline, at.x, at.y)) return;
+    if (tool === "fill") { fillArea(at); return; }
+    remember();
+    baseContext.clearRect(0, 0, 512, 512);
+    baseContext.drawImage(paint, 0, 0);
+    strokeContext.clearRect(0, 0, 512, 512);
+    paper.setPointerCapture(event.pointerId);
+    stroke = { tool, color: value("brush"), size: number("size"), opacity: number("opacity") / 100, last: at, pointer: event.pointerId };
+    dab(at, stroke);
+    updateHistory();
+    compositeStroke();
+  });
+  paper.addEventListener("pointermove", event => {
+    if (!stroke || event.pointerId !== stroke.pointer) return;
+    const samples = event.getCoalescedEvents?.();
+    for (const sample of samples?.length ? samples : [event]) drawTo(point(sample));
+    compositeStroke();
+  });
+  for (const event of ["pointerup", "pointercancel", "lostpointercapture"]) paper.addEventListener(event, finishStroke);
+
+  panel.querySelectorAll("[data-tool]").forEach(button => button.addEventListener("click", () => {
+    tool = button.dataset.tool;
+    panel.querySelectorAll("[data-tool]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    paper.dataset.tool = tool;
+    panel.querySelector('[name="tolerance"]').closest("label").hidden = tool !== "fill";
+    panel.querySelector('[name="size"]').closest("label").hidden = tool === "fill";
+    hint.textContent = tool === "fill" ? "Click inside a closed outline to fill that area with the paint color." :
+      tool === "eraser" ? "Erase painted areas to reveal the mask underneath." : "Draw an outline, then choose Fill to color the enclosed area.";
+  }));
+  panel.querySelectorAll("[data-color]").forEach(button => button.addEventListener("click", () => {
+    panel.querySelector('[name="brush"]').value = button.dataset.color;
+    panel.querySelectorAll("[data-color]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+  }));
+  panel.addEventListener("input", event => {
+    const control = event.target;
+    if (control.type === "range") control.previousElementSibling.querySelector("output").textContent = control.value + control.dataset.unit;
+    if (control.name === "brush") {
+      panel.querySelectorAll("[data-color]").forEach(item => item.setAttribute("aria-pressed", String(item.dataset.color === control.value)));
+    }
     schedule();
   });
-  paper.addEventListener("lostpointercapture", () => { stroke = undefined; });
-  paper.addEventListener("pointerup", () => { stroke = undefined; });
-  paper.addEventListener("pointercancel", () => { stroke = undefined; });
-  panel.addEventListener("input", schedule);
-  panel.querySelector('[data-action="undo"]').addEventListener("click", () => { strokes.pop(); schedule(); });
-  panel.querySelector('[data-action="clear"]').addEventListener("click", () => { strokes.length = 0; schedule(); });
+  panel.querySelector('[data-action="undo"]').addEventListener("click", () => {
+    if (!undo.length || stroke) return;
+    redo.push(paintContext.getImageData(0, 0, 512, 512));
+    paintContext.putImageData(undo.pop(), 0, 0);
+    schedule();
+  });
+  panel.querySelector('[data-action="redo"]').addEventListener("click", () => {
+    if (!redo.length || stroke) return;
+    undo.push(paintContext.getImageData(0, 0, 512, 512));
+    paintContext.putImageData(redo.pop(), 0, 0);
+    schedule();
+  });
+  panel.querySelector('[data-action="clear"]').addEventListener("click", () => {
+    remember();
+    paintContext.clearRect(0, 0, 512, 512);
+    schedule();
+  });
+  panel.querySelector('[name="tolerance"]').closest("label").hidden = true;
   refresh();
 })();
