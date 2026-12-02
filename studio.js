@@ -3,6 +3,8 @@
   const shell = studio.querySelector(".studio-shell");
   const stage = studio.querySelector(".studio-stage");
   const picker = studio.querySelector(".studio-picker");
+  const creator = studio.querySelector(".mask-creator");
+  const modeButtons = studio.querySelectorAll(".studio-mode");
   const video = studio.querySelector(".studio-video");
   const canvas = studio.querySelector(".studio-render");
   const fallback = studio.querySelector(".studio-fallback");
@@ -30,6 +32,8 @@
   let yaw = -0.20;
   let pitch = 0;
   let mask = picker.querySelector(":checked").value;
+  let creating = false;
+  let customTexture;
 
   function writeStatus(message) {
     if (status.textContent !== message) status.textContent = message;
@@ -210,6 +214,7 @@
   }
 
   function selectMask(radio) {
+    if (!radio.matches('input[name="studio-mask"]')) return;
     mask = radio.value;
     const option = radio.closest("label");
     title.textContent = option.querySelector("span").textContent;
@@ -222,6 +227,7 @@
     try {
       renderer = createStudioRenderer(canvas);
       renderer?.select(mask);
+      if (creating && customTexture) renderer?.updateCustom(customTexture);
     } catch (error) {
       console.warn("The 3D preview is unavailable", error);
       renderer = null;
@@ -261,6 +267,39 @@
   }
 
   picker.disabled = false;
+  modeButtons.forEach((tab, index) => {
+    tab.tabIndex = index === 0 ? 0 : -1;
+    tab.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === "Home" ? 0 : event.key === "End" ? modeButtons.length - 1 : (index + 1) % modeButtons.length;
+      modeButtons[next].focus();
+      modeButtons[next].click();
+    });
+  });
+  modeButtons.forEach((tab) => tab.addEventListener("click", () => {
+    creating = tab.dataset.mode === "create";
+    modeButtons.forEach((item) => {
+      item.setAttribute("aria-selected", String(item === tab));
+      item.tabIndex = item === tab ? 0 : -1;
+    });
+    picker.hidden = creating;
+    creator.hidden = !creating;
+    if (creating) {
+      title.textContent = "Your mask";
+      if (customTexture) renderer?.updateCustom(customTexture);
+    } else {
+      selectMask(picker.querySelector(":checked"));
+    }
+    scheduleFrame();
+  }));
+  studio.addEventListener("mask-design-change", (event) => {
+    customTexture = event.detail.canvas;
+    if (creating) {
+      renderer?.updateCustom(customTexture);
+      scheduleFrame();
+    }
+  });
   picker.addEventListener("change", (event) => selectMask(event.target));
   button.addEventListener("click", () => {
     if (session) stopCamera();

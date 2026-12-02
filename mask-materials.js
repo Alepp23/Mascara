@@ -53,6 +53,74 @@ function paintStudioMask(mask) {
   let mouth = lipHole;
 
   switch (mask) {
+    case "santo":
+      fabric("#e4e4e7", "#656b75");
+      bothSides(() => {
+        panel(eyeHole, null, silver, 30);
+        panel("M 476 52 Q 282 84 206 312 Q 146 527 321 775", null, "#d9dfe780", 5);
+      });
+      panel(lipHole, null, silver, 30);
+      panel("M 493 394 L 493 601", null, "#e1e3e8", 5);
+      break;
+
+    case "sin-cara":
+      fabric("#1971c3", "#061b5a");
+      bothSides(() => {
+        panel("M 235 117 L 377 293 L 448 238 L 464 341 L 497 396 L 441 534 L 394 572 L 371 485 L 228 474 L 174 400 L 196 281 Z", silver, "#07316c", 11);
+        panel("M 232 145 L 295 298 L 237 372 L 214 304 Z", pearl);
+        panel("M 216 511 L 314 571 L 396 539 L 421 645 L 374 771 L 294 717 L 317 632 L 232 590 Z", silver, "#0e417c", 10);
+        panel("M 429 664 L 467 720 L 447 863 L 358 839 Z", gold, "#17386b", 8);
+      });
+      panel("M 500 210 L 558 293 L 500 376 L 442 293 Z", silver, "#122f64", 9);
+      panel("M 500 251 L 525 293 L 500 336 L 475 293 Z", gold);
+      break;
+
+    case "dominik":
+      fabric("#f2efe8", "#7c7b8b");
+      bothSides(() => {
+        panel("M 217 341 L 306 310 L 431 351 L 478 402 L 438 492 L 311 505 L 220 460 Z", "#6931a3", "#171323", 10);
+        panel("M 246 357 L 321 338 L 419 375 L 451 405 L 422 466 L 317 481 L 246 447 Z", null, silver, 7);
+        panel("M 266 552 L 299 588 L 264 626 L 231 589 Z M 337 602 L 364 632 L 337 667 L 308 634 Z", "#703bb0", "#251735", 6);
+        panel("M 369 684 L 414 749 L 451 678 L 493 757 L 465 808 L 398 807 L 348 748 Z", "#703bb0", "#24132a", 7);
+      });
+      panel("M 403 138 L 437 160 L 459 119 L 499 157 L 538 119 L 559 161 L 597 137 L 570 247 L 430 247 Z", "#111525", "#703ab2", 12);
+      panel("M 469 199 L 499 174 L 531 199 L 503 228 Z", silver);
+      break;
+
+    case "bandido":
+      fabric("#e6e3d6", "#8f9492");
+      bothSides(() => {
+        panel("M 184 344 Q 321 319 474 370 L 500 428 L 432 484 Q 325 476 190 484 Z", "#181b1e", "#aeb3aa", 9);
+        panel("M 243 522 Q 350 535 455 500 L 500 567 L 500 880 Q 394 875 267 777 Q 203 695 214 592 Z", pearl, "#787b78", 6);
+      });
+      for (let y = 570; y < 880; y += 18) panel("M 250 " + y + " Q 500 " + (y + 56) + " 750 " + y, null, "#767d7760", 3);
+      mouth = null;
+      break;
+
+    case "la-parka":
+      fabric("#19191d", "#060609");
+      bothSides(() => {
+        panel("M 226 112 L 402 161 L 471 277 L 433 326 L 329 250 L 239 298 L 199 239 Z M 206 350 L 274 326 L 429 367 L 459 437 L 391 509 L 294 484 L 223 528 L 187 459 Z M 241 546 L 313 515 L 362 585 L 341 669 L 294 649 L 292 595 Z", pearl, "#303036", 6);
+        panel("M 291 721 L 342 682 L 391 803 L 478 869 L 463 908 L 354 842 Z", pearl);
+      });
+      panel("M 500 489 L 552 591 L 500 567 L 450 591 Z", pearl);
+      panel("M 344 681 Q 500 643 658 681 L 649 781 Q 500 833 353 781 Z", pearl);
+      for (let x = 370; x < 650; x += 36) panel("M " + x + " 691 L " + (x + 4) + " 781", null, "#111218", 12);
+      mouth = null;
+      break;
+
+    case "octagon":
+      fabric("#f3eee2", "#919ca6");
+      bothSides(() => {
+        panel("M 228 352 L 441 351 L 451 465 L 219 471 Z", gold, "#24262d", 13);
+        panel("M 170 125 Q 320 169 499 172 L 500 287 Q 290 277 154 235 Z", "#e54b1e", "#832320", 5);
+        panel("M 211 521 Q 169 645 220 797 L 290 831 Q 208 680 263 558 Z", "#25272c");
+      });
+      panel("M 393 210 Q 499 147 607 210 Q 500 270 393 210 Z", pearl, "#13151c", 8);
+      panel("M 504 176 Q 546 211 505 246 Q 462 211 504 176 Z", "#16191e");
+      panel(lipHole, null, gold, 34);
+      break;
+
     case "rey":
       fabric("#262936", "#07080d");
       bothSides(() => {

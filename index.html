@@ -7,11 +7,13 @@
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="./styles.css">
     <link rel="stylesheet" href="./studio.css">
+    <link rel="stylesheet" href="./updates.css">
     <script src="./gallery.js" defer></script>
     <script src="./assets/studio/face-mesh.js" defer></script>
     <script src="./mask-materials.js" defer></script>
     <script src="./mask-renderer.js" defer></script>
     <script src="./studio.js" defer></script>
+    <script src="./mask-creator.js" defer></script>
   </head>
   <body>
     <main class="hero" id="top">
@@ -35,36 +37,27 @@
         <h1 class="hero-description" id="about">Explore Mexican lucha libre culture, create your own mask, and try it on through your webcam. Discover unique designs made by the community.</h1>
       </section>
 
+      <div class="mask-marquee" role="region" aria-label="Lucha libre and Máscara">
+        <div class="marquee-track">
+          <p>REY MYSTERIO ★ MÁSCARA ★ PENTA ★ MÁSCARA ★ LA PARKA ★ MÁSCARA ★ SIN CARA ★ MÁSCARA ★ BANDIDO ★ MÁSCARA ★ LUCHA LIBRE ★ MÁSCARA ★ </p>
+          <p aria-hidden="true">REY MYSTERIO ★ MÁSCARA ★ PENTA ★ MÁSCARA ★ LA PARKA ★ MÁSCARA ★ SIN CARA ★ MÁSCARA ★ BANDIDO ★ MÁSCARA ★ LUCHA LIBRE ★ MÁSCARA ★ </p>
+        </div>
+        <button type="button" class="marquee-pause" aria-label="Pause banner" aria-pressed="false">Ⅱ</button>
+      </div>
       <section class="mask-gallery" id="masks" aria-label="Lucha libre mask gallery">
         <ul class="mask-grid" role="list">
           <li class="mask-tile">
-            <button class="mask-toggle" type="button" aria-label="Details for Dos Caras" aria-controls="mask-detail-01" aria-expanded="false" hidden></button>
+            <button class="mask-toggle" type="button" aria-label="Details for Pink mask" aria-controls="mask-detail-01" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-01.png" alt="Blue and red mask with gold trim" width="702" height="762">
+                <img src="./assets/hero/mask-01.png" alt="Pink mask with silver contours" width="351" height="381">
               </div>
               <div class="mask-back" id="mask-detail-01" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-01">
-                  <h2 id="mask-name-01">Dos Caras</h2>
-                  <p>A Mexican heavyweight legend.</p>
-                  <p>Two red eagles meet above the gold eye trim.</p>
-                  <a class="mask-source" href="https://www.wwe.com/classics/20-most-amazing-masked-superstars" aria-label="Reference for Dos Caras" target="_blank" rel="noopener">Source</a>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li class="mask-tile">
-            <button class="mask-toggle" type="button" aria-label="Details for Octagón" aria-controls="mask-detail-02" aria-expanded="false" hidden></button>
-            <div class="mask-card">
-              <div class="mask-front">
-                <img src="./assets/hero/mask-02.png" alt="White and orange mask with an eye on the forehead" width="328" height="355">
-              </div>
-              <div class="mask-back" id="mask-detail-02" inert>
-                <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-02">
-                  <h2 id="mask-name-02">Octagón</h2>
-                  <p>The AAA veteran built his persona around martial arts.</p>
-                  <p>This version pairs a white face with an orange headband and a central eye.</p>
-                  <a class="mask-source" href="https://www.luchawiki.org/index.php?title=Octag%C3%B3n" aria-label="Reference for Octagón" target="_blank" rel="noopener">Source</a>
+                  <h2 id="mask-name-01">Pink mask</h2>
+                  <p>A pink-and-silver hood from the Hero collection.</p>
+                  <p>Silver contours frame the eyes, cheeks and open mouth.</p>
+
                 </div>
               </div>
             </div>
@@ -73,7 +66,7 @@
             <button class="mask-toggle" type="button" aria-label="Details for Mil Máscaras" aria-controls="mask-detail-03" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-03.png" alt="Silver and black mask with a red M" width="325" height="355">
+                <img src="./assets/hero/mask-03.png" alt="Silver and black mask with a red M" width="351" height="381">
               </div>
               <div class="mask-back" id="mask-detail-03" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-03">
@@ -86,10 +79,26 @@
             </div>
           </li>
           <li class="mask-tile">
+            <button class="mask-toggle" type="button" aria-label="Details for Octagón" aria-controls="mask-detail-02" aria-expanded="false" hidden></button>
+            <div class="mask-card">
+              <div class="mask-front">
+                <img src="./assets/hero/mask-02.png" alt="White and orange mask with an eye on the forehead" width="351" height="381">
+              </div>
+              <div class="mask-back" id="mask-detail-02" inert>
+                <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-02">
+                  <h2 id="mask-name-02">Octagón</h2>
+                  <p>The AAA veteran built his persona around martial arts.</p>
+                  <p>This version pairs a white face with an orange headband and a central eye.</p>
+                  <a class="mask-source" href="https://www.luchawiki.org/index.php?title=Octag%C3%B3n" aria-label="Reference for Octagón" target="_blank" rel="noopener">Source</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for La Parka" aria-controls="mask-detail-04" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-04.png" alt="Black and white mask with long dark hair" width="328" height="355">
+                <img src="./assets/hero/mask-04.png" alt="Black and white mask with long dark hair" width="351" height="381">
               </div>
               <div class="mask-back" id="mask-detail-04" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-04">
@@ -105,7 +114,7 @@
             <button class="mask-toggle" type="button" aria-label="Details for Blue Demon" aria-controls="mask-detail-05" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-05.png" alt="Blue mask with silver edges around the eyes and mouth" width="327" height="355">
+                <img src="./assets/hero/mask-05.png" alt="Blue mask with silver edges around the eyes and mouth" width="351" height="381">
               </div>
               <div class="mask-back" id="mask-detail-05" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-05">
@@ -121,7 +130,7 @@
             <button class="mask-toggle" type="button" aria-label="Details for Místico" aria-controls="mask-detail-06" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-06.png" alt="White mask with a gold sunburst motif" width="327" height="356" fetchpriority="low">
+                <img src="./assets/hero/mask-06.png" alt="White mask with a gold sunburst motif" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-06" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-06">
@@ -137,7 +146,7 @@
             <button class="mask-toggle" type="button" aria-label="Details for Penta" aria-controls="mask-detail-07" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-07.png" alt="Black, silver, and red mask with fangs" width="328" height="356" fetchpriority="low">
+                <img src="./assets/hero/mask-07.png" alt="Black, silver, and red mask with fangs" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-07" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-07">
@@ -153,7 +162,7 @@
             <button class="mask-toggle" type="button" aria-label="Details for Possible Aero Star" aria-controls="mask-detail-08" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-08.png" alt="Dark blue mask with gold trim and a white grin" width="325" height="356" fetchpriority="low">
+                <img src="./assets/hero/mask-08.png" alt="Dark blue mask with gold trim and a white grin" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-08" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-08">
@@ -169,7 +178,7 @@
             <button class="mask-toggle" type="button" aria-label="Details for Rey Mysterio" aria-controls="mask-detail-09" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-09.png" alt="Silver, black, and yellow mask" width="328" height="356" fetchpriority="low">
+                <img src="./assets/hero/mask-09.png" alt="Silver, black, and yellow mask" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-09" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-09">
@@ -185,7 +194,7 @@
             <button class="mask-toggle" type="button" aria-label="Details for El Grande Americano" aria-controls="mask-detail-10" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-10.png" alt="Silver and blue El Grande Americano mask" width="327" height="356" fetchpriority="low">
+                <img src="./assets/hero/mask-10.png" alt="Silver and blue El Grande Americano mask" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-10" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-10">
@@ -201,7 +210,7 @@
             <button class="mask-toggle" type="button" aria-label="Details for mask 11" aria-controls="mask-detail-11" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-11.png" alt="Blue mask with ornate gold embroidery" width="327" height="356" fetchpriority="low">
+                <img src="./assets/hero/mask-11.png" alt="Blue mask with ornate gold embroidery" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-11" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-11">
@@ -216,7 +225,7 @@
             <button class="mask-toggle" type="button" aria-label="Details for El Hijo del Santo" aria-controls="mask-detail-12" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-12.png" alt="Silver mask with red trim around its openings" width="328" height="356" fetchpriority="low">
+                <img src="./assets/hero/mask-12.png" alt="Silver mask with red trim around its openings" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-12" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-12">
@@ -232,7 +241,7 @@
             <button class="mask-toggle" type="button" aria-label="Details for Bravo Americano" aria-controls="mask-detail-13" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-13.png" alt="Blue and gold mask with red lettering" width="325" height="356" fetchpriority="low">
+                <img src="./assets/hero/mask-13.png" alt="Blue and gold mask with red lettering" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-13" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-13">
@@ -244,11 +253,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 389.99%; --crop-height: 225.94%; --crop-left: -105.9%; --crop-top: -8.88%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for Possible Blue Blazer" aria-controls="mask-detail-14" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-14.png" alt="Blue and white mask with a star on the forehead" width="1200" height="800" fetchpriority="low">
+                <img src="./assets/hero/mask-14.png" alt="Blue and white mask with a star on the forehead" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-14" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-14">
@@ -260,11 +269,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 150.59%; --crop-height: 196.3%; --crop-left: -28.63%; --crop-top: -54.62%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for Psycho Clown" aria-controls="mask-detail-15" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-15.png" alt="White and black mask with a yellow crest" width="480" height="720" fetchpriority="low">
+                <img src="./assets/hero/mask-15.png" alt="White and black mask with a yellow crest" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-15" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-15">
@@ -276,11 +285,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 160.11%; --crop-height: 208.71%; --crop-left: -21.98%; --crop-top: -20.19%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for Templario" aria-controls="mask-detail-16" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-16.png" alt="White mask with a red cross" width="736" height="1104" fetchpriority="low">
+                <img src="./assets/hero/mask-16.png" alt="White mask with a red cross" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-16" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-16">
@@ -292,11 +301,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 334.49%; --crop-height: 436.01%; --crop-left: -121.26%; --crop-top: -18.85%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for Axiom" aria-controls="mask-detail-17" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-17.png" alt="Black mesh mask with gold edges and a red jewel" width="736" height="1104" fetchpriority="low">
+                <img src="./assets/hero/mask-17.png" alt="Black mesh mask with gold edges and a red jewel" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-17" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-17">
@@ -308,11 +317,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 344.22%; --crop-height: 411.05%; --crop-left: -115.7%; --crop-top: -45.99%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for Possible Rush" aria-controls="mask-detail-18" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-18.png" alt="Black and silver mask with horn-like points" width="735" height="1010" fetchpriority="low">
+                <img src="./assets/hero/mask-18.png" alt="Black and silver mask with horn-like points" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-18" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-18">
@@ -324,11 +333,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 202.09%; --crop-height: 232.72%; --crop-left: -55.43%; --crop-top: -2.96%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for mask 19" aria-controls="mask-detail-19" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-19.png" alt="Black and green mask with red braids, spikes, and white fangs" width="1200" height="1500" fetchpriority="low">
+                <img src="./assets/hero/mask-19.png" alt="Black and green mask with red braids, spikes, and white fangs" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-19" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-19">
@@ -339,11 +348,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 417.8%; --crop-height: 374.4%; --crop-left: -150.67%; --crop-top: -19.75%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for Possible Último Dragón" aria-controls="mask-detail-20" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-20.png" alt="Blue mask with raised decorative stitching" width="993" height="1024" fetchpriority="low">
+                <img src="./assets/hero/mask-20.png" alt="Blue mask with raised decorative stitching" width="351" height="381" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-20" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-20">
@@ -355,11 +364,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 286.12%; --crop-height: 214.05%; --crop-left: -95.08%; --crop-top: -0.1%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for mask 21" aria-controls="mask-detail-21" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-21.png" alt="Black mask with a silver diamond, visor, and a mesh mouthpiece" width="1080" height="877" loading="lazy" fetchpriority="low">
+                <img src="./assets/hero/mask-21.png" alt="Black mask with a silver diamond, visor, and a mesh mouthpiece" width="351" height="381" loading="lazy" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-21" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-21">
@@ -370,11 +379,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 266.09%; --crop-height: 367.5%; --crop-left: -65.58%; --crop-top: -30.02%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for Bandido" aria-controls="mask-detail-22" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-22.png" alt="White cowboy hat and bandana mask" width="1200" height="1799" loading="lazy" fetchpriority="low">
+                <img src="./assets/hero/mask-22.png" alt="White cowboy hat and bandana mask" width="351" height="381" loading="lazy" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-22" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-22">
@@ -386,11 +395,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 238.09%; --crop-height: 375.83%; --crop-left: -63.48%; --crop-top: -32.03%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for Possible Soberano Jr." aria-controls="mask-detail-23" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-23.png" alt="Blue mask with a silver crown and red dripping motifs" width="719" height="1239" loading="lazy" fetchpriority="low">
+                <img src="./assets/hero/mask-23.png" alt="Blue mask with a silver crown and red dripping motifs" width="351" height="381" loading="lazy" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-23" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-23">
@@ -402,11 +411,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 107.35%; --crop-height: 148.35%; --crop-left: -7.24%; --crop-top: -14.1%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for El Desperado" aria-controls="mask-detail-24" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-24.png" alt="Black and gold mask with pale flames and skeletal teeth" width="762" height="1143" loading="lazy" fetchpriority="low">
+                <img src="./assets/hero/mask-24.png" alt="Black and gold mask with pale flames and skeletal teeth" width="351" height="381" loading="lazy" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-24" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-24">
@@ -418,27 +427,27 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 294.5%; --crop-height: 339.19%; --crop-left: -71.85%; --crop-top: -6.8%">
-            <button class="mask-toggle" type="button" aria-label="Details for Possible Rey Fénix" aria-controls="mask-detail-25" aria-expanded="false" hidden></button>
+          <li class="mask-tile">
+            <button class="mask-toggle" type="button" aria-label="Details for Dominik Mysterio" aria-controls="mask-detail-25" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-25.png" alt="White mask with purple eyes and diamond patterns" width="1179" height="1474" loading="lazy" fetchpriority="low">
+                <img src="./assets/hero/mask-25.png" alt="White mask with purple eyes and diamond patterns" width="351" height="381" loading="lazy" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-25" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-25">
-                  <h2 id="mask-name-25">Possible Rey Fénix</h2>
-                  <p>The mask resembles a version worn by the Mexican high-flyer.</p>
+                  <h2 id="mask-name-25">Dominik Mysterio</h2>
+                  <p>The son of Rey Mysterio wore a mask for his WrestleMania 39 entrance.</p>
                   <p>Purple eye trim and diamond shapes decorate the white hood.</p>
-                  <a class="mask-source" href="https://www.wwe.com/superstars/rey-fenix" aria-label="Reference for Possible Rey Fénix" target="_blank" rel="noopener">Source</a>
+                  <a class="mask-source" href="https://www.wwe.com/superstars/dirty-dominik-mysterio" aria-label="Reference for Dominik Mysterio" target="_blank" rel="noopener">Source</a>
                 </div>
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 105.36%; --crop-height: 109.35%; --crop-left: -5.41%; --crop-top: -0.11%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for Rey Mysterio" aria-controls="mask-detail-26" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-26.png" alt="Navy and silver mask with a red cross" width="640" height="721" loading="lazy" fetchpriority="low">
+                <img src="./assets/hero/mask-26.png" alt="Navy and silver mask with a red cross" width="351" height="381" loading="lazy" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-26" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-26">
@@ -450,11 +459,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 272.92%; --crop-height: 377.15%; --crop-left: -117.76%; --crop-top: -20.12%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for Jushin Thunder Liger" aria-controls="mask-detail-27" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-27.png" alt="Black and gold mask with long crown points" width="648" height="972" loading="lazy" fetchpriority="low">
+                <img src="./assets/hero/mask-27.png" alt="Black and gold mask with long crown points" width="351" height="381" loading="lazy" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-27" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-27">
@@ -466,11 +475,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 140.95%; --crop-height: 193.59%; --crop-left: -23.64%; --crop-top: -3.3%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for mask 28" aria-controls="mask-detail-28" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-28.png" alt="Black mask with teal stitching and a forehead gem" width="889" height="1333" loading="lazy" fetchpriority="low">
+                <img src="./assets/hero/mask-28.png" alt="Black mask with teal stitching and a forehead gem" width="351" height="381" loading="lazy" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-28" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-28">
@@ -481,11 +490,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 320.18%; --crop-height: 294.97%; --crop-left: -111.46%; --crop-top: -34.14%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for Sin Cara" aria-controls="mask-detail-29" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img src="./assets/hero/mask-29.png" alt="Blue and silver face-covering mask with narrow horns" width="1006" height="1006" loading="lazy" fetchpriority="low">
+                <img src="./assets/hero/mask-29.png" alt="Blue and silver face-covering mask with narrow horns" width="351" height="381" loading="lazy" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-29" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-29">
@@ -497,12 +506,11 @@
               </div>
             </div>
           </li>
-          <li class="mask-tile mask-tile--grain" style="--crop-width: 401.03%; --crop-height: 369.46%; --crop-left: -142.84%; --crop-top: -51.37%">
+          <li class="mask-tile">
             <button class="mask-toggle" type="button" aria-label="Details for CM Punk" aria-controls="mask-detail-30" aria-expanded="false" hidden></button>
             <div class="mask-card">
               <div class="mask-front">
-                <img class="mask-underlay" src="./assets/hero/mask-20.png" alt="" width="993" height="1024" loading="lazy">
-                <img src="./assets/hero/mask-30.png" alt="Black mask with silver stars and Straight Edge Society initials" width="640" height="640" loading="lazy" fetchpriority="low">
+                <img src="./assets/hero/mask-30.png" alt="Black mask with silver stars and Straight Edge Society initials" width="351" height="381" loading="lazy" fetchpriority="low">
               </div>
               <div class="mask-back" id="mask-detail-30" inert>
                 <div class="mask-notes" tabindex="0" aria-labelledby="mask-name-30">
@@ -539,8 +547,14 @@
             </div>
           </div>
 
-          <fieldset class="studio-picker" disabled>
-            <legend>Choose a mask</legend>
+          <div class="studio-design-panel">
+            <div class="studio-modes" role="tablist" aria-label="Mask design">
+              <button class="studio-mode" role="tab" id="preset-tab" type="button" aria-selected="true" aria-controls="preset-panel" data-mode="gallery">Choose a mask</button>
+
+              <button class="studio-mode" role="tab" id="create-tab" type="button" aria-selected="false" aria-controls="create-panel" data-mode="create">Create your own</button>
+</div>
+          <fieldset class="studio-picker" id="preset-panel" aria-labelledby="preset-tab" disabled>
+            <legend class="visually-hidden">Choose a mask</legend>
             <div class="studio-options">
               <label class="studio-option">
                 <input type="radio" name="studio-mask" value="rey" checked>
@@ -572,8 +586,63 @@
                 <img src="./assets/hero/mask-16.png" alt="" width="327" height="355" loading="lazy">
                 <span>Templario</span>
               </label>
+              <label class="studio-option">
+                <input type="radio" name="studio-mask" value="santo">
+                <img src="./assets/hero/mask-12.png" alt="" width="351" height="381" loading="lazy">
+                <span>El Hijo del Santo</span>
+              </label>
+              <label class="studio-option">
+                <input type="radio" name="studio-mask" value="sin-cara">
+                <img src="./assets/hero/mask-29.png" alt="" width="351" height="381" loading="lazy">
+                <span>Sin Cara</span>
+              </label>
+              <label class="studio-option">
+                <input type="radio" name="studio-mask" value="dominik">
+                <img src="./assets/hero/mask-25.png" alt="" width="351" height="381" loading="lazy">
+                <span>Dominik Mysterio</span>
+              </label>
+              <label class="studio-option">
+                <input type="radio" name="studio-mask" value="bandido">
+                <img src="./assets/hero/mask-22.png" alt="" width="351" height="381" loading="lazy">
+                <span>Bandido</span>
+              </label>
+              <label class="studio-option">
+                <input type="radio" name="studio-mask" value="la-parka">
+                <img src="./assets/hero/mask-04.png" alt="" width="351" height="381" loading="lazy">
+                <span>La Parka</span>
+              </label>
+              <label class="studio-option">
+                <input type="radio" name="studio-mask" value="octagon">
+                <img src="./assets/hero/mask-02.png" alt="" width="351" height="381" loading="lazy">
+                <span>Octagón</span>
+              </label>
             </div>
           </fieldset>
+          <div class="mask-creator" id="create-panel" role="tabpanel" aria-labelledby="create-tab" hidden>
+            <div class="creator-controls">
+              <label>Coverage<select name="coverage"><option value="full">Full face</option><option value="mouth">Full face · open mouth</option><option value="half">Half mask · open mouth</option></select></label>
+              <label>Eye shape<select name="eyes"><option value="classic">Classic</option><option value="angular">Angular</option><option value="round">Round</option></select></label>
+              <label>Emblem<select name="emblem"><option value="star">Star</option><option value="bolt">Lightning</option><option value="cross">Cross</option><option value="none">None</option></select></label>
+              <label>Material<select name="material"><option value="satin">Satin</option><option value="leather">Leather</option><option value="metallic">Metallic</option><option value="mesh">Mesh</option></select></label>
+            </div>
+            <div class="creator-colors">
+              <label>Mask<input type="color" name="base" value="#8e172b"></label>
+              <label>Eyes<input type="color" name="trim" value="#f0cc79"></label>
+              <label>Emblem<input type="color" name="symbol" value="#f0cc79"></label>
+              <label>Material<input type="color" name="surface" value="#ffc9b8"></label>
+              <label>Brush<input type="color" name="brush" value="#ffffff"></label>
+            </div>
+            <div class="creator-drawing">
+              <canvas class="creator-paint" width="512" height="512" tabindex="0" aria-label="Draw on your mask using a mouse or touch"></canvas>
+              <div class="creator-paint-tools">
+                <label>Brush size<input type="range" name="size" min="2" max="32" value="8"></label>
+                <button type="button" data-action="undo">Undo</button>
+                <button type="button" data-action="clear">Clear drawing</button>
+              </div>
+            </div>
+            <p class="creator-hint">Draw on the mask above. Your design updates in 3D and works with the camera.</p>
+          </div>
+          </div>
         </div>
       </section>
     </main>

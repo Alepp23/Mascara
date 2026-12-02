@@ -181,6 +181,21 @@ function createStudioRenderer(canvas) {
     gl.bindTexture(gl.TEXTURE_2D, texture);
   }
 
+  function updateCustom(source) {
+    let texture = textures.get("custom");
+    if (!texture) {
+      texture = gl.createTexture();
+      textures.set("custom", texture);
+    }
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+  }
+
   function sizeCanvas() {
     width = canvas.clientWidth || 1;
     height = canvas.clientHeight || 1;
@@ -295,5 +310,5 @@ function createStudioRenderer(canvas) {
     clear();
   }
 
-  return { select, preview, track, videoFrame, resetFace };
+  return { select, updateCustom, preview, track, videoFrame, resetFace };
 }

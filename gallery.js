@@ -13,6 +13,7 @@ const columnMotion = [
 let scene;
 let frame;
 let activeCard;
+let scrollingUntil = 0;
 
 function setFlipped(card, flipped) {
   if (!flipped && card.back.contains(document.activeElement)) {
@@ -34,11 +35,17 @@ for (const tile of grid.children) {
   const toggle = tile.querySelector(".mask-toggle");
   const card = { tile, toggle, back: tile.querySelector(".mask-back"), hovered: false };
   toggle.hidden = false;
+  card.back.addEventListener("wheel", (event) => {
+    if (event.ctrlKey) return;
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? innerHeight : 1;
+    window.scrollBy({ top: event.deltaY * unit, left: event.deltaX * unit, behavior: "instant" });
+  }, { passive: false });
 
   tile.addEventListener("pointerenter", (event) => {
     if (event.pointerType !== "mouse") return;
     card.hovered = true;
-    if (!activeCard?.back.contains(document.activeElement)) revealCard(card);
+    if (performance.now() > scrollingUntil && !activeCard?.back.contains(document.activeElement)) revealCard(card);
   });
 
   tile.addEventListener("pointerleave", (event) => {
@@ -157,3 +164,33 @@ window.addEventListener("resize", measure);
 window.addEventListener("pageshow", measure);
 reducedMotion.addEventListener("change", measure);
 measure();
+
+// Allow wheel events over the information panel to reach the page.
+window.addEventListener("wheel", () => { scrollingUntil = performance.now() + 180; }, { passive: true });
+
+const banner = document.querySelector(".mask-marquee");
+const pauseBanner = banner.querySelector("button");
+pauseBanner.addEventListener("click", () => {
+  const paused = banner.toggleAttribute("data-paused");
+  pauseBanner.setAttribute("aria-pressed", String(paused));
+  pauseBanner.setAttribute("aria-label", paused ? "Play banner" : "Pause banner");
+  pauseBanner.textContent = paused ? "▶" : "Ⅱ";
+});
+
+const entranceObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add("has-entered");
+    entranceObserver.unobserve(entry.target);
+  }
+}, { threshold: 0.03 });
+for (const [index, tile] of Array.from(grid.children).entries()) {
+  const front = tile.querySelector(".mask-front");
+  front.dataset.reveal = "";
+  front.style.setProperty("--fade-delay", `${index % 5 * 45}ms`);
+  entranceObserver.observe(front);
+}
+for (const part of document.querySelectorAll(".mask-marquee, .studio-intro, .studio-viewer, .studio-design-panel")) {
+  part.dataset.reveal = "";
+  entranceObserver.observe(part);
+}

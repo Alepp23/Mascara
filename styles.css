@@ -261,26 +261,6 @@ body {
   height: 100%;
 }
 
-.mask-tile--grain .mask-front img {
-  inset: var(--crop-top) auto auto var(--crop-left);
-  width: var(--crop-width);
-  height: var(--crop-height);
-}
-
-.mask-tile--grain .mask-front .mask-underlay {
-  inset: -19.75% auto auto -150.67%;
-  width: 417.8%;
-  height: 374.4%;
-}
-
-.mask-tile--grain .mask-front::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("./assets/hero/grain.png") center / 117% auto no-repeat;
-  pointer-events: none;
-}
-
 .mask-back {
   display: flex;
   flex-direction: column;
