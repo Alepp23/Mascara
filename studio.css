@@ -363,7 +363,6 @@
   }
 
   .mask-studio:not(:focus-within) .studio-shell {
-    clip-path: inset(calc((1 - var(--studio-reveal, 1)) * 13%) calc((1 - var(--studio-reveal, 1)) * 22%) 0 round 16px);
     opacity: calc(0.28 + var(--studio-reveal, 1) * 0.72);
     transform: translateY(calc((1 - var(--studio-reveal, 1)) * 42px)) scale(calc(0.92 + var(--studio-reveal, 1) * 0.08));
     transform-origin: center top;
