@@ -131,7 +131,7 @@
     shareStatus.textContent = "Sharing your mask with the community…";
     const values = new FormData(shareForm);
     try {
-      const { publishMask } = await import("./archive-data.mjs");
+      const { publishMask } = await import("./archive-data.mjs?v=guest-1");
       const mask = await publishMask({ image: shareImage, name: values.get("name"), author: values.get("author"), description: values.get("description"), website: values.get("website") });
       shareStatus.textContent = "Your mask is live in the Archives.";
       shareForm.hidden = true;

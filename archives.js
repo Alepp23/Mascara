@@ -1,4 +1,4 @@
-import { fetchArchivePage, ownsMask, removeMask } from "./archive-data.mjs";
+import { fetchArchivePage, ownsMask, removeMask } from "./archive-data.mjs?v=guest-1";
 
 const section = document.querySelector("#archives");
 const grid = section.querySelector("#archives-grid");
