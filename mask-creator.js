@@ -23,6 +23,76 @@
   let pending;
   let eye;
   let mouth;
+  let exportRenderer;
+  const exportSurface = document.createElement("canvas");
+  const exportStatus = panel.querySelector(".export-status");
+  const saveButton = panel.querySelector('[data-action="save-jpg"]');
+  const shareDialog = document.querySelector("#share-mask-dialog");
+  const shareSave = document.querySelector("#share-save-jpg");
+
+  function maskName() {
+    return panel.querySelector("#created-mask-name").value.trim() || "Untitled mask";
+  }
+
+  async function saveJPG() {
+    if (saveButton.disabled) return;
+    saveButton.disabled = shareSave.disabled = true;
+    exportStatus.textContent = "Preparing your JPG…";
+    const shareStatus = document.querySelector("#share-export-status");
+    shareStatus.textContent = "Preparing your JPG…";
+    try {
+      if (pending !== undefined) cancelAnimationFrame(pending);
+      refresh();
+      const output = document.createElement("canvas");
+      output.width = output.height = 1024;
+      const image = output.getContext("2d");
+      image.fillStyle = "#101115";
+      image.fillRect(0, 0, 1024, 1024);
+      // Render the design separately, so camera frames never enter an export.
+      let rendered3D = false;
+      try {
+        exportRenderer ??= createStudioRenderer(exportSurface, { width: 1024, height: 1024 });
+        if (exportRenderer) {
+          exportRenderer.updateCustom(texture);
+          exportRenderer.preview(0.14, 0.015, 0, 1);
+          image.drawImage(exportSurface, 0, 0);
+          rendered3D = true;
+        }
+      } catch (error) {
+        console.warn("Saving the flat artwork because the 3D export is unavailable.", error);
+      }
+      if (!rendered3D) image.drawImage(paper, 0, 0, 1024, 1024);
+      const blob = await new Promise(resolve => output.toBlob(resolve, "image/jpeg", 0.95));
+      if (!blob) throw new Error("JPEG encoding failed");
+      const url = URL.createObjectURL(blob);
+      const download = document.createElement("a");
+      const filename = maskName().normalize("NFKD").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").slice(0, 70) || "my-mask";
+      download.href = url;
+      download.download = `mascara-${filename.toLowerCase()}.jpg`;
+      document.body.append(download);
+      download.click();
+      download.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      exportStatus.textContent = shareStatus.textContent = "JPG ready. Check your downloads.";
+    } catch (error) {
+      console.warn("Mask export failed", error);
+      exportStatus.textContent = shareStatus.textContent = "Couldn't save your JPG. Please try again.";
+    } finally {
+      saveButton.disabled = shareSave.disabled = false;
+    }
+  }
+
+  saveButton.addEventListener("click", saveJPG);
+  shareSave.addEventListener("click", saveJPG);
+  panel.querySelector('[data-action="share-mask"]').addEventListener("click", () => {
+    const submission = new URL("https://github.com/Alepp23/Mascara/issues/new");
+    submission.searchParams.set("template", "community-mask.yml");
+    submission.searchParams.set("title", `[Mask] ${maskName()}`);
+    submission.searchParams.set("mask-name", maskName());
+    document.querySelector("#submit-mask-link").href = submission.href;
+    document.querySelector("#share-export-status").textContent = "";
+    shareDialog.showModal();
+  });
 
   function value(name) { return panel.querySelector('[name="' + name + '"]').value; }
   function number(name) { return Number(value(name)); }

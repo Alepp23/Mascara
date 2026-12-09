@@ -72,7 +72,7 @@ const studioGeometry = (() => {
   return { rest, uv, faces: new Uint16Array(faces), faceSize, extend };
 })();
 
-function createStudioRenderer(canvas) {
+function createStudioRenderer(canvas, exportSize) {
   const gl = canvas.getContext("webgl", { alpha: true, antialias: true, powerPreference: "low-power" });
   if (!gl) return null;
 
@@ -197,9 +197,9 @@ function createStudioRenderer(canvas) {
   }
 
   function sizeCanvas() {
-    width = canvas.clientWidth || 1;
-    height = canvas.clientHeight || 1;
-    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    width = exportSize?.width || canvas.clientWidth || 1;
+    height = exportSize?.height || canvas.clientHeight || 1;
+    const ratio = exportSize ? 1 : Math.min(2, window.devicePixelRatio || 1);
     const physicalWidth = Math.round(width * ratio);
     const physicalHeight = Math.round(height * ratio);
     if (canvas.width !== physicalWidth || canvas.height !== physicalHeight) {

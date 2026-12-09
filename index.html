@@ -9,12 +9,14 @@
     <link rel="stylesheet" href="./studio.css">
     <link rel="stylesheet" href="./updates.css">
     <link rel="stylesheet" href="./studio-modern.css">
+    <link rel="stylesheet" href="./archives.css">
     <script src="./gallery.js" defer></script>
     <script src="./assets/studio/face-mesh.js" defer></script>
     <script src="./mask-materials.js" defer></script>
     <script src="./mask-renderer.js" defer></script>
     <script src="./studio.js" defer></script>
     <script src="./mask-creator.js" defer></script>
+    <script src="./archives.js" type="module"></script>
   </head>
   <body>
     <main class="hero" id="top">
@@ -24,7 +26,7 @@
           <div class="nav-links">
             <a class="nav-label" href="#masks">(MASKS)</a>
             <a class="nav-label" href="#try-on">(TRY ON)</a>
-            <span class="nav-label">(ARCHIVES)</span>
+            <a class="nav-label" href="#archives">(ARCHIVES)</a>
             <a class="nav-label" href="#about">(ABOUT)</a>
           </div>
         </nav>
@@ -620,6 +622,16 @@
             </div>
           </fieldset>
           <div class="mask-creator" id="create-panel" role="tabpanel" aria-labelledby="create-tab" hidden>
+<div class="creator-export">
+  <label class="mask-name-field" for="created-mask-name">Name your mask
+    <input id="created-mask-name" type="text" maxlength="60" placeholder="Untitled mask" autocomplete="off">
+  </label>
+  <div class="creator-export-actions">
+    <button type="button" class="archive-button" data-action="save-jpg">Save JPG <span aria-hidden="true">↘</span></button>
+    <button type="button" class="archive-button archive-button-dark" data-action="share-mask">Share to Archives <span aria-hidden="true">↗</span></button>
+  </div>
+  <p class="export-status" role="status" aria-live="polite">1024 × 1024 JPG · Your mask, ready to keep.</p>
+</div>
 <div class="paint-workspace">
 <div class="paint-toolbar" role="group" aria-label="Painting tools">
 <button type="button" class="paint-tool" data-tool="pen" aria-pressed="true" title="Solid round brush"><span class="tool-icon tool-icon-pen" aria-hidden="true"></span>Pen</button>
@@ -740,6 +752,42 @@
           </div>
         </div>
       </section>
+      <section class="community-archives" id="archives" aria-labelledby="archives-title">
+        <header class="archives-heading">
+          <div><p class="archives-eyebrow">MADE BY YOU. WORN BY EVERYONE.</p>
+            <h2 id="archives-title">THE <span>ARCHIVES.</span></h2>
+          </div>
+          <p>Original masks from the Máscara community. Find your next inspiration, or share your own.</p>
+        </header>
+        <div class="archives-toolbar">
+          <span>COMMUNITY COLLECTION</span>
+          <div><button type="button" class="archive-text-button" id="refresh-archives">Refresh <span aria-hidden="true">↻</span></button>
+            <a class="archive-button" href="#try-on" data-create-mask>Create a mask <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <p class="archives-status" id="archives-status" role="status" aria-live="polite">Scroll here to explore community masks.</p>
+        <ul class="archives-grid" id="archives-grid" aria-label="Community masks"></ul>
+        <button type="button" class="archive-button archives-more" id="more-archives" hidden>Load more masks <span aria-hidden="true">↓</span></button>
+        <noscript><p>Enable JavaScript to see masks here, or <a href="https://github.com/Alepp23/Mascara/issues" target="_blank" rel="noopener noreferrer">browse community submissions on GitHub</a>.</p></noscript>
+      </section>
     </main>
+    <dialog class="archive-dialog" id="share-mask-dialog" aria-labelledby="share-mask-title">
+      <form method="dialog"><button class="dialog-close" aria-label="Close sharing instructions">×</button></form>
+      <p class="archives-eyebrow">YOUR DESIGN. OUR COLLECTION.</p>
+      <h2 id="share-mask-title">JOIN THE<br><span>ARCHIVES.</span></h2>
+      <p>Share your mask with everyone who visits Máscara.</p>
+      <ol><li>Save your finished mask as a JPG.</li><li>Open the submission form and attach your JPG under “Mask image”.</li><li>Publish it using your GitHub account. Refresh Archives to see your mask.</li></ol>
+      <p class="share-note">Your mask and GitHub username will be public. Share only artwork you created.</p>
+      <div class="share-actions"><button type="button" class="archive-button" id="share-save-jpg">Save JPG <span aria-hidden="true">↘</span></button>
+        <a class="archive-button archive-button-dark" id="submit-mask-link" href="https://github.com/Alepp23/Mascara/issues/new?template=community-mask.yml" target="_blank" rel="noopener noreferrer">Open submission form <span aria-hidden="true">↗</span></a></div>
+      <p class="export-status" id="share-export-status" role="status" aria-live="polite"></p>
+    </dialog>
+    <dialog class="archive-dialog archive-detail" id="archive-detail" aria-labelledby="archive-detail-title">
+      <form method="dialog"><button class="dialog-close" aria-label="Close mask details">×</button></form>
+      <img id="archive-detail-image" alt="" width="1024" height="1024">
+      <p class="archives-eyebrow" id="archive-detail-creator"></p>
+      <h2 id="archive-detail-title"></h2>
+      <p id="archive-detail-description"></p>
+      <a class="archive-button" id="archive-detail-source" target="_blank" rel="noopener noreferrer">View original submission <span aria-hidden="true">↗</span></a>
+    </dialog>
   </body>
 </html>
