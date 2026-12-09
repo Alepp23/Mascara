@@ -1,53 +1,27 @@
-import test from "node:test";
-import assert from "node:assert/strict";
-import { attachmentURL, parseSubmission, fetchArchivePage } from "../archive-data.mjs";
-
-const image = "https://github.com/user-attachments/assets/01234567-89ab-cdef-0123-456789abcdef";
-const submission = {
-  number: 8, state: "open", title: "[Mask] Fuego", user: { login: "mask-maker" },
-  body: `### Mask name\n\nFuego\n\n### Mask image\n\n![Fuego](${image})\n\n### About your mask\n\nInspired by fire.`,
-};
-
-test("real form submissions produce shared mask records", () => {
-  assert.deepEqual(parseSubmission(submission), {
-    id: 8, name: "Fuego", author: "mask-maker", image,
-    description: "Inspired by fire.", source: "https://github.com/Alepp23/Mascara/issues/8",
-  });
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseMask, fetchArchivePage, publishMask, ownsMask, removeMask, archiveOrigin } from '../archive-data.mjs';
+const mask={id:'01234567-89ab-cdef-0123-456789abcdef',name:'Fuego',author:'Guest',description:'My mask',image:'https://evil.test/image.jpg'};
+test('mask data uses the trusted API image route and keeps text as text',()=>{
+ assert.equal(parseMask(mask).image,archiveOrigin+'/api/masks/'+mask.id+'/image');
+ assert.equal(parseMask({...mask,name:'<script>alert(1)</script>'}).name,'<script>alert(1)</script>');
+ assert.equal(parseMask({...mask,id:'../../other'}),null);
 });
-test("accepts GitHub's HTML attachment format and optional empty description", () => {
-  const body = submission.body.replace(`![Fuego](${image})`, `<img width="1024" alt="mask" src="${image}" />`).replace("Inspired by fire.", "_No response_");
-  assert.equal(parseSubmission({ ...submission, body }).image, image);
-  assert.equal(parseSubmission({ ...submission, body }).description, "");
+test('collection uses cursor pagination and rejects unavailable or malformed results',async()=>{
+ const result=await fetchArchivePage('cursor-example',async(url)=>{assert.equal(new URL(url).searchParams.get('cursor'),'cursor-example');return Response.json({masks:[mask,{}],nextCursor:'next'});});
+ assert.equal(result.masks.length,1); assert.equal(result.nextCursor,'next');
+ await assert.rejects(fetchArchivePage(null,async()=>Response.json({error:'Offline'},{status:503})),/Offline/);
+ await assert.rejects(fetchArchivePage(null,async()=>Response.json({masks:{}})),/could not be read/);
 });
-test("closed posts, pull requests, incomplete forms, and unrelated issues stay out", () => {
-  for (const change of [{ state: "closed" }, { pull_request: {} }, { title: "Bug report" }, { body: "### Mask name\nFuego" }, { number: -1 }, { user: { login: "<script>" } }]) {
-    assert.equal(parseSubmission({ ...submission, ...change }), null);
-  }
-});
-test("only GitHub image attachments are accepted, never external or executable URLs", () => {
-  for (const url of ["javascript:alert(1)", "https://github.com.evil.test/user-attachments/assets/abc", "https://evil.test/image.jpg", "https://github.com/owner/repo/blob/main/x.svg", "http://github.com/user-attachments/assets/abc", "https://token@github.com/user-attachments/assets/abc", "https://user-images.githubusercontent.com/123/abc.svg"]) {
-    assert.equal(attachmentURL(url), null);
-  }
-  assert.equal(attachmentURL("https://user-images.githubusercontent.com/123/abc-123.jpg"), "https://user-images.githubusercontent.com/123/abc-123.jpg");
-});
-test("unsafe images cannot become archive entries; untrusted text stays plain text", () => {
-  assert.equal(parseSubmission({ ...submission, body: submission.body.replace(image, "https://evil.test/x.jpg") }), null);
-  assert.equal(parseSubmission({ ...submission, body: submission.body.replace("Fuego\n", "<script>alert(1)</script>\n") }).name, "<script>alert(1)</script>");
-});
-test("fetch filters mixed issue results and passes pagination without credentials", async () => {
-  const result = await fetchArchivePage(2, async (url, options) => {
-    assert.equal(new URL(url).searchParams.get("page"), "2");
-    assert.equal(options.headers.Authorization, undefined);
-    return { ok: true, json: async () => [submission, { ...submission, pull_request: {} }] };
-  });
-  assert.equal(result.masks.length, 1);
-  assert.equal(result.hasMore, false);
-  const full = await fetchArchivePage(1, async () => ({ ok: true, json: async () => Array(100).fill(submission) }));
-  assert.equal(full.hasMore, true);
-});
-test("rate limits, server errors, malformed payloads, and network failures surface for retry", async () => {
-  await assert.rejects(fetchArchivePage(1, async () => ({ ok: false, status: 403 })), /rate-limit/);
-  await assert.rejects(fetchArchivePage(1, async () => ({ ok: false, status: 500 })), /unavailable/);
-  await assert.rejects(fetchArchivePage(1, async () => ({ ok: true, json: async () => ({ message: "wrong shape" }) })), /unavailable/);
-  await assert.rejects(fetchArchivePage(1, async () => { throw new Error("offline"); }), /offline/);
+test('publishing creates a guest session, retries an expired session, and tracks ownership',async()=>{
+ let sessions=0, uploads=0;
+ const fetcher=async(url,options)=>{
+   if(url.endsWith('/api/guest')) { sessions++; return Response.json({token:'guest-token-'+sessions}); }
+   assert.equal(options.method,'POST'); assert.ok(options.body instanceof FormData); uploads++;
+   if(uploads===1) return Response.json({error:'expired'},{status:401});
+   assert.equal(options.headers.Authorization,'Bearer guest-token-2'); return Response.json(mask,{status:201});
+ };
+ const published=await publishMask({image:new Blob(['jpg'],{type:'image/jpeg'}),name:'Fuego',author:''},fetcher);
+ assert.equal(sessions,2); assert.equal(uploads,2); assert.ok(ownsMask(published.id));
+ await removeMask(published.id,async(url,options)=>{assert.equal(options.method,'DELETE');assert.equal(options.headers.Authorization,'Bearer guest-token-2');return Response.json({removed:true});});
 });

@@ -767,18 +767,25 @@
         <p class="archives-status" id="archives-status" role="status" aria-live="polite">Scroll here to explore community masks.</p>
         <ul class="archives-grid" id="archives-grid" aria-label="Community masks"></ul>
         <button type="button" class="archive-button archives-more" id="more-archives" hidden>Load more masks <span aria-hidden="true">↓</span></button>
-        <noscript><p>Enable JavaScript to see masks here, or <a href="https://github.com/Alepp23/Mascara/issues" target="_blank" rel="noopener noreferrer">browse community submissions on GitHub</a>.</p></noscript>
+        <noscript><p>Enable JavaScript to explore the community collection.</p></noscript>
       </section>
     </main>
     <dialog class="archive-dialog" id="share-mask-dialog" aria-labelledby="share-mask-title">
       <form method="dialog"><button class="dialog-close" aria-label="Close sharing instructions">×</button></form>
       <p class="archives-eyebrow">YOUR DESIGN. OUR COLLECTION.</p>
       <h2 id="share-mask-title">JOIN THE<br><span>ARCHIVES.</span></h2>
-      <p>Share your mask with everyone who visits Máscara.</p>
-      <ol><li>Save your finished mask as a JPG.</li><li>Open the submission form and attach your JPG under “Mask image”.</li><li>Publish it using your GitHub account. Refresh Archives to see your mask.</li></ol>
-      <p class="share-note">Your mask and GitHub username will be public. Share only artwork you created.</p>
-      <div class="share-actions"><button type="button" class="archive-button" id="share-save-jpg">Save JPG <span aria-hidden="true">↘</span></button>
-        <a class="archive-button archive-button-dark" id="submit-mask-link" href="https://github.com/Alepp23/Mascara/issues/new?template=community-mask.yml" target="_blank" rel="noopener noreferrer">Open submission form <span aria-hidden="true">↗</span></a></div>
+      <p>Share your design with everyone. No account needed.</p>
+      <img class="guest-mask-preview" id="guest-mask-preview" width="1024" height="1024" alt="Preview of your mask" hidden>
+      <form id="guest-share-form" class="guest-share-form">
+        <label>Mask name<input name="name" id="share-mask-name" maxlength="60" required></label>
+        <label>Creator name <span>(optional)</span><input name="author" maxlength="40" placeholder="Guest" autocomplete="nickname"></label>
+        <label>The story behind it <span>(optional)</span><textarea name="description" maxlength="500" rows="3" placeholder="Your colors, your inspiration…"></textarea></label>
+        <label class="guest-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="share-note">Your mask and creator name will be public. Share only your own artwork.</p>
+        <div class="share-actions"><button type="button" class="archive-button archive-button-dark" id="share-save-jpg">Save JPG</button>
+          <button type="submit" class="archive-button" id="publish-mask" disabled>Publish mask</button></div>
+      </form>
+      <a class="archive-button" id="view-published-mask" href="#archives" hidden>View in Archives</a>
       <p class="export-status" id="share-export-status" role="status" aria-live="polite"></p>
     </dialog>
     <dialog class="archive-dialog archive-detail" id="archive-detail" aria-labelledby="archive-detail-title">
@@ -787,7 +794,8 @@
       <p class="archives-eyebrow" id="archive-detail-creator"></p>
       <h2 id="archive-detail-title"></h2>
       <p id="archive-detail-description"></p>
-      <a class="archive-button" id="archive-detail-source" target="_blank" rel="noopener noreferrer">View original submission <span aria-hidden="true">↗</span></a>
+      <button type="button" class="archive-button archive-button-dark" id="remove-my-mask" hidden>Remove my mask</button>
+      <p id="archive-detail-status" role="status" aria-live="polite"></p>
     </dialog>
   </body>
 </html>

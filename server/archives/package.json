@@ -1,0 +1,1 @@
+{"name":"mascara-guest-archives","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"node --test tests/api.test.mjs","validate":"node scripts/validate-artifact.mjs"}}

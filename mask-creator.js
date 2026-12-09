@@ -29,18 +29,21 @@
   const saveButton = panel.querySelector('[data-action="save-jpg"]');
   const shareDialog = document.querySelector("#share-mask-dialog");
   const shareSave = document.querySelector("#share-save-jpg");
+  const shareForm = document.querySelector("#guest-share-form");
+  const publishButton = document.querySelector("#publish-mask");
+  const shareStatus = document.querySelector("#share-export-status");
+  const publishedLink = document.querySelector("#view-published-mask");
+  const sharePreview = document.querySelector("#guest-mask-preview");
+  let shareImage;
+  let sharePreviewURL;
+  let shareGeneration = 0;
+  let publishing = false;
 
   function maskName() {
     return panel.querySelector("#created-mask-name").value.trim() || "Untitled mask";
   }
 
-  async function saveJPG() {
-    if (saveButton.disabled) return;
-    saveButton.disabled = shareSave.disabled = true;
-    exportStatus.textContent = "Preparing your JPG…";
-    const shareStatus = document.querySelector("#share-export-status");
-    shareStatus.textContent = "Preparing your JPG…";
-    try {
+  async function makeJPG() {
       if (pending !== undefined) cancelAnimationFrame(pending);
       refresh();
       const output = document.createElement("canvas");
@@ -64,6 +67,16 @@
       if (!rendered3D) image.drawImage(paper, 0, 0, 1024, 1024);
       const blob = await new Promise(resolve => output.toBlob(resolve, "image/jpeg", 0.95));
       if (!blob) throw new Error("JPEG encoding failed");
+      return blob;
+  }
+
+  async function saveJPG() {
+    if (saveButton.disabled) return;
+    saveButton.disabled = shareSave.disabled = true;
+    exportStatus.textContent = "Preparing your JPG…";
+    shareStatus.textContent = "Preparing your JPG…";
+    try {
+      const blob = shareDialog.open && shareImage ? shareImage : await makeJPG();
       const url = URL.createObjectURL(blob);
       const download = document.createElement("a");
       const filename = maskName().normalize("NFKD").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").slice(0, 70) || "my-mask";
@@ -84,14 +97,53 @@
 
   saveButton.addEventListener("click", saveJPG);
   shareSave.addEventListener("click", saveJPG);
-  panel.querySelector('[data-action="share-mask"]').addEventListener("click", () => {
-    const submission = new URL("https://github.com/Alepp23/Mascara/issues/new");
-    submission.searchParams.set("template", "community-mask.yml");
-    submission.searchParams.set("title", `[Mask] ${maskName()}`);
-    submission.searchParams.set("mask-name", maskName());
-    document.querySelector("#submit-mask-link").href = submission.href;
-    document.querySelector("#share-export-status").textContent = "";
+  panel.querySelector('[data-action="share-mask"]').addEventListener("click", async () => {
+    if (publishing) { shareDialog.showModal(); return; }
+    const generation = ++shareGeneration;
+    shareImage = undefined;
+    publishButton.disabled = true;
+    shareForm.hidden = false;
+    publishedLink.hidden = true;
+    sharePreview.hidden = true;
+    document.querySelector("#share-mask-name").value = maskName();
+    shareStatus.textContent = "Preparing your mask…";
     shareDialog.showModal();
+    try {
+      const blob = await makeJPG();
+      if (generation !== shareGeneration || !shareDialog.open) return;
+      shareImage = blob;
+      if (sharePreviewURL) URL.revokeObjectURL(sharePreviewURL);
+      sharePreviewURL = URL.createObjectURL(blob);
+      sharePreview.src = sharePreviewURL;
+      sharePreview.hidden = false;
+      publishButton.disabled = false;
+      shareStatus.textContent = "Ready to share. No login needed.";
+    } catch { shareStatus.textContent = "Couldn't prepare your mask. Close this window and try again."; }
+  });
+  shareDialog.addEventListener("close", () => { if (!publishing) shareGeneration++; });
+  publishedLink.addEventListener("click", () => shareDialog.close());
+  shareForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!shareImage || publishing) return;
+    publishing = true;
+    publishButton.disabled = true;
+    publishButton.textContent = "Publishing…";
+    shareStatus.textContent = "Sharing your mask with the community…";
+    const values = new FormData(shareForm);
+    try {
+      const { publishMask } = await import("./archive-data.mjs");
+      const mask = await publishMask({ image: shareImage, name: values.get("name"), author: values.get("author"), description: values.get("description"), website: values.get("website") });
+      shareStatus.textContent = "Your mask is live in the Archives.";
+      shareForm.hidden = true;
+      publishedLink.hidden = false;
+      document.dispatchEvent(new CustomEvent("mask-published", { detail: mask }));
+    } catch (error) {
+      shareStatus.textContent = error.name === "TimeoutError" ? "The upload took too long. Refresh Archives before trying again." : error.message || "Couldn't publish your mask. Please try again.";
+    } finally {
+      publishing = false;
+      publishButton.disabled = false;
+      publishButton.textContent = "Publish mask";
+    }
   });
 
   function value(name) { return panel.querySelector('[name="' + name + '"]').value; }

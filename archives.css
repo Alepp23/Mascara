@@ -57,6 +57,16 @@
 .archive-detail > .archives-eyebrow { margin-bottom: 14px; }
 .archive-detail h2 { font-size: clamp(32px, 5vw, 54px); margin-bottom: 14px; }
 .archive-detail p { white-space: pre-line; overflow-wrap: anywhere; }
+.guest-mask-preview { display: block; width: 100%; height: auto; max-height: 240px; object-fit: contain; margin: 20px 0; background: #16171d; }
+.guest-mask-preview[hidden], .guest-share-form[hidden], #view-published-mask[hidden], #remove-my-mask[hidden] { display: none; }
+.guest-share-form { display: grid; gap: 16px; }
+.guest-share-form label { display: grid; gap: 8px; color: #fff; font-size: 14px; }
+.guest-share-form label span { color: #b7b7bd; font-size: 12px; }
+.guest-share-form :is(input, textarea) { width: 100%; min-width: 0; padding: 12px; border: 1px solid #565660; border-radius: 0; background: #1a1c23; color: white; font: inherit; }
+.guest-share-form textarea { resize: vertical; }
+.guest-share-form .share-note { margin: 0; }
+.guest-share-form .guest-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.guest-share-form :is(input, textarea):focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .community-archives :is(a, button):focus-visible, .archive-dialog :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
 @media (width <= 1000px) { .archives-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .creator-export-actions { flex-direction: column; } }
 @media (width <= 740px) {
