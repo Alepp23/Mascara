@@ -1,38 +1,34 @@
 (() => {
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const bell = document.querySelector(".bell");
-  let audio;
-  bell.addEventListener("click", async () => {
-    audio ??= new AudioContext();
-    await audio.resume();
-    const start = audio.currentTime + .015;
-    for (const offset of [0, .46, .92]) {
-      const time = start + offset;
-      for (const [hz, volume, duration] of [[745,.14,1.8],[1192,.09,1.4],[1965,.06,.85],[3040,.04,.42],[4715,.03,.11]]) {
-        const partial = audio.createOscillator();
-        const envelope = audio.createGain();
-        partial.frequency.value = hz;
-        envelope.gain.setValueAtTime(0, time);
-        envelope.gain.linearRampToValueAtTime(volume, time + .003);
-        envelope.gain.exponentialRampToValueAtTime(.00001, time + duration);
-        partial.connect(envelope).connect(audio.destination);
-        partial.start(time);
-        partial.stop(time + duration);
-      }
-    }
+  const ring = new Audio("./assets/films/bell.mp3");
+  bell.addEventListener("click", () => {
+    ring.currentTime = 0;
+    ring.play().catch(() => {});
     if (!motion.matches) bell.querySelector("img").animate(
       [{rotate:"0deg"},{rotate:"-22deg"},{rotate:"12deg"},{rotate:"0deg"}],
-      {duration:460,iterations:3});
+      {duration:380,iterations:3});
   });
 
-  const reveal = new IntersectionObserver(entries => {
+  const fadeText = new IntersectionObserver(entries => {
     for (const {target,isIntersecting} of entries) {
-      if (!isIntersecting) continue;
-      target.classList.add("seen");
-      reveal.unobserve(target);
+      target.classList.toggle("in-view",isIntersecting);
     }
-  }, {rootMargin:"0px 0px -6%"});
-  document.querySelectorAll(".rise").forEach(el => reveal.observe(el));
+  });
+  const registerText = root => {
+    root.querySelectorAll("h1,h2,h3,p,summary,legend,label,figcaption,.archives-toolbar,.archive-card,.credits,.studio-mode,.studio-indicator,.creator-export-actions,.studio-camera,.bell").forEach(el => {
+      if (el.closest(".rise,.film,.marquee-track,dialog,.archive-card *")) return;
+      el.classList.add("scroll-copy");
+      fadeText.observe(el);
+    });
+  };
+  registerText(document);
+  document.querySelectorAll('.hero-nav,.mask-marquee,.studio-orbit svg').forEach(el=>{ el.classList.add('scroll-copy'); fadeText.observe(el); });
+  new MutationObserver(() => registerText(document.querySelector("#archives-grid")))
+    .observe(document.querySelector("#archives-grid"),{childList:true});
+  document.querySelectorAll(".rise").forEach(el => {
+    new IntersectionObserver(([entry]) => el.classList.toggle("seen",entry.isIntersecting)).observe(el);
+  });
   // Derive the reverse face from the visible crop, including new portraits.
   const sample = document.createElement("canvas");
   sample.width = sample.height = 16;
@@ -101,6 +97,37 @@
   const films = [...stage.querySelectorAll(".film")];
   let current = -1, queued = false;
   const videos = films.map(film => film.querySelector("video"));
+  const sound = document.createElement("button");
+  sound.className = "moment-sound";
+  sound.type = "button";
+  stage.append(sound);
+  let audible = true;
+  function showSound() {
+    sound.textContent = audible ? "Mute" : "Sound on";
+    sound.hidden = current < 0;
+  }
+  function start(video) {
+    video.muted = !audible;
+    video.play().catch(error => {
+      if (videos[current] !== video || error.name !== "NotAllowedError" || video.muted) return;
+      audible = false;
+      video.muted = true;
+      showSound();
+      video.play().catch(() => {});
+    });
+  }
+  sound.onclick = () => {
+    if (current < 0) return;
+    audible = !audible;
+    start(videos[current]);
+    showSound();
+  };
+  videos.forEach(video => video.addEventListener("volumechange", () => {
+    if (videos[current] !== video) return;
+    audible = !video.muted;
+    showSound();
+  }));
+  showSound();
   function activate(next) {
     if (next === current) return;
     if (current >= 0) {
@@ -108,14 +135,13 @@
       films[current].inert = true;
     }
     current = next;
+    showSound();
     if (next < 0) return;
 
     const video = videos[next];
     films[next].inert = false;
-    video.muted = true;
     if (video.readyState >= 1) video.currentTime = 0;
-    // Native controls remain available when a device blocks autoplay.
-    video.play().catch(() => {});
+    start(video);
     const upcoming = videos[next+1];
     if (upcoming && !navigator.connection?.saveData) upcoming.preload = "metadata";
   }
@@ -135,7 +161,7 @@
       film.classList.toggle("past",i<index);
       film.style.pointerEvents = i===index ? "auto" : "none";
     });
-    activate(!document.hidden && rect.top < innerHeight*.8 && rect.bottom > innerHeight*.25 ? index : -1);
+    activate(!document.hidden && rect.top < innerHeight*.62 && rect.bottom > innerHeight*.38 ? index : -1);
   }
   function schedule() {
     if (!queued) requestAnimationFrame(drawStack);

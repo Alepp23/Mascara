@@ -231,3 +231,11 @@ body { --pink:#ff4db8; --gold:#ff9d00 }
  .studio-orbit .creator-paint{max-height:16vw}
  .studio-orbit .studio-indicator{right:19%;left:auto}
 }
+.moment-sound {position:absolute;right:12px;top:52px;z-index:2;padding:8px 12px;border:1px solid #fff6;color:white;background:#000c;font:bold 13px Helvetica,Arial,sans-serif;cursor:pointer}
+.moment-sound:is(:hover,:focus-visible){color:black;background:var(--gold)}
+@media(max-width:800px){.moment-sound{top:62px;right:8px}}
+@media(prefers-reduced-motion:no-preference){
+ .scroll-copy.in-view,.film:not([inert]) figcaption>*{animation:copy-in .72s ease-out backwards}
+ .mask-tile[data-flipped] .mask-notes :is(h2,p){animation:copy-in .5s .18s both}
+ @keyframes copy-in{from{opacity:0}to{opacity:1}}
+}

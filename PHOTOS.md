@@ -64,15 +64,17 @@ Numbering starts at top left and runs across each row of seven. These slots use 
 
 ## Match footage
 
-Short silent excerpts and poster frames, trimmed and converted to MP4, WebM and JPEG. WWE and AAA broadcast footage belongs to its respective owners. The Creative Commons license below applies only to clip 09.
+Short excerpts and poster frames, trimmed and converted to MP4, WebM and JPEG. WWE and AAA broadcast footage belongs to its respective owners. The Creative Commons license below applies only to clip 09.
 
 - 01 · [Rey & Dominik Mysterio — Double 619](https://www.wwe.com/videos/rey-mysterio-dominik-hit-logan-paul-with-double-619-wrestlemania-38-wwe-network-exclusive) · WWE
-- 02 · [Penta — Cero Miedo](https://www.wwe.com/videos/cero-miedo-penta-pins-three-former-world-champions-for-team-mexico-win-survivor-series) · WWE
+- 02 · [Penta vs Roman Reigns — Mexican Destroyer](https://www.wwe.com/videos/roman-reigns-vs-penta-world-heavyweight-title-match-raw-highlights-sept-14-2026) · WWE
 - 03 · [El Grande Americano vs Original El Grande Americano — Mask vs. Mask](https://www.wwe.com/videos/full-match-el-grande-americano-vs-original-el-grande-americano-mask-vs-mask-match) · WWE
 - 04 · [Rey Fénix vs Penta — Off the top rope](https://www.wwe.com/videos/penta-vs-rey-fenix-world-heavyweight-title-no-1-contender-s-match-raw-highlights-aug-31-2026) · WWE
 - 05 · [Sin Cara — The exploder](https://www.wwe.com/videos/sin-cara-s-thrilling-exploder) · WWE
 - 06 · [Dragon Lee vs Chad Gable — Beyond the ropes](https://www.wwe.com/videos/chad-gable-vs-dragon-lee-intercontinental-title-match-raw-highlights-sept-14-2026) · WWE
-- 07 · [La Parka — From the corner](https://www.wwe.com/videos/daga-angel-berto-vs-la-parka-el-grande-rey-fenix-title-match-lucha-libre-aaa-highlights) · WWE
+- 07 · [Kalisto — Salida del Sol](https://www.wwe.com/videos/the-usos-vs-the-new-day-vs-lucha-dragons-wwe-tag-team-title-ladder-match-wwe-tlc-2015) · WWE
 - 08 · [Rey Mysterio — The WWE debut](https://www.wwe.com/videos/rey-mysterio-makes-his-wwe-debut-smackdown-july-25-2002) · WWE
-- 09 · [Bandido vs Amazing Red](https://commons.wikimedia.org/wiki/File:Bandido_21_Plex_on_Amazin_Red.gif) · House of Glory Wrestling · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- 09 · [Bandido vs Amazing Red](https://commons.wikimedia.org/wiki/File:Bandido_21_Plex_on_Amazin_Red.gif) · House of Glory Wrestling · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Added [crowd audio from Arena Querétaro](https://commons.wikimedia.org/wiki/File:Arena_Queretaro_March_2018.webm) by EstrellaSuecia. This adaptation is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - 10 · [Team AAA vs Omos — One last table](https://www.wwe.com/videos/grande-americano-fenix-la-parka-and-mysterio-put-omos-through-a-table-lucha-libre-aaa) · WWE
+
+The three bell strikes are sampled from the end of Rey Mysterio’s WWE debut match (source 08), filtered and faded.
