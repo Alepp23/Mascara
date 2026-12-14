@@ -147,7 +147,7 @@ body { --pink:#ff4db8; --gold:#ff9d00 }
 }
 @media(prefers-reduced-motion:no-preference){.bell{animation:hero-arrive .9s .36s both}}
 
-/* Scroll through the films in date order. */
+/* Scroll through the highlights. */
 .feature-film{position:relative;height:780svh;margin:8vw 0 4vw}
 .feature-film>i{pointer-events:none}
 .film-stage{position:sticky;top:max(18svh,95px);width:min(66vw,118svh);margin:auto;aspect-ratio:16/9;padding-top:40px;box-sizing:content-box;isolation:isolate}
@@ -219,7 +219,7 @@ body { --pink:#ff4db8; --gold:#ff9d00 }
   .film-stage{padding-top:54px}
   .film figcaption{display:grid;height:54px;grid-template-columns:auto 1fr;align-content:center;gap:1px 10px}
   .film figcaption b{grid-row:span 2;font-size:18px}
-  .film figcaption span{margin:0;font-size:11px}
+  .film figcaption span{margin:0;font-size:clamp(9px,2.75vw,11px);line-height:1.1}
   .film video{height:calc(100% - 54px)}
 }
 @media(prefers-reduced-motion:no-preference){

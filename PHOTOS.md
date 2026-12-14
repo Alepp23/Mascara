@@ -64,16 +64,15 @@ Numbering starts at top left and runs across each row of seven. These slots use 
 
 ## Match footage
 
-These silent excerpts and their poster frames were trimmed, reframed where needed and converted to MP4, WebM and JPEG for this site. Each adaptation retains the license of its source.
+Short silent excerpts and poster frames, trimmed and converted to MP4, WebM and JPEG. WWE and AAA broadcast footage belongs to its respective owners. The Creative Commons license below applies only to clip 09.
 
-### EstrellaSuecia · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-
-- 01 · [Komander vs Dulce Kanela, Arena Coliseo Monterrey, 18 March 2018](https://commons.wikimedia.org/wiki/File:Komander_vs_dulce_kanela.webm)
-- 02–03 · [Vengador vs Kastigador, Arena Querétaro, 21 March 2018](https://commons.wikimedia.org/wiki/File:Arena_Queretaro_March_2018.webm)
-- 04–06 · [Arkangel Divino, Pantitlán and Coacalco, March 2020](https://commons.wikimedia.org/wiki/File:Arkangel_Divino.webm)
-- 07 · [Príncipe Aéreo, Arena San Juan Pantitlán, March 2020](https://commons.wikimedia.org/wiki/File:Principe_Aereo_vuelo.webm)
-
-### House of Glory Wrestling · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
-
-- 08–09 · [Bandido X Knee on Amazing Red, April 2026](https://commons.wikimedia.org/wiki/File:Bandido_X_Knee_on_Amazing_Red.gif)
-- 10 · [Bandido 21 Plex on Amazing Red, April 2026](https://commons.wikimedia.org/wiki/File:Bandido_21_Plex_on_Amazin_Red.gif)
+- 01 · [Rey & Dominik Mysterio — Double 619](https://www.wwe.com/videos/rey-mysterio-dominik-hit-logan-paul-with-double-619-wrestlemania-38-wwe-network-exclusive) · WWE
+- 02 · [Penta — Cero Miedo](https://www.wwe.com/videos/cero-miedo-penta-pins-three-former-world-champions-for-team-mexico-win-survivor-series) · WWE
+- 03 · [El Grande Americano vs Original El Grande Americano — Mask vs. Mask](https://www.wwe.com/videos/full-match-el-grande-americano-vs-original-el-grande-americano-mask-vs-mask-match) · WWE
+- 04 · [Rey Fénix vs Penta — Off the top rope](https://www.wwe.com/videos/penta-vs-rey-fenix-world-heavyweight-title-no-1-contender-s-match-raw-highlights-aug-31-2026) · WWE
+- 05 · [Sin Cara — The exploder](https://www.wwe.com/videos/sin-cara-s-thrilling-exploder) · WWE
+- 06 · [Dragon Lee vs Chad Gable — Beyond the ropes](https://www.wwe.com/videos/chad-gable-vs-dragon-lee-intercontinental-title-match-raw-highlights-sept-14-2026) · WWE
+- 07 · [La Parka — From the corner](https://www.wwe.com/videos/daga-angel-berto-vs-la-parka-el-grande-rey-fenix-title-match-lucha-libre-aaa-highlights) · WWE
+- 08 · [Rey Mysterio — The WWE debut](https://www.wwe.com/videos/rey-mysterio-makes-his-wwe-debut-smackdown-july-25-2002) · WWE
+- 09 · [Bandido vs Amazing Red](https://commons.wikimedia.org/wiki/File:Bandido_21_Plex_on_Amazin_Red.gif) · House of Glory Wrestling · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- 10 · [Team AAA vs Omos — One last table](https://www.wwe.com/videos/grande-americano-fenix-la-parka-and-mysterio-put-omos-through-a-table-lucha-libre-aaa) · WWE
