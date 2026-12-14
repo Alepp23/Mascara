@@ -155,8 +155,7 @@ body { --pink:#ff4db8; --gold:#ff9d00 }
 .film figcaption{height:40px;display:flex;align-items:center;gap:12px;background:var(--pink);color:#080808;font-weight:bold;letter-spacing:-.05em;padding:0 3%;text-align:left;font-size:clamp(12px,1.4vw,22px)}
 .film:nth-child(even) figcaption{background:var(--gold)}
 .film figcaption b{font-size:1.25em}
-.screen,.film video{display:block;position:relative;width:100%;height:calc(100% - 40px);background:black}
-.screen :is(img,iframe){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:none}
+.film video{display:block;position:relative;width:100%;height:calc(100% - 40px);background:black}
 .triptych .slide{transition:scale .4s,box-shadow .4s;overflow:hidden}
 .triptych .slide:is(:hover,:focus-visible){scale:1.045;box-shadow:5px 6px var(--pink);z-index:1}
 .triptych .slide img{filter:grayscale(1)}
@@ -213,9 +212,20 @@ body { --pink:#ff4db8; --gold:#ff9d00 }
 .feature-film .stars i:nth-child(7){top:60svh}
 .feature-film .stars i:nth-child(8){top:13svh}
 .film.past figcaption{color:transparent}
-.screen iframe{opacity:0;pointer-events:none;transition:opacity .25s}
-.screen iframe.playing{opacity:1;pointer-events:auto}
-.screen a span{position:absolute;bottom:6%;right:4%;padding:.7em 1em;color:black;background:var(--gold);font-weight:700;font-size:14px}
+.film figcaption strong{font-size:clamp(14px,1.6vw,26px);letter-spacing:-.055em}
+.film figcaption span{margin-left:auto;font-size:clamp(12px,1.05vw,18px);letter-spacing:-.035em}
+.film video{object-fit:contain;aspect-ratio:16/9}
+@media(max-width:800px){
+  .film-stage{padding-top:54px}
+  .film figcaption{display:grid;height:54px;grid-template-columns:auto 1fr;align-content:center;gap:1px 10px}
+  .film figcaption b{grid-row:span 2;font-size:18px}
+  .film figcaption span{margin:0;font-size:11px}
+  .film video{height:calc(100% - 54px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .film:not([inert]) figcaption strong{animation:moment-in .36s ease-out both}
+}
+@keyframes moment-in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 @media(min-width:901px){
  .studio-orbit .paint-paper{width:min(16vw,320px)}
  .studio-orbit .creator-paint{max-height:16vw}

@@ -17,8 +17,8 @@
     <script src="./studio.js" defer></script>
     <script src="./mask-creator.js?v=guest-1" defer></script>
     <script src="./archives.js?v=stack" type="module"></script>
-    <link rel="stylesheet" href="./story.css?v=stack">
-    <script src="./story.js?v=stack" defer></script>
+    <link rel="stylesheet" href="./story.css?v=moments1">
+    <script src="./story.js?v=moments1" defer></script>
   </head>
   <body>
     <main class="hero" id="top">
@@ -52,46 +52,76 @@
       </section>
       <section class="story behind">
         <header><h2 class="rise">BEHIND<br>THE MASK <i aria-hidden="true">★</i></h2><p class="rise">A mask gives a luchador a second identity. Its design helps tell the character’s story, while years of performances build its meaning for fans. Over time, that mask can carry a reputation, family legacy and a connection shared across generations.</p></header>
-        <div class="feature-film"><div class="stars"><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i></div><div class="film-stage">
-            <figure class="film">
-              <figcaption><b>1997</b> Rey Mysterio vs Eddie Guerrero</figcaption>
-              <div class="screen" data-id="jibrD6TRAZk"><a href="https://www.youtube.com/watch?v=jibrD6TRAZk" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/jibrD6TRAZk/hqdefault.jpg" alt=""><span>Watch on YouTube ↗</span></a></div>
+        <div class="feature-film" id="moments"><div class="stars"><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i></div><div class="film-stage">
+            <figure class="film" inert>
+              <figcaption id="moment-corner"><b>2018</b><strong>Watch the turnbuckle</strong><span>Komander vs Dulce Kanela</span></figcaption>
+              <video muted playsinline loop controls preload="none" poster="./assets/films/corner.jpg" aria-labelledby="moment-corner">
+                <source src="./assets/films/corner.mp4" type="video/mp4">
+                <source src="./assets/films/corner.webm" type="video/webm">
+              </video>
             </figure>
-            <figure class="film">
-              <figcaption><b>2015</b> Lucha Dragons vs The New Day</figcaption>
-              <div class="screen" data-id="wbYYLs4cbH8"><a href="https://www.youtube.com/watch?v=wbYYLs4cbH8" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/wbYYLs4cbH8/hqdefault.jpg" alt=""><span>Watch on YouTube ↗</span></a></div>
+            <figure class="film" inert>
+              <figcaption id="moment-rebound"><b>2018</b><strong>Blink and he’s down</strong><span>Vengador vs Kastigador</span></figcaption>
+              <video muted playsinline loop controls preload="none" poster="./assets/films/rebound.jpg" aria-labelledby="moment-rebound">
+                <source src="./assets/films/rebound.mp4" type="video/mp4">
+                <source src="./assets/films/rebound.webm" type="video/webm">
+              </video>
             </figure>
-            <figure class="film">
-              <figcaption><b>2018</b> Komander vs Dulce Kanela</figcaption>
-              <video muted playsinline loop controls preload="metadata" src="./assets/films/komander.webm" aria-label="Komander vs Dulce Kanela"></video>
+            <figure class="film" inert>
+              <figcaption id="moment-edge"><b>2018</b><strong>Who lands outside the ring?</strong><span>Vengador vs Kastigador</span></figcaption>
+              <video muted playsinline loop controls preload="none" poster="./assets/films/edge.jpg" aria-labelledby="moment-edge">
+                <source src="./assets/films/edge.mp4" type="video/mp4">
+                <source src="./assets/films/edge.webm" type="video/webm">
+              </video>
             </figure>
-            <figure class="film">
-              <figcaption><b>2018</b> Arena Querétaro</figcaption>
-              <video muted playsinline loop controls preload="metadata" src="./assets/films/arena.webm" aria-label="Arena Querétaro"></video>
+            <figure class="film" inert>
+              <figcaption id="moment-escape"><b>2020</b><strong>How does he get out of this?</strong><span>Arkangel Divino</span></figcaption>
+              <video muted playsinline loop controls preload="none" poster="./assets/films/escape.jpg" aria-labelledby="moment-escape">
+                <source src="./assets/films/escape.mp4" type="video/mp4">
+                <source src="./assets/films/escape.webm" type="video/webm">
+              </video>
             </figure>
-            <figure class="film">
-              <figcaption><b>2020</b> Arkangel Divino</figcaption>
-              <video muted playsinline loop controls preload="metadata" src="./assets/films/arkangel.webm" aria-label="Arkangel Divino"></video>
+            <figure class="film" inert>
+              <figcaption id="moment-spin"><b>2020</b><strong>One spin changes everything</strong><span>Arkangel Divino</span></figcaption>
+              <video muted playsinline loop controls preload="none" poster="./assets/films/spin.jpg" aria-labelledby="moment-spin">
+                <source src="./assets/films/spin.mp4" type="video/mp4">
+                <source src="./assets/films/spin.webm" type="video/webm">
+              </video>
             </figure>
-            <figure class="film">
-              <figcaption><b>2020</b> Príncipe Aéreo</figcaption>
-              <video muted playsinline loop controls preload="metadata" src="./assets/films/principe.webm" aria-label="Príncipe Aéreo"></video>
+            <figure class="film" inert>
+              <figcaption id="moment-flight"><b>2020</b><strong>Front row, look up</strong><span>Arkangel Divino</span></figcaption>
+              <video muted playsinline loop controls preload="none" poster="./assets/films/flight.jpg" aria-labelledby="moment-flight">
+                <source src="./assets/films/flight.mp4" type="video/mp4">
+                <source src="./assets/films/flight.webm" type="video/webm">
+              </video>
             </figure>
-            <figure class="film">
-              <figcaption><b>2023</b> Rey vs Dominik Mysterio</figcaption>
-              <div class="screen" data-id="hip6IROesVA"><a href="https://www.youtube.com/watch?v=hip6IROesVA" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/hip6IROesVA/hqdefault.jpg" alt=""><span>Watch on YouTube ↗</span></a></div>
+            <figure class="film" inert>
+              <figcaption id="moment-dive"><b>2020</b><strong>Where did he go?</strong><span>Príncipe Aéreo</span></figcaption>
+              <video muted playsinline loop controls preload="none" poster="./assets/films/dive.jpg" aria-labelledby="moment-dive">
+                <source src="./assets/films/dive.mp4" type="video/mp4">
+                <source src="./assets/films/dive.webm" type="video/webm">
+              </video>
             </figure>
-            <figure class="film">
-              <figcaption><b>2025</b> Penta vs Chad Gable</figcaption>
-              <div class="screen" data-id="8nfn4rJziNE"><a href="https://www.youtube.com/watch?v=8nfn4rJziNE" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/8nfn4rJziNE/hqdefault.jpg" alt=""><span>Watch on YouTube ↗</span></a></div>
+            <figure class="film" inert>
+              <figcaption id="moment-catch"><b>2026</b><strong>Caught in midair</strong><span>Bandido vs Amazing Red</span></figcaption>
+              <video muted playsinline loop controls preload="none" poster="./assets/films/catch.jpg" aria-labelledby="moment-catch">
+                <source src="./assets/films/catch.mp4" type="video/mp4">
+                <source src="./assets/films/catch.webm" type="video/webm">
+              </video>
             </figure>
-            <figure class="film">
-              <figcaption><b>2025</b> Bandido vs Chris Jericho</figcaption>
-              <div class="screen" data-id="DQ6E9Tbr77k"><a href="https://www.youtube.com/watch?v=DQ6E9Tbr77k" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/DQ6E9Tbr77k/hqdefault.jpg" alt=""><span>Watch on YouTube ↗</span></a></div>
+            <figure class="film" inert>
+              <figcaption id="moment-knee"><b>2026</b><strong>Watch Bandido’s knee</strong><span>Bandido vs Amazing Red</span></figcaption>
+              <video muted playsinline loop controls preload="none" poster="./assets/films/knee.jpg" aria-labelledby="moment-knee">
+                <source src="./assets/films/knee.mp4" type="video/mp4">
+                <source src="./assets/films/knee.webm" type="video/webm">
+              </video>
             </figure>
-            <figure class="film">
-              <figcaption><b>2026</b> Grande Americano, Rey Fénix &amp; La Parka</figcaption>
-              <div class="screen" data-id="-3aNKHss2W0"><a href="https://www.youtube.com/watch?v=-3aNKHss2W0" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/-3aNKHss2W0/hqdefault.jpg" alt=""><span>Watch on YouTube ↗</span></a></div>
+            <figure class="film" inert>
+              <figcaption id="moment-bridge"><b>2026</b><strong>Can he hold the bridge?</strong><span>Bandido vs Amazing Red</span></figcaption>
+              <video muted playsinline loop controls preload="none" poster="./assets/films/bridge.jpg" aria-labelledby="moment-bridge">
+                <source src="./assets/films/bridge.mp4" type="video/mp4">
+                <source src="./assets/films/bridge.webm" type="video/webm">
+              </video>
             </figure>
           </div>
         </div>

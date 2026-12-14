@@ -100,69 +100,24 @@
   const stage = deck.querySelector(".film-stage");
   const films = [...stage.querySelectorAll(".film")];
   let current = -1, queued = false;
-  let player, api, timeout, pending;
-  function loadPlayer() {
-    if (!api) api = new Promise(resolve => {
-      window.onYouTubeIframeAPIReady = () => resolve(window.YT);
-      const script = document.createElement("script");
-      script.src = "https://www.youtube.com/iframe_api";
-      document.head.append(script);
-    });
-    return api;
-  }
-  function stopPlayer() {
-    clearTimeout(pending);
-    clearTimeout(timeout);
-    player?.destroy();
-    player = null;
-  }
+  const videos = films.map(film => film.querySelector("video"));
   function activate(next) {
     if (next === current) return;
-    const old = films[current];
-    old?.querySelector("video")?.pause();
-    stopPlayer();
-    current = next;
-    films.forEach((film,index) => film.inert = index !== next);
-    const active = films[next];
-    if (!active) return;
-    const local = active.querySelector("video");
-    if (local) {
-      local.muted = true;
-      local.play().catch(() => {});
-      return;
+    if (current >= 0) {
+      videos[current].pause();
+      films[current].inert = true;
     }
-    const screen = active.querySelector(".screen");
-    pending = setTimeout(() => loadPlayer().then(YT => {
-      if (current !== next || player) return;
-      const mount = document.createElement("div");
-      screen.append(mount);
-      player = new YT.Player(mount, {
-        videoId:screen.dataset.id,
-        playerVars:{playsinline:1,rel:0,origin:location.origin},
-        events:{
-          onReady({target}) {
-            if (target !== player) return;
-            target.mute();
-            target.playVideo();
-          },
-          onStateChange({target,data}) {
-            if (target !== player) return;
-            if (data === YT.PlayerState.PLAYING) {
-              clearTimeout(timeout);
-              target.getIframe().classList.add("playing");
-            }
-            if (data === YT.PlayerState.ENDED) target.playVideo();
-          },
-          onError({target}) { if (target === player) stopPlayer(); },
-          onAutoplayBlocked({target}) {
-            if (target !== player) return;
-            clearTimeout(timeout);
-            target.getIframe().classList.add("playing");
-          }
-        }
-      });
-      timeout = setTimeout(stopPlayer,12000);
-    }),180);
+    current = next;
+    if (next < 0) return;
+
+    const video = videos[next];
+    films[next].inert = false;
+    video.muted = true;
+    if (video.readyState >= 1) video.currentTime = 0;
+    // Native controls remain available when a device blocks autoplay.
+    video.play().catch(() => {});
+    const upcoming = videos[next+1];
+    if (upcoming && !navigator.connection?.saveData) upcoming.preload = "metadata";
   }
   function drawStack() {
     queued = false;

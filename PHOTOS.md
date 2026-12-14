@@ -64,12 +64,16 @@ Numbering starts at top left and runs across each row of seven. These slots use 
 
 ## Match footage
 
-Original WebM clips by EstrellaSuecia, distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+These silent excerpts and their poster frames were trimmed, reframed where needed and converted to MP4, WebM and JPEG for this site. Each adaptation retains the license of its source.
 
-- [Komander vs Dulce Kanela, March 2018](https://commons.wikimedia.org/wiki/File:Komander_vs_dulce_kanela.webm)
-- [Príncipe Aéreo, March 2020](https://commons.wikimedia.org/wiki/File:Principe_Aereo_vuelo.webm)
+### EstrellaSuecia · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-- [Arena Querétaro, March 2018](https://commons.wikimedia.org/wiki/File:Arena_Queretaro_March_2018.webm)
-- [Arkangel Divino, March 2020](https://commons.wikimedia.org/wiki/File:Arkangel_Divino.webm)
+- 01 · [Komander vs Dulce Kanela, Arena Coliseo Monterrey, 18 March 2018](https://commons.wikimedia.org/wiki/File:Komander_vs_dulce_kanela.webm)
+- 02–03 · [Vengador vs Kastigador, Arena Querétaro, 21 March 2018](https://commons.wikimedia.org/wiki/File:Arena_Queretaro_March_2018.webm)
+- 04–06 · [Arkangel Divino, Pantitlán and Coacalco, March 2020](https://commons.wikimedia.org/wiki/File:Arkangel_Divino.webm)
+- 07 · [Príncipe Aéreo, Arena San Juan Pantitlán, March 2020](https://commons.wikimedia.org/wiki/File:Principe_Aereo_vuelo.webm)
 
-Official YouTube players show [WCW 1997](https://www.youtube.com/watch?v=jibrD6TRAZk), [WWE 2015](https://www.youtube.com/watch?v=wbYYLs4cbH8), [WWE 2023](https://www.youtube.com/watch?v=hip6IROesVA), [WWE 2025](https://www.youtube.com/watch?v=8nfn4rJziNE), [AEW 2025](https://www.youtube.com/watch?v=DQ6E9Tbr77k) and [AAA 2026](https://www.youtube.com/watch?v=-3aNKHss2W0).
+### House of Glory Wrestling · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
+- 08–09 · [Bandido X Knee on Amazing Red, April 2026](https://commons.wikimedia.org/wiki/File:Bandido_X_Knee_on_Amazing_Red.gif)
+- 10 · [Bandido 21 Plex on Amazing Red, April 2026](https://commons.wikimedia.org/wiki/File:Bandido_21_Plex_on_Amazin_Red.gif)
