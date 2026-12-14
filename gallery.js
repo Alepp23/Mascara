@@ -35,12 +35,7 @@ for (const tile of grid.children) {
   const toggle = tile.querySelector(".mask-toggle");
   const card = { tile, toggle, back: tile.querySelector(".mask-back"), hovered: false };
   toggle.hidden = false;
-  card.back.addEventListener("wheel", (event) => {
-    if (event.ctrlKey) return;
-    event.preventDefault();
-    const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? innerHeight : 1;
-    window.scrollBy({ top: event.deltaY * unit, left: event.deltaX * unit, behavior: "instant" });
-  }, { passive: false });
+
 
   tile.addEventListener("pointerenter", (event) => {
     if (event.pointerType !== "mouse") return;
@@ -187,7 +182,7 @@ const entranceObserver = new IntersectionObserver((entries) => {
 for (const [index, tile] of Array.from(grid.children).entries()) {
   const front = tile.querySelector(".mask-front");
   front.dataset.reveal = "";
-  front.style.setProperty("--fade-delay", `${index % 5 * 45}ms`);
+  front.style.setProperty("--fade-delay", `${index % 7 * 45}ms`);
   entranceObserver.observe(front);
 }
 for (const part of document.querySelectorAll(".mask-marquee, .studio-intro, .studio-viewer, .studio-design-panel")) {

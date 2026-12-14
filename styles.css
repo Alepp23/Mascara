@@ -357,13 +357,6 @@ body {
   }
 }
 
-@media (width > 900px) {
-  .mask-tile:nth-child(n + 11):nth-child(-n + 15) { block-size: calc(382 * var(--design-px)); }
-  .mask-tile:nth-child(5n + 1) { --column-drop: var(--outer-left); }
-  .mask-tile:nth-child(5n + 2) { --column-drop: var(--inner-left); }
-  .mask-tile:nth-child(5n + 4) { --column-drop: var(--inner-right); }
-  .mask-tile:nth-child(5n + 5) { --column-drop: var(--outer-right); }
-}
 
 @media (width <= 900px) {
   .hero {
