@@ -33,26 +33,6 @@
     }
   }, {rootMargin:"0px 0px -6%"});
   document.querySelectorAll(".rise").forEach(el => reveal.observe(el));
-  const slides = document.querySelector(".slides");
-  let timer;
-  new IntersectionObserver(([entry]) => {
-    clearInterval(timer);
-    if (entry.isIntersecting) timer = setInterval(() => {
-      if (!document.hidden) slides.classList.toggle("alternate");
-    }, 3000);
-  }).observe(slides);
-
-  for (const button of document.querySelectorAll("[data-video]")) {
-    button.onclick = () => {
-      const player = document.createElement("iframe");
-      player.title = button.getAttribute("aria-label");
-      player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      player.allowFullscreen = true;
-      player.src = "https://www.youtube-nocookie.com/embed/" + button.dataset.video + "?autoplay=1&playsinline=1";
-      button.replaceWith(player);
-    };
-  }
-
   // Derive the reverse face from the visible crop, including new portraits.
   const sample = document.createElement("canvas");
   sample.width = sample.height = 16;
@@ -60,6 +40,15 @@
   for (const img of document.querySelectorAll(".mask-front img")) {
     function tint() {
       if (!img.naturalWidth) return;
+      if (img.dataset.crop) {
+        const [x,y,size] = img.dataset.crop.split(",").map(Number);
+        const height = 16500 / size;
+        const width = height * img.naturalWidth / img.naturalHeight * 316 / 264;
+        img.style.width = width+"%";
+        img.style.height = height+"%";
+        img.style.left = Math.max(100-width,Math.min(0,50-x*width/165))+"%";
+        img.style.top = Math.max(100-height,Math.min(0,50-y*height/165))+"%";
+      }
       const {width,height,top,left} = img.style;
       const w = parseFloat(width) || 100, h = parseFloat(height) || 100;
       ctx.drawImage(img, (parseFloat(left)||0)*.16, (parseFloat(top)||0)*.16, w*.16,h*.16);
@@ -78,23 +67,127 @@
     else img.addEventListener("load",tint,{once:true});
   }
 
-  const orbit = document.querySelector("#orbit");
+  const cycle = new IntersectionObserver(entries => {
+    for (const {target,isIntersecting} of entries) {
+      clearInterval(target.timer);
+      if (isIntersecting) target.timer = setInterval(() => {
+        if (!document.hidden) target.classList.toggle("alternate");
+      },3000);
+    }
+  });
+  document.querySelectorAll(".slides,.triptych").forEach(group => cycle.observe(group));
+
+  // Two complete laps keep every glyph on the path, even across the seam.
+  const path = document.querySelector("#orbit");
   const label = document.querySelector(".studio-orbit textPath");
-  const circumference = orbit.getTotalLength();
-  label.setAttribute("textLength", circumference * 2);
+  const lap = path.getTotalLength()/2;
+  const phrase = label.textContent;
+  label.textContent = phrase.repeat(5);
+  label.setAttribute("textLength",lap);
+  label.setAttribute("lengthAdjust","spacingAndGlyphs");
+  label.setAttribute("spacing","exact");
   const loop = document.createElementNS("http://www.w3.org/2000/svg","animate");
-  for (const [attr,value] of Object.entries({attributeName:"startOffset",from:-circumference,to:0,dur:"36s",repeatCount:"indefinite"}))
+  for (const [attr,value] of Object.entries({attributeName:"startOffset",from:0,to:lap,dur:"36s",repeatCount:"indefinite"}))
     loop.setAttribute(attr,value);
-  function setMotion() {
+  function motionChanged() {
     if (motion.matches) loop.remove();
     else label.append(loop);
   }
-  setMotion();
-  motion.addEventListener("change",setMotion);
+  motionChanged();
+  motion.addEventListener("change",motionChanged);
+
+  const deck = document.querySelector(".feature-film");
+  const stage = deck.querySelector(".film-stage");
+  const films = [...stage.querySelectorAll(".film")];
+  let current = -1, queued = false;
+  let player, api, timeout, pending;
+  function loadPlayer() {
+    if (!api) api = new Promise(resolve => {
+      window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      document.head.append(script);
+    });
+    return api;
+  }
+  function stopPlayer() {
+    clearTimeout(pending);
+    clearTimeout(timeout);
+    player?.destroy();
+    player = null;
+  }
+  function activate(next) {
+    if (next === current) return;
+    const old = films[current];
+    old?.querySelector("video")?.pause();
+    stopPlayer();
+    current = next;
+    films.forEach((film,index) => film.inert = index !== next);
+    const active = films[next];
+    if (!active) return;
+    const local = active.querySelector("video");
+    if (local) {
+      local.muted = true;
+      local.play().catch(() => {});
+      return;
+    }
+    const screen = active.querySelector(".screen");
+    pending = setTimeout(() => loadPlayer().then(YT => {
+      if (current !== next || player) return;
+      const mount = document.createElement("div");
+      screen.append(mount);
+      player = new YT.Player(mount, {
+        videoId:screen.dataset.id,
+        playerVars:{playsinline:1,rel:0,origin:location.origin},
+        events:{
+          onReady({target}) {
+            if (target !== player) return;
+            target.mute();
+            target.playVideo();
+          },
+          onStateChange({target,data}) {
+            if (target !== player) return;
+            if (data === YT.PlayerState.PLAYING) {
+              clearTimeout(timeout);
+              target.getIframe().classList.add("playing");
+            }
+            if (data === YT.PlayerState.ENDED) target.playVideo();
+          },
+          onError({target}) { if (target === player) stopPlayer(); },
+          onAutoplayBlocked({target}) {
+            if (target !== player) return;
+            clearTimeout(timeout);
+            target.getIframe().classList.add("playing");
+          }
+        }
+      });
+      timeout = setTimeout(stopPlayer,12000);
+    }),180);
+  }
+  function drawStack() {
+    queued = false;
+    const bounds = deck.getBoundingClientRect();
+    const rect = stage.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, (parseFloat(getComputedStyle(stage).top)-bounds.top) / Math.max(1,bounds.height-rect.height)));
+    const position = Math.max(0, progress * films.length - .55);
+    const index = Math.min(films.length-1, Math.floor(position+.25));
+    films.forEach((film,i) => {
+      const entry = Math.min(1,Math.max(0, (i-position)*1.7));
+      const depth = Math.min(5,Math.max(0,position-i-.15));
+      film.style.transform = motion.matches ? "none" :
+        "translateY("+ (entry*116-depth*2.7) +"%) scale("+(1-depth*.045)+")";
+      film.style.opacity = motion.matches ? Number(i===index) : Math.min(1,(1-entry)*3);
+      film.classList.toggle("past",i<index);
+      film.style.pointerEvents = i===index ? "auto" : "none";
+    });
+    activate(!document.hidden && rect.top < innerHeight*.8 && rect.bottom > innerHeight*.25 ? index : -1);
+  }
+  function schedule() {
+    if (!queued) requestAnimationFrame(drawStack);
+    queued = true;
+  }
+  window.addEventListener("scroll",schedule,{passive:true});
+  window.addEventListener("resize",schedule);
+  document.addEventListener("visibilitychange",() => document.hidden ? activate(-1) : schedule());
+  drawStack();
 })();
-document.querySelector("#create-tab").addEventListener("click", () => {
-  document.querySelector("#try-on").scrollIntoView({block:"start"});
-});
-document.querySelector("#preset-tab").addEventListener("click", () => {
-  document.querySelector(".studio-controls").scrollIntoView({block:"center"});
-});

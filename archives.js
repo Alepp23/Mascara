@@ -80,8 +80,7 @@ async function load(reset = false) {
     loaded = true;
     cursor = result.nextCursor;
     more.hidden = !cursor;
-    status.textContent = seen.size ? `${seen.size} community ${seen.size === 1 ? "mask" : "masks"} · Newest first` :
-      "The collection starts with you. Create a mask and share it as a guest.";
+    status.textContent = seen.size ? "" : "No masks yet.";
   } catch (error) {
     status.textContent = "Couldn't load the collection. Check your connection and try Refresh.";
   } finally {

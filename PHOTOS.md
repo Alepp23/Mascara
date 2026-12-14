@@ -61,3 +61,15 @@ Numbering starts at top left and runs across each row of seven. These slots use 
 - [NJPW · El Desperado](https://www.njpw1972.com/profile/732)
 - [AEW · Bandido and Komander](https://www.allelitewrestling.com/news/aew-collision-results-for-february-8-2025)
 - [Luchawiki · Bravo Americano](https://www.luchawiki.org/index.php/Bravo_Americano)
+
+## Match footage
+
+Original WebM clips by EstrellaSuecia, distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+- [Komander vs Dulce Kanela, March 2018](https://commons.wikimedia.org/wiki/File:Komander_vs_dulce_kanela.webm)
+- [Príncipe Aéreo, March 2020](https://commons.wikimedia.org/wiki/File:Principe_Aereo_vuelo.webm)
+
+- [Arena Querétaro, March 2018](https://commons.wikimedia.org/wiki/File:Arena_Queretaro_March_2018.webm)
+- [Arkangel Divino, March 2020](https://commons.wikimedia.org/wiki/File:Arkangel_Divino.webm)
+
+Official YouTube players show [WCW 1997](https://www.youtube.com/watch?v=jibrD6TRAZk), [WWE 2015](https://www.youtube.com/watch?v=wbYYLs4cbH8), [WWE 2023](https://www.youtube.com/watch?v=hip6IROesVA), [WWE 2025](https://www.youtube.com/watch?v=8nfn4rJziNE), [AEW 2025](https://www.youtube.com/watch?v=DQ6E9Tbr77k) and [AAA 2026](https://www.youtube.com/watch?v=-3aNKHss2W0).
