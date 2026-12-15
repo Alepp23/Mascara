@@ -151,6 +151,7 @@
 
 /* Mask workshop */
 .mask-studio {
+  width:100%;
   background:var(--gold) url("./assets/hero/ink.png");
   --ink:#141316;
   --line:#534f46;
@@ -177,6 +178,22 @@
 .studio-orbit .creator-export-actions [data-action=share-mask] {box-shadow:3px 3px var(--scarlet)}
 .studio-orbit .creator-export-actions [data-action=share-mask]:hover {background:var(--paper);translate:0 -2px}
 .mask-studio :is(button,input,select):focus-visible {outline-color:var(--paper)}
+
+/* Reserve the sticky navigation inside the yellow page, including anchor jumps. */
+@media (min-width:901px) {
+  .mask-studio {
+    --headroom:calc(var(--nav-top) + clamp(46px,3.7vw,68px) + 12px);
+    --orbit-height:max(610px,100svh - var(--headroom) - 14px);
+    --work-height:min(600px,var(--orbit-height) * .52);
+    scroll-margin-top:0;
+    padding-block:var(--headroom) 14px;
+  }
+  .studio-orbit {
+    height:var(--orbit-height);
+    padding-block:calc(var(--orbit-height) * .07);
+  }
+  .studio-orbit .studio-shell {height:100%;min-height:0}
+}
 
 /* Archive prints and sign-off */
 .community-archives {width:100%;max-width:none}
