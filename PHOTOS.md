@@ -27,6 +27,16 @@ Images displayed with CSS cropping. Follow the file links for original files, au
 - [Wrestling mask](https://commons.wikimedia.org/wiki/File:Lucha_Masks.jpg) — https://www.flickr.com/photos/38298697@N05/4808699771/ · CC BY-SA 2.0
 - [El Hijo del Santo](https://commons.wikimedia.org/wiki/File:El_Hijo_del_Santo_by_Gage_Skidmore.jpg) — Gage Skidmore · CC BY-SA 3.0
 
+## Slideshow photographs
+
+Cropped to square and displayed in grayscale with CSS. Each photograph retains its linked license.
+
+- [Luchadores en Arena Coliseo.jpg](https://commons.wikimedia.org/wiki/File:Luchadores_en_Arena_Coliseo.jpg) — Clau García · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · `coliseo.jpg`
+- [Mural de luchadores en la escalera de la Arena México 05.jpg](https://commons.wikimedia.org/wiki/File:Mural_de_luchadores_en_la_escalera_de_la_Arena_M%C3%A9xico_05.jpg) — Luis Alvaz · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · `mural.jpg`
+- [´Puesto de máscaras de lucha libre.jpg](https://commons.wikimedia.org/wiki/File:%C2%B4Puesto_de_m%C3%A1scaras_de_lucha_libre.jpg) — DeBolsillo · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · `market.jpg`
+- [Colección de máscaras de figuras populares de lucha libre mexicana.jpg](https://commons.wikimedia.org/wiki/File:Colecci%C3%B3n_de_m%C3%A1scaras_de_figuras_populares_de_lucha_libre_mexicana.jpg) — Alejandro Méndez · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · `collection.jpg`
+- [Enrique Ugartechea.jpg](https://commons.wikimedia.org/wiki/File:Enrique_Ugartechea.jpg) — Agustín Víctor Casasola · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · `ugartechea.jpg`
+
 ## Gallery substitutions
 
 Numbering starts at top left and runs across each row of seven. These slots use sourced portraits instead of unnamed or repeated Figma portraits. Names describe the replacement photos only.

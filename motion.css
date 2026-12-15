@@ -4,17 +4,18 @@ html.lenis,html.lenis body {height:auto}
 :where(main,section,h1,div)[tabindex="-1"]:focus {outline:none}
 .intro-loader {
   position:fixed;inset:0;z-index:100;display:grid;place-items:center;
-  color:black;background:var(--pink);font:bold 8vw/.95 Helvetica,Arial,sans-serif;letter-spacing:-.085em;
+  background:var(--pink);perspective:620px;
   visibility:hidden;clip-path:inset(0 0 100%);pointer-events:none;
   transition:clip-path .58s cubic-bezier(.76,0,.24,1),visibility 0s .6s;
 }
 .loading .intro-loader {visibility:visible;clip-path:inset(0);transition:none}
-.intro-loader span {display:inline-block;font-size:.6em;vertical-align:middle}
-.loading .intro-loader span {animation:spin 1s var(--ease) infinite}
-.intro-loader div::after {content:"";display:block;height:4px;background:black;transform-origin:left;margin-top:.15em}
-.loading .intro-loader div::after {animation:load-in .65s var(--ease) both}
-@keyframes load-in {from{scale:0 1}to{scale:1 1}}
-@keyframes spin {to{rotate:144deg}}
+.intro-loader img {width:clamp(84px,10vw,144px);height:auto}
+.loading .intro-loader img {animation:mask-in .8s var(--out) both}
+@keyframes mask-in {
+  from {opacity:0;transform:rotateY(-100deg) rotateZ(-16deg) scale(.5)}
+  48% {opacity:1;transform:rotateY(23deg) rotateZ(4deg) scale(1.09)}
+  to {transform:none}
+}
 .hero-nav {
   min-height:42px;font-size:clamp(13px,1.1vw,22px);letter-spacing:-.055em;
   transition:background-color .3s,color .24s,box-shadow .3s;
@@ -37,26 +38,62 @@ html.lenis,html.lenis body {height:auto}
 @media(min-aspect-ratio:1.85){.hero-art .hero-photo{object-fit:contain}}
 .hero-art::before,.hero-art::after {height:100%}
 .hero-art .hero-fade {inset:auto 0 0; width:100%;height:33%;translate:none;background:linear-gradient(transparent,#000)}
-.masthead,.footer-type {
+.footer-type {
   display:flex; justify-content:center; margin:0;
   font-weight:700;letter-spacing:-.09em;line-height:1; padding-right:.09em;
 }
 .masthead {
-  position:absolute;top:max(89px,7.1vw);width:100%;color:var(--pink);
-  letter-spacing:-.076em;font-size:min(17cqw,22svh);scroll-margin-top:100px;
+  position:absolute;left:50%;top:max(88px,13svh);translate:-50%;margin:0;
+  width:min(37cqw,65svh);perspective:1000px;scroll-margin-top:110px;
+}
+.brand-plate {
+  display:block;position:relative;transform-style:preserve-3d;
+  transform:rotateX(-4deg);transition:transform .65s var(--out);
+}
+.brand-plate img {display:block;width:100%;height:auto;transform:translateZ(5px)}
+.brand-plate::before,.brand-plate::after {
+  content:"";position:absolute;inset:0;
+  mask:url("./assets/hero/wordmark.svg") center / contain no-repeat;
+  -webkit-mask:url("./assets/hero/wordmark.svg") center / contain no-repeat;
+}
+.brand-plate::before {background:#711037;transform:translate3d(0,1%,-4px)}
+.brand-plate::after {
+  background:linear-gradient(110deg,transparent 40%,#fff9 50%,transparent 60%) 160% 0 / 280% 100% no-repeat;
+  transform:translateZ(5.3px);
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.loading) .masthead {animation:lettering-in .96s .14s var(--out) backwards}
+  html:not(.loading) .brand-plate:hover::after {animation:glint .86s ease-in-out}
+  @keyframes lettering-in {
+    from {transform:perspective(750px) rotateX(-68deg) scale(.72);opacity:0}
+    65% {transform:perspective(750px) rotateX(6deg) scale(1.025);opacity:1}
+    to {transform:perspective(750px) rotateX(0) scale(1)}
+  }
+  @keyframes glint {to{background-position:-60% 0}}
 }
 .hero-description {
   top:auto;bottom:5%;left:3.5%;translate:none;width:clamp(285px,27vw,510px);
   font-size:clamp(14px,1.23vw,24px);letter-spacing:-.046em;line-height:1.13;text-align:left;text-wrap:balance;
 }
 .bell {
-  background:var(--gold);color:black;bottom:5%;right:3.5%;gap:.85em;
-  padding: .65em 1em;font-weight:bold;font-size:clamp(14px,1.3vw,24px);
-  letter-spacing:-.045em; transition:translate .45s var(--out),background-color .3s,box-shadow .3s;
+  position:absolute;display:flex;align-items:stretch;bottom:5%;right:3.5%;cursor:pointer;
+  padding:0;background:#070707;color:var(--gold);border:2px solid currentColor;border-radius:0;
+  font:inherit;font-size:clamp(14px,1.15vw,24px);font-weight:700;text-transform:uppercase;
+  letter-spacing:-.045em;isolation:isolate;
+  transition:translate .45s var(--out),scale .24s var(--ease),color .3s;
 }
-.bell img {width:2em;filter:brightness(0);transition:rotate .44s var(--ease)}
-.bell:is(:hover,:focus-visible) {color:black;background:var(--pink);box-shadow:5px 5px var(--gold)}
-.bell:hover img {rotate:15deg}
+.bell-label {display:grid;place-items:center;padding-inline:1.16em;color:white;transition:color .32s}
+.bell svg {width:3.3em;height:3.3em;padding:.35em;color:black;background:var(--gold)}
+.bell::before {
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);
+  transform:scaleX(0);transform-origin:right;transition:transform .48s var(--out);
+}
+.bell .echo {opacity:0;transform-box:fill-box;transform-origin:center;stroke-width:1.4}
+.bell .hammer {transform-origin:48px 37px}
+.bell:is(:hover,:focus-visible)::before {transform:scaleX(1)}
+.bell:is(:hover,:focus-visible) .bell-label {color:black}
+.bell:active {scale:.95}
+.bell:focus-visible {outline:2px solid white;outline-offset:5px}
 .explore {position:absolute;left:50%;translate:-50%;bottom:4%;color:white;padding:12px;overflow:hidden}
 .explore svg {display:block;transition:translate .45s var(--ease)}
 .explore:hover {color:var(--gold)}
@@ -64,9 +101,10 @@ html.lenis,html.lenis body {height:auto}
 .story p {text-wrap:balance;letter-spacing:-.037em;line-height:1.2}
 .behind h2 span {display:block}
 .behind h2 {font-size:10vw;line-height:.81}
-.story .slide {overflow:hidden}
+.story .slide {isolation:isolate;overflow:hidden;background:#080808}
 .slides .slide {transition:flex .82s var(--out)}
-.slide img {transition:opacity .88s,scale .85s var(--out),filter .65s}
+.slide img {transition:scale .85s var(--out),filter .65s}
+.slide img.showing {transition:opacity .84s ease-in-out,scale .85s var(--out),filter .65s}
 .slide:is(:hover,:focus-visible) img {scale:1.055}
 .triptych .slide {transition:scale .6s var(--out),box-shadow .55s var(--out)}
 .triptych figure:hover figcaption {color:var(--gold)}
@@ -114,7 +152,7 @@ html.lenis,html.lenis body {height:auto}
 .footer-line a {justify-self:end;padding:1.1em 0}
 .footer-line a:hover {text-decoration:underline}
 @media(prefers-reduced-motion:no-preference) {
-  html:not(.loading) :is(.masthead span,.hero-description,.bell,.hero-header,.explore),
+  html:not(.loading) :is(.hero-description,.bell,.hero-header,.explore),
   .site-footer.seen .footer-type span {animation:lift .86s var(--out) calc(.04s * var(--letter,0)) backwards}
   html:not(.loading) .hero-description {animation-delay:.27s}
   html:not(.loading) .bell,html:not(.loading) .explore {animation-delay:.38s}
@@ -139,7 +177,7 @@ html.lenis,html.lenis body {height:auto}
 @media(max-width:900px) {
   .hero-intro {height:92svh;min-height:565px}
   .hero-nav {font-size:clamp(10px,2.52vw,14px);padding-inline:1.3vw}
-  .masthead {top:12%;font-size:20vw}
+  .masthead {top:max(78px,13svh);width:min(49cqw,60svh)}
   .hero-description {font-size:15px;width:39%}
   .hero-art .hero-photo {height:83%;top:7%;bottom:auto}
 }
@@ -147,9 +185,9 @@ html.lenis,html.lenis body {height:auto}
   .hero-intro {height:96svh}
   .hero-art .hero-photo {height:70%;top:11%}
   .hero-art .hero-fade {height:29%;bottom:15%}
-  .masthead {top:max(84px,11svh)}
+  .masthead {top:max(88px,15svh);width:min(72cqw,53svh)}
   .hero-description {bottom:16%;width:91%;left:4.5%;text-align:center;font-size:clamp(13px,3.6vw,18px)}
-  .bell {bottom:4%;right:5%;padding:.6em .9em}
+  .bell {bottom:4%;right:5%}
   .explore {left:9%;bottom:3%}
   .behind h2 {font-size:15.5vw}
   .site-footer nav {grid-template-columns:repeat(3,1fr)}

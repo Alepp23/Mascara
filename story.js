@@ -5,9 +5,15 @@
   bell.addEventListener("click", () => {
     ring.currentTime = 0;
     ring.play().catch(() => {});
-    if (!motion.matches) bell.querySelector("img").animate(
-      [{rotate:"0deg"},{rotate:"-22deg"},{rotate:"12deg"},{rotate:"0deg"}],
-      {duration:380,iterations:3});
+    if (motion.matches) return;
+    for (const effect of bell.querySelectorAll(".hammer,.echo")) {
+      effect.getAnimations().forEach(animation => animation.cancel());
+    }
+    const strikes = {duration:380, iterations:3, easing:"ease-out"};
+    bell.querySelector(".hammer").animate(
+      [{rotate:"0deg"},{rotate:"-30deg",offset:.22},{rotate:"8deg"},{rotate:"0deg"}], strikes);
+    bell.querySelector(".echo").animate(
+      [{opacity:0,scale:1},{opacity:1,scale:1,offset:.22},{opacity:0,scale:1.55}], strikes);
   });
 
   // Derive the reverse face from the visible crop, including new portraits.
@@ -44,12 +50,26 @@
     else img.addEventListener("load",tint,{once:true});
   }
 
+  // All three frames change on the same beat. Keep the current photo if the next is still loading.
+  const timers = new Map();
+  function advance(group) {
+    if (document.hidden || motion.matches) return;
+    for (const frame of group.querySelectorAll(".slide")) {
+      const current = frame.querySelector(".showing");
+      const next = current.nextElementSibling || frame.firstElementChild;
+      if (!next.naturalWidth) continue;
+      frame.querySelector(".previous")?.classList.remove("previous");
+      current.classList.replace("showing","previous");
+      current.setAttribute("aria-hidden","true");
+      next.classList.add("showing");
+      next.removeAttribute("aria-hidden");
+    }
+  }
   const cycle = new IntersectionObserver(entries => {
     for (const {target,isIntersecting} of entries) {
-      clearInterval(target.timer);
-      if (isIntersecting) target.timer = setInterval(() => {
-        if (!document.hidden && !motion.matches) target.classList.toggle("alternate");
-      },3000);
+      clearInterval(timers.get(target));
+      timers.delete(target);
+      if (isIntersecting) timers.set(target,setInterval(() => advance(target),3000));
     }
   });
   document.querySelectorAll(".slides,.triptych").forEach(group => cycle.observe(group));

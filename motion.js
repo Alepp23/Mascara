@@ -61,7 +61,7 @@
     link.setAttribute("aria-label",link.textContent);
     link.replaceChildren(label);
   }
-  for (const heading of document.querySelectorAll(".masthead,.footer-type")) {
+  for (const heading of document.querySelectorAll(".footer-type")) {
     heading.setAttribute("aria-label",heading.textContent);
     heading.replaceChildren(...Array.from(heading.textContent,(char,i) => {
       const span = document.createElement("span");
@@ -89,6 +89,25 @@
       card.replaceChildren(image);
     }
     card.style.transform = "translate3d(" + x + "px," + (event.clientY-bounds.top) + "px,0) rotate(" + (x/bounds.width*18-9) + "deg)";
+  });
+  // Keep the picture still. The two faces of the lettering sit at different depths.
+  const hero = document.querySelector(".hero-intro");
+  const logo = hero.querySelector(".brand-plate");
+  let aimFrame;
+  hero.addEventListener("pointermove",event => {
+    if (event.pointerType !== "mouse" || reduce.matches || aimFrame) return;
+    aimFrame = requestAnimationFrame(() => {
+      aimFrame = undefined;
+      const box = hero.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - .5;
+      const y = (event.clientY - box.top) / box.height - .5;
+      logo.style.transform = "rotateY("+ (x*24) +"deg) rotateX("+ (-y*18) +"deg)";
+    });
+  });
+  hero.addEventListener("pointerleave", () => {
+    cancelAnimationFrame(aimFrame);
+    aimFrame = undefined;
+    logo.style.removeProperty("transform");
   });
   const bell = document.querySelector(".bell");
   bell.addEventListener("pointermove",event => {

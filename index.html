@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Máscara</title>
-    <link rel="icon" href="data:,">
+    <link rel="icon" href="./assets/hero/mascara.svg">
     <link rel="stylesheet" href="./styles.css?v=42">
     <link rel="stylesheet" href="./studio.css">
     <link rel="stylesheet" href="./updates.css?v=flow">
@@ -17,16 +17,16 @@
     <script src="./studio.js?v=flow" defer></script>
     <script src="./mask-creator.js?v=flow" defer></script>
     <script src="./archives.js?v=stack" type="module"></script>
-    <link rel="stylesheet" href="./story.css?v=flow">
-    <link rel="stylesheet" href="./motion.css?v=flow">
+    <link rel="stylesheet" href="./story.css?v=ring">
+    <link rel="stylesheet" href="./motion.css?v=ring">
     <link rel="stylesheet" href="./workbench.css?v=flow">
     <script src="./assets/lenis/lenis.min.js" defer></script>
-    <script src="./motion.js?v=flow" defer></script>
-    <script src="./story.js?v=flow" defer></script>
+    <script src="./motion.js?v=ring" defer></script>
+    <script src="./story.js?v=ring" defer></script>
   </head>
   <body>
     <div class="intro-loader" aria-hidden="true">
-      <div><span>★</span> MÁSCARA <span>★</span></div>
+      <img src="./assets/hero/mascara.svg" alt="" width="128" height="148" fetchpriority="high">
     </div>
     <script>
       // Only the opening photograph matters here. Never wait for films, tracking or archives.
@@ -38,7 +38,7 @@
         const photo = new Image();
         photo.fetchPriority = "high";
         photo.src = "./assets/hero/wrestling.png";
-        const beat = new Promise(resolve => setTimeout(resolve, 650));
+        const beat = new Promise(resolve => setTimeout(resolve, 830));
         Promise.all([beat, photo.decode()]).then(release, release);
       }
     </script>
@@ -60,18 +60,49 @@
           <img class="hero-photo" src="./assets/hero/wrestling.png" alt="" width="1920" height="1080" fetchpriority="high">
           <div class="hero-fade"></div>
         </div>
-        <h1 class="masthead" id="about">MÁSCARA</h1>
+        <h1 class="masthead" id="about">
+          <span class="brand-plate">
+            <img width="634" height="184" src="./assets/hero/wordmark.svg" alt="MÁSCARA" fetchpriority="high">
+          </span>
+        </h1>
         <p class="hero-description">Explore Mexican lucha libre culture, create your own mask, and try it on through your webcam. Discover unique designs made by the community.</p>
         <a class="explore" href="#origin" aria-label="Where it began"><svg width="32" height="40" viewBox="0 0 32 40" aria-hidden="true"><path d="M16 1v35M2 22l14 14 14-14" stroke="currentColor" stroke-width="3" fill="none"/></svg></a>
-        <button class="bell" type="button">RING THE BELL <img src="./assets/story/bell.png" alt=""></button>
+        <button class="bell" type="button">
+          <span class="bell-label">Ring the bell</span>
+          <svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+            <circle class="echo" cx="20" cy="31" r="16"/>
+            <circle cx="20" cy="31" r="15"/>
+            <circle cx="20" cy="31" r="4" fill="currentColor" stroke="none"/>
+            <path d="M10 32q0 7 8 9" stroke-width="2"/>
+            <g class="hammer"><path d="m26 11 16-8 5 9-16 8Z" fill="currentColor"/><path d="m37 14 11 23" stroke-width="4"/></g>
+          </svg>
+        </button>
       </section>
 
       <section class="story origin" id="origin">
         <h2 class="rise"><i aria-hidden="true">★</i>WHERE IT BEGAN<i aria-hidden="true">★</i></h2>
         <p class="rise">Lucha libre masks started as an occasional novelty in wrestling and grew into one of Mexico&#39;s most iconic cultural symbols during the 1930s.</p>
-        <div class="slides rise"><div class="slide" tabindex="0"><img src="./assets/story/64.png" alt="Two early masked wrestlers"><img src="./assets/story/w14.jpg" alt="El Santo"></div>
-<div class="slide" tabindex="0"><img src="./assets/story/65.png" alt="Masked wrestler in a cape"><img src="./assets/story/w28.jpg" alt="Blue Demon in film"></div>
-<div class="slide" tabindex="0"><img src="./assets/story/66.png" alt="Historic wrestling newspaper photograph"><img src="./assets/story/w26.jpg" alt="Arena México"></div></div>
+        <div class="slides rise"><div class="slide" tabindex="0">
+            <img loading="lazy" decoding="async" src="./assets/story/64.png" alt="Two early masked wrestlers" class="showing">
+            <img loading="lazy" decoding="async" src="./assets/story/w14.jpg" alt="El Santo at the microphone" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/ugartechea.jpg" alt="Enrique Ugartechea" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/w13.jpg" alt="Máscara Sagrada in the ring" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/w32.jpg" alt="Soberano Jr. in action" aria-hidden="true">
+          </div>
+<div class="slide" tabindex="0">
+            <img loading="lazy" decoding="async" src="./assets/story/65.png" alt="Masked wrestler in a cape" class="showing">
+            <img loading="lazy" decoding="async" src="./assets/story/w28.jpg" alt="Blue Demon on film" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/w35.jpg" alt="Dos Caras in 1984" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/27.png" alt="Mil Máscaras" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/w22.jpg" alt="El Hijo del Santo" aria-hidden="true">
+          </div>
+<div class="slide" tabindex="0">
+            <img loading="lazy" decoding="async" src="./assets/story/66.png" alt="Historic wrestling newspaper photograph" class="showing">
+            <img loading="lazy" decoding="async" src="./assets/story/w26.jpg" alt="Arena México" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/coliseo.jpg" alt="Luchadores at Arena Coliseo" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/mural.jpg" alt="Wrestling mural in Arena México" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/28.png" alt="Blue Demon" aria-hidden="true">
+          </div></div>
       </section>
       <section class="story behind" id="behind">
         <header><h2 class="rise"><span>BEHIND</span> <span>THE MASK <i aria-hidden="true">★</i></span></h2><p class="rise">A mask gives a luchador a second identity. Its design helps tell the character’s story, while years of performances build its meaning for fans. Over time, that mask can carry a reputation, family legacy and a connection shared across generations.</p></header>
@@ -149,9 +180,27 @@
           </div>
         </div>
         <p class="rise">A mask begins with a design, but its meaning grows through the wrestler who wears it. Its colours, shapes and symbols make a character recognisable, while years of matches and memories give it a place in fans’ lives. Some designs continue through wrestling families, linking new generations to those who came before them. Through craftsmanship, performance and shared memories, the mask becomes a tradition.</p>
-        <div class="triptych"><figure class="rise"><div class="slide" tabindex="0"><img loading="lazy" src="./assets/story/w25.jpg" alt="Lucha masks on display"><img loading="lazy" src="./assets/story/27.png" alt=""></div><figcaption>THE DESIGN</figcaption></figure>
-<figure class="rise"><div class="slide" tabindex="0"><img loading="lazy" src="./assets/story/40.png" alt="Rey Mysterio’s stitched eye panels"><img loading="lazy" src="./assets/story/w0.jpg" alt=""></div><figcaption>THE CRAFT</figcaption></figure>
-<figure class="rise"><div class="slide" tabindex="0"><img loading="lazy" src="./assets/story/w22.jpg" alt="El Hijo del Santo"><img loading="lazy" src="./assets/story/w14.jpg" alt=""></div><figcaption>THE LEGACY</figcaption></figure></div>
+        <div class="triptych"><figure class="rise"><div class="slide" tabindex="0">
+            <img loading="lazy" decoding="async" src="./assets/story/w25.jpg" alt="Lucha masks on display" class="showing">
+            <img loading="lazy" decoding="async" src="./assets/story/27.png" alt="Mil Máscaras and the letter M" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/market.jpg" alt="Wrestling masks on a market stall" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/25.png" alt="La Parka’s skull design" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/34.png" alt="Penta’s graphic mask" aria-hidden="true">
+          </div><figcaption>THE DESIGN</figcaption></figure>
+<figure class="rise"><div class="slide" tabindex="0">
+            <img loading="lazy" decoding="async" src="./assets/story/40.png" alt="Rey Mysterio’s stitched eye panels" class="showing">
+            <img loading="lazy" decoding="async" src="./assets/story/w0.jpg" alt="Blue trim on Atlantis’s mask" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/41.png" alt="Místico’s metallic trim" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/w20.jpg" alt="The sculpted silhouette of Jushin Thunder Liger" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/collection.jpg" alt="A collection of miniature lucha masks" aria-hidden="true">
+          </div><figcaption>THE CRAFT</figcaption></figure>
+<figure class="rise"><div class="slide" tabindex="0">
+            <img loading="lazy" decoding="async" src="./assets/story/w22.jpg" alt="El Hijo del Santo" class="showing">
+            <img loading="lazy" decoding="async" src="./assets/story/w14.jpg" alt="El Santo" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/w35.jpg" alt="Dos Caras" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/w13.jpg" alt="Máscara Sagrada" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="./assets/story/w28.jpg" alt="Blue Demon in a film" aria-hidden="true">
+          </div><figcaption>THE LEGACY</figcaption></figure></div>
       </section>
       <div class="mask-marquee" role="region" aria-label="Lucha libre and Máscara">
         <div class="marquee-track">
