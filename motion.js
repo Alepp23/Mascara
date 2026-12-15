@@ -93,6 +93,7 @@
   // Keep the picture still. The two faces of the lettering sit at different depths.
   const hero = document.querySelector(".hero-intro");
   const logo = hero.querySelector(".brand-plate");
+  const flyer = hero.querySelector(".dive");
   let aimFrame;
   hero.addEventListener("pointermove",event => {
     if (event.pointerType !== "mouse" || reduce.matches || aimFrame) return;
@@ -101,12 +102,14 @@
       const box = hero.getBoundingClientRect();
       const x = (event.clientX - box.left) / box.width - .5;
       const y = (event.clientY - box.top) / box.height - .5;
+      flyer.style.translate = (-x*4)+"% "+(-y*5)+"%";
       logo.style.transform = "rotateY("+ (x*24) +"deg) rotateX("+ (-y*18) +"deg)";
     });
   });
   hero.addEventListener("pointerleave", () => {
     cancelAnimationFrame(aimFrame);
     aimFrame = undefined;
+    flyer.style.removeProperty("translate");
     logo.style.removeProperty("transform");
   });
   const bell = document.querySelector(".bell");

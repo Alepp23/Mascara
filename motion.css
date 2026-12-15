@@ -4,7 +4,7 @@ html.lenis,html.lenis body {height:auto}
 :where(main,section,h1,div)[tabindex="-1"]:focus {outline:none}
 .intro-loader {
   position:fixed;inset:0;z-index:100;display:grid;place-items:center;
-  background:var(--pink);perspective:620px;
+  background:var(--scarlet);perspective:620px;
   visibility:hidden;clip-path:inset(0 0 100%);pointer-events:none;
   transition:clip-path .58s cubic-bezier(.76,0,.24,1),visibility 0s .6s;
 }
@@ -31,13 +31,6 @@ html.lenis,html.lenis body {height:auto}
 .nav-label:is(:hover,:focus-visible) span,.site-footer nav a:is(:hover,:focus-visible) span {transform:translateY(-100%)}
 .nav-label.brand {font-size:1.28em;letter-spacing:-.085em}
 .hero-intro {height:max(580px,100svh);aspect-ratio:auto;overflow:clip}
-.hero-photo {
-  width:100%;height:100%;left:0;top:0;translate:none;object-fit:cover;object-position:50% 50%;
-}
-.hero-art .hero-photo {height:100%}
-@media(min-aspect-ratio:1.85){.hero-art .hero-photo{object-fit:contain}}
-.hero-art::before,.hero-art::after {height:100%}
-.hero-art .hero-fade {inset:auto 0 0; width:100%;height:33%;translate:none;background:linear-gradient(transparent,#000)}
 .footer-type {
   display:flex; justify-content:center; margin:0;
   font-weight:700;letter-spacing:-.09em;line-height:1; padding-right:.09em;
@@ -51,25 +44,13 @@ html.lenis,html.lenis body {height:auto}
   transform:rotateX(-4deg);transition:transform .65s var(--out);
 }
 .brand-plate img {display:block;width:100%;height:auto;transform:translateZ(5px)}
-.brand-plate::before,.brand-plate::after {
-  content:"";position:absolute;inset:0;
-  mask:url("./assets/hero/wordmark.svg") center / contain no-repeat;
-  -webkit-mask:url("./assets/hero/wordmark.svg") center / contain no-repeat;
-}
-.brand-plate::before {background:#711037;transform:translate3d(0,1%,-4px)}
-.brand-plate::after {
-  background:linear-gradient(110deg,transparent 40%,#fff9 50%,transparent 60%) 160% 0 / 280% 100% no-repeat;
-  transform:translateZ(5.3px);
-}
 @media(prefers-reduced-motion:no-preference) {
   html:not(.loading) .masthead {animation:lettering-in .96s .14s var(--out) backwards}
-  html:not(.loading) .brand-plate:hover::after {animation:glint .86s ease-in-out}
   @keyframes lettering-in {
     from {transform:perspective(750px) rotateX(-68deg) scale(.72);opacity:0}
     65% {transform:perspective(750px) rotateX(6deg) scale(1.025);opacity:1}
     to {transform:perspective(750px) rotateX(0) scale(1)}
   }
-  @keyframes glint {to{background-position:-60% 0}}
 }
 .hero-description {
   top:auto;bottom:5%;left:3.5%;translate:none;width:clamp(285px,27vw,510px);
@@ -111,7 +92,7 @@ html.lenis,html.lenis body {height:auto}
 .triptych figcaption {transition:color .3s}
 .mask-toggle::before {border-radius:0}
 .mask-grid .mask-tile {transition:scale .45s var(--out),box-shadow .36s var(--ease)}
-.mask-grid .mask-tile[data-flipped] {scale:1.045;box-shadow:4px 5px var(--pink);z-index:2}
+.mask-grid .mask-tile[data-flipped] {scale:1.045;box-shadow:4px 5px var(--scarlet);z-index:2}
 .mask-card {transition:transform .62s cubic-bezier(.28,.68,.18,1)}
 .film-stage .film {transition:transform .62s var(--out),opacity .36s,visibility 0s;transform:translateY(calc(var(--depth,0)*-2.8%)) scale(calc(1 - var(--depth,0)*.047))}
 .film-stage .film.upcoming,.film-stage .film:not([style]):not(:first-of-type) {transform:translateY(102%);opacity:0;pointer-events:none}
@@ -119,7 +100,7 @@ html.lenis,html.lenis body {height:auto}
 .film-steps {display:flex;gap:5px;width:100%;position:absolute;top:100%;left:0}
 .film-steps button {flex:1;min-width:0;height:38px;cursor:pointer;background:none;border:0;padding:0}
 .film-steps button::before {content:"";display:block;width:100%;height:4px;background:#6c666c;transition:scale .32s,background .32s}
-.film-steps button[aria-current=true]::before {background:var(--pink)}
+.film-steps button[aria-current=true]::before {background:var(--scarlet)}
 .film-steps button:nth-child(even)[aria-current=true]::before {background:var(--gold)}
 .film-steps button:is(:hover,:focus-visible)::before {scale:1 1.8;background:white}
 .moment-sound {transition:background .3s,color .3s}
@@ -127,7 +108,7 @@ html.lenis,html.lenis body {height:auto}
 .archive-card:hover img {transform:scale(1.065)}
 .archive-card:hover .archive-arrow {transform:translate(3px,-3px)}
 .site-footer {
-  background:var(--pink);color:black;position:relative;overflow:clip;
+  background:var(--scarlet);color:black;position:relative;overflow:clip;
   font-size:clamp(14px,1.4vw,28px);letter-spacing:-.05em;font-weight:700;text-transform:uppercase;
 }
 .site-footer a {text-decoration:none;color:inherit}
@@ -168,7 +149,7 @@ html.lenis,html.lenis body {height:auto}
   @supports (animation-timeline:view()) {
     .hero-photo {animation:ring-depth linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
     .slide img {animation:pan linear both;animation-timeline:view()}
-    .hero-nav::before {inset:0 auto auto 0;width:100%;height:2px;background:var(--pink);transform-origin:left;animation:progress linear both;animation-timeline:scroll(root)}
+    .hero-nav::before {inset:0 auto auto 0;width:100%;height:2px;background:var(--scarlet);transform-origin:left;animation:progress linear both;animation-timeline:scroll(root)}
     @keyframes progress {from{transform:scaleX(0)}to{transform:scaleX(1)}}
     @keyframes ring-depth {to{transform:translateY(12%) scale(1.08);opacity:.45}}
     @keyframes pan {from{transform:translateY(-3%) scale(1.07)}to{transform:translateY(3%) scale(1.07)}}
@@ -179,12 +160,9 @@ html.lenis,html.lenis body {height:auto}
   .hero-nav {font-size:clamp(10px,2.52vw,14px);padding-inline:1.3vw}
   .masthead {top:max(78px,13svh);width:min(49cqw,60svh)}
   .hero-description {font-size:15px;width:39%}
-  .hero-art .hero-photo {height:83%;top:7%;bottom:auto}
 }
 @media(max-width:620px) {
   .hero-intro {height:96svh}
-  .hero-art .hero-photo {height:70%;top:11%}
-  .hero-art .hero-fade {height:29%;bottom:15%}
   .masthead {top:max(88px,15svh);width:min(72cqw,53svh)}
   .hero-description {bottom:16%;width:91%;left:4.5%;text-align:center;font-size:clamp(13px,3.6vw,18px)}
   .bell {bottom:4%;right:5%}

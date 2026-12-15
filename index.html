@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Máscara</title>
-    <link rel="icon" href="./assets/hero/mascara.svg">
+    <link rel="icon" href="./assets/hero/calavera.svg">
     <link rel="stylesheet" href="./styles.css?v=42">
     <link rel="stylesheet" href="./studio.css">
     <link rel="stylesheet" href="./updates.css?v=flow">
@@ -15,18 +15,20 @@
     <script src="./mask-materials.js" defer></script>
     <script src="./mask-renderer.js" defer></script>
     <script src="./studio.js?v=flow" defer></script>
-    <script src="./mask-creator.js?v=flow" defer></script>
+    <script src="./mask-creator.js?v=cartel" defer></script>
     <script src="./archives.js?v=stack" type="module"></script>
-    <link rel="stylesheet" href="./story.css?v=ring">
-    <link rel="stylesheet" href="./motion.css?v=ring">
-    <link rel="stylesheet" href="./workbench.css?v=flow">
+    <link rel="stylesheet" href="./story.css?v=cartel">
+    <link rel="stylesheet" href="./motion.css?v=cartel">
+    <link rel="stylesheet" href="./workbench.css?v=cartel">
+    <link rel="preload" href="./assets/hero/cartel.otf" as="font" type="font/otf" crossorigin>
+    <link rel="stylesheet" href="./poster.css?v=1">
     <script src="./assets/lenis/lenis.min.js" defer></script>
-    <script src="./motion.js?v=ring" defer></script>
-    <script src="./story.js?v=ring" defer></script>
+    <script src="./motion.js?v=cartel" defer></script>
+    <script src="./story.js?v=cartel" defer></script>
   </head>
   <body>
     <div class="intro-loader" aria-hidden="true">
-      <img src="./assets/hero/mascara.svg" alt="" width="128" height="148" fetchpriority="high">
+      <img src="./assets/hero/sello.svg" alt="" width="600" height="600" fetchpriority="high">
     </div>
     <script>
       // Only the opening photograph matters here. Never wait for films, tracking or archives.
@@ -34,11 +36,11 @@
         const root = document.documentElement;
         root.classList.add("loading");
         const release = () => root.classList.remove("loading");
-        setTimeout(release, 1800);
+        setTimeout(release, 2250);
         const photo = new Image();
         photo.fetchPriority = "high";
         photo.src = "./assets/hero/wrestling.png";
-        const beat = new Promise(resolve => setTimeout(resolve, 830));
+        const beat = new Promise(resolve => setTimeout(resolve, 1050));
         Promise.all([beat, photo.decode()]).then(release, release);
       }
     </script>
@@ -57,12 +59,36 @@
 
       <section class="hero-intro" aria-labelledby="about">
         <div class="hero-art" aria-hidden="true">
-          <img class="hero-photo" src="./assets/hero/wrestling.png" alt="" width="1920" height="1080" fetchpriority="high">
-          <div class="hero-fade"></div>
+          <svg class="hero-photo" viewBox="730 395 396 300" fill="currentColor">
+            <defs>
+              <path id="flyer" d="M774 486l6-6 11 3-1-5 12 8 20 7 34 5 28 13 9 1 16-10 7 8-2 12 13 7 26-2 25-14 22-24 25-10 25-6 12-12 3-14 6 1-1 10 10-12 10 8 2 9-16 14 9 4 1 8-30-2-42 18-22 36-10 16-8 29-17 9-3 18-12 4-21-6-22-4-24 13-24 7-21-7-2-17 5-25 13-47-7-15-24-10-20 10-3-6 9-6-25-8Z M847 518l6 12-10 43 15 9 22-8 21-16-33-31Z"/>
+              <clipPath id="silhouette"><use href="#flyer" clip-rule="evenodd"/></clipPath>
+              <pattern id="dots" width="1.9" height="1.9" patternTransform="rotate(27)" patternUnits="userSpaceOnUse">
+                <circle cx=".9" cy=".9" r=".57"/>
+              </pattern>
+              <path id="spark" d="m0-12 3 8 10 1-8 6 3 10-8-6-9 5 4-9-8-6 10-1Z"/>
+            </defs>
+            <g class="impact">
+              <path class="burst" fill="var(--scarlet)" d="m814 508-46-58 93 27-32-63 77 49 9-66 31 70 69-68-23 77 90-49-43 71 81-10-77 47 73 37-92-2 60 72-87-36 26 78-65-70-17 78-25-76-79 74 41-85-108 43 77-73-116 6 99-51-92-31Z"/>
+            </g>
+            <path d="m795 555-52 10 47-5Zm70-95-54-50 45 50Zm23-1-20-29 16 32Zm137 102 74 34-78-28Zm-2 14 40 29-43-24Zm-147 51-41 52 33-51Z"/>
+            <use href="#spark" transform="translate(786 611) rotate(-12)"/>
+            <use href="#spark" transform="translate(761 588) scale(.55)"/>
+            <use href="#spark" transform="translate(1050 420) rotate(15) scale(.87)"/>
+            <use href="#spark" transform="translate(1060 652) rotate(12) scale(.72)"/>
+            <g class="dive">
+              <use href="#flyer" stroke="currentColor" stroke-width="10" stroke-linejoin="round" transform="translate(2 4)"/>
+              <use href="#flyer" stroke="var(--paper)" stroke-width="8" stroke-linejoin="round"/>
+              <g clip-path="url(#silhouette)">
+                <image href="./assets/hero/wrestling.png" width="1920" height="1080" style="filter:contrast(1.34) brightness(1.32) sepia(.32)"/>
+                <path fill="url(#dots)" opacity=".38" d="M770 440h330v200H770z"/>
+              </g>
+            </g>
+          </svg>
         </div>
         <h1 class="masthead" id="about">
           <span class="brand-plate">
-            <img width="634" height="184" src="./assets/hero/wordmark.svg" alt="MÁSCARA" fetchpriority="high">
+            <img width="600" height="600" src="./assets/hero/sello.svg" alt="MÁSCARA · Lucha libre" fetchpriority="high">
           </span>
         </h1>
         <p class="hero-description">Explore Mexican lucha libre culture, create your own mask, and try it on through your webcam. Discover unique designs made by the community.</p>
@@ -876,7 +902,7 @@
             <label class="editor-select">Coverage
               <select name="coverage"><option value="full">Full face</option><option value="mouth">Full face · open mouth</option><option value="half">Half mask</option><option value="domino">Eye mask</option></select>
             </label>
-            <label class="editor-color"><span>Mask color</span><input type="color" name="base" value="#991331"></label>
+            <label class="editor-color"><span>Mask color</span><input type="color" name="base" value="#ed1829"></label>
             <label class="editor-select">Pattern
               <select name="pattern"><option value="wings">Wings</option><option value="rays">Sunburst</option><option value="strike">Lightning</option><option value="plain">Plain</option></select>
             </label>
@@ -897,7 +923,7 @@
             <label class="editor-select">Eye shape
               <select name="eyes"><option value="classic">Classic</option><option value="angular">Angular</option><option value="round">Round</option><option value="cat">Cat eye</option><option value="diamond">Diamond</option></select>
             </label>
-            <label class="editor-color"><span>Trim color</span><input type="color" name="trim" value="#f0cc79"></label>
+            <label class="editor-color"><span>Trim color</span><input type="color" name="trim" value="#f4e8ca"></label>
             <label class="editor-range" for="control-eye-width"><span>Width<output for="control-eye-width">100%</output></span>
               <input id="control-eye-width" type="range" name="eye-width" min="65" max="150" value="100" data-unit="%">
             </label>
@@ -918,7 +944,7 @@
             <label class="editor-select">Emblem
               <select name="emblem"><option value="star">Star</option><option value="bolt">Lightning</option><option value="cross">Cross</option><option value="flame">Flame</option><option value="diamond">Diamond</option><option value="crown">Crown</option><option value="heart">Heart</option><option value="none">None</option></select>
             </label>
-            <label class="editor-color"><span>Emblem color</span><input type="color" name="symbol" value="#f0cc79"></label>
+            <label class="editor-color"><span>Emblem color</span><input type="color" name="symbol" value="#f1d70c"></label>
             <label class="editor-range" for="control-emblem-size"><span>Size<output for="control-emblem-size">100%</output></span>
               <input id="control-emblem-size" type="range" name="emblem-size" min="40" max="170" value="100" data-unit="%">
             </label>

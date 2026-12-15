@@ -610,7 +610,8 @@
     row.className = "color-line";
     label.before(row);
     row.append(label);
-    const colors = [input.value, "#fc518f", "#ff9d00", "#ffdf31", "#52da9f", "#4778ff", "#8d52f4", "#faf7ef", "#111111"];
+    const palette = ["#ed1829", "#ff9d00", "#f1d70c", "#52da9f", "#4778ff", "#8d52f4", "#f4e8ca", "#141316", "#fc518f"];
+    const colors = [...new Set([input.value, ...palette])].slice(0, 9);
     const chips = colors.map(color => {
       const chip = document.createElement("button");
       chip.type = "button";

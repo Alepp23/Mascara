@@ -1,15 +1,17 @@
 (() => {
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const bell = document.querySelector(".bell");
+  const burst = document.querySelector(".hero-art .burst");
   const ring = new Audio("./assets/films/bell.mp3");
   bell.addEventListener("click", () => {
     ring.currentTime = 0;
     ring.play().catch(() => {});
     if (motion.matches) return;
-    for (const effect of bell.querySelectorAll(".hammer,.echo")) {
+    for (const effect of [burst, ...bell.querySelectorAll(".hammer,.echo")]) {
       effect.getAnimations().forEach(animation => animation.cancel());
     }
     const strikes = {duration:380, iterations:3, easing:"ease-out"};
+    burst.animate([{scale:1},{scale:1.056,offset:.22},{scale:1}], strikes);
     bell.querySelector(".hammer").animate(
       [{rotate:"0deg"},{rotate:"-30deg",offset:.22},{rotate:"8deg"},{rotate:"0deg"}], strikes);
     bell.querySelector(".echo").animate(

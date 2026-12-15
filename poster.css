@@ -1,0 +1,212 @@
+/* Screen-printed lettering, paper and two spot colours */
+@font-face {
+  font-family: Cartel;
+  src: url("./assets/hero/cartel.otf") format("opentype");
+  font-display: swap;
+}
+:root {
+  --paper: #f4e8ca;
+  --ink: #141316;
+  --gold: #f1d70c;
+  --scarlet: #ed1829;
+  --red: var(--scarlet);
+  --display: Cartel, Impact, "Arial Black", sans-serif;
+  background: var(--ink);
+  color: var(--paper);
+}
+::selection { background: var(--ink); color: var(--gold) }
+.intro-loader,.hero-intro,.site-footer {
+  background: var(--gold);
+  color: var(--ink);
+  isolation: isolate;
+}
+.intro-loader::after,.hero-intro::after,.site-footer::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  background: url("./assets/hero/ink.png");
+  pointer-events: none;
+  z-index: 4;
+}
+.intro-loader img {width:min(57vw,45svh,350px)}
+.loading .intro-loader img {animation:stamp 1s var(--out) both}
+@keyframes stamp {
+  from {opacity:0;transform:scale(1.65) rotate(-21deg)}
+  27% {opacity:1;transform:scale(.92) rotate(6deg)}
+  53% {transform:scale(1.04) rotate(-4deg)}
+  to {transform:scale(1)}
+}
+.hero-nav {
+  height:clamp(46px,3.7vw,68px);
+  color:var(--paper);
+  background:#141316f2;
+  text-shadow:none;
+  box-shadow:none;
+  padding-inline:1.5%;
+  letter-spacing:-.02em;
+}
+.hero-nav::after {display:none}
+.nav-label.brand,.story h2,.triptych figcaption,.archives-heading h2,.footer-type,
+.bell-label,.studio-orbit>svg,.studio-orbit::before,#share-mask-title {
+  font-family:var(--display);
+  font-weight:400;
+  letter-spacing:.005em;
+  text-transform:uppercase;
+}
+.nav-label.brand {color:var(--gold);font-size:1.52em}
+.hero-nav:is(:hover,:focus-within) .brand {color:inherit}
+.hero-nav:is(:hover,:has(:focus-visible)) {background-color:var(--scarlet);color:var(--ink)}
+.hero-nav:has(.brand:is(:hover,:focus-visible)) {background:var(--gold);color:var(--ink);box-shadow:inset 0 0 0 2px}
+.hero-nav:has(.brand:is(:hover,:focus-visible)) .brand {color:inherit}
+.hero-nav .nav-label:is(:hover,:focus-visible) {color:var(--ink)}
+.hero-intro {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(15px,2.4svh,40px);
+  padding:calc(var(--nav-top) + max(46px,3.7vw)) 53% 0 4%;
+  height:max(620px,100svh);
+}
+.hero-art {overflow:visible;inset:9% 1% 0 41%;display:grid;place-items:center}
+.hero-art::before,.hero-art::after {display:none}
+.hero-art .hero-photo {overflow:visible;position:static;translate:none;width:100%;height:100%;min-height:0}
+.hero-art .dive,.hero-art .impact {transform-box:fill-box;transform-origin:center;transition:transform .8s var(--out),translate .65s var(--out)}
+/* Use the cropped poster as the pivot, not the full photograph inside its clip. */
+.hero-art .dive {transform-box:view-box;transform-origin:928px 545px}
+.masthead,.hero-description,.bell {position:relative;inset:auto;translate:none}
+.masthead {width:min(36vw,53svh);scroll-margin-top:33svh}
+.hero-description {
+  width:min(88%,43ch);
+  text-align:center;
+  font-size:clamp(14px,1.18vw,23px);
+  font-weight:700;
+  line-height:1.16;
+  letter-spacing:-.035em;
+}
+.bell {background:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px var(--scarlet)}
+.bell svg {background:var(--paper);padding:.47em}
+.bell-label {font-size:1.55em;padding:.13em .86em 0;color:var(--gold)}
+.bell:focus-visible {outline-color:var(--ink)}
+.explore {color:var(--ink);bottom:2%}
+.explore:hover {color:var(--scarlet)}
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.loading) .masthead {animation:stamp .82s .21s var(--out) backwards}
+  html:not(.loading) .hero-art {animation:fly .94s .14s var(--out) backwards}
+  @keyframes fly {from {opacity:0;transform:translate(15%,-9%) rotate(12deg) scale(.65)}}
+  .hero-intro:has(.bell:is(:hover,:focus-visible)) .impact {transform:rotate(-6deg) scale(1.02)}
+  .hero-intro:has(.bell:is(:hover,:focus-visible)) .dive {transform:translate(-1%,-4%) rotate(4deg)}
+  .hero-art .burst {transform-box:fill-box;transform-origin:center}
+}
+@media (max-width:720px),(max-aspect-ratio:4/5) {
+  .hero-intro {
+    height:max(590px,100svh);
+    padding:calc(var(--nav-top) + 60px) 4vw 3.5svh;
+    gap:0;
+    justify-content:space-evenly;
+  }
+  .masthead {width:min(61vw,31svh);order:-1}
+  .hero-art {position:relative;inset:auto;width:100%;height:32svh;max-height:77vw}
+  .hero-description {font-size:clamp(13px,3.45vw,17px);width:min(94%,42ch)}
+  .bell {margin-top:14px}
+  .explore {left:8%;bottom:5svh;padding:6px}
+  .explore svg {width:24px}
+  .hero-nav {padding-inline:2.4%;font-size:clamp(10px,2.7vw,15px)}
+  .nav-label.brand {font-size:1.42em}
+}
+
+/* The story alternates paper stock and a black cinema spread. */
+.origin,.living,.mask-gallery,.community-archives {
+  background:var(--paper) url("./assets/hero/ink.png");
+  color:var(--ink);
+}
+.story h2,.archives-heading h2 {color:var(--ink);line-height:1}
+.story h2 {font-size:7.4vw}
+.story h2 i,.archives-heading h2 i {color:var(--scarlet);font-family:Arial,sans-serif;vertical-align:.1em}
+.story p {font-weight:600}
+.origin .slides {gap:1.35vw}
+.origin .slide,.triptych .slide {border:clamp(2px,.32vw,6px) solid var(--ink)}
+.origin .slide {box-shadow:.5vw .5vw var(--ink);transition:flex .82s var(--out),box-shadow .45s var(--out)}
+.origin .slide:is(:hover,:focus-visible) {box-shadow:.75vw .75vw var(--scarlet)}
+.behind {background:var(--ink);color:var(--paper)}
+.behind h2 {font-size:10.4vw;line-height:.9;color:var(--gold)}
+.behind h2 span+span {color:var(--paper)}
+.feature-film .film {border-color:var(--ink);box-shadow:5px 6px #050406}
+.film:nth-of-type(odd) figcaption {background:var(--paper)}
+.film:nth-of-type(even) figcaption {background:var(--gold)}
+.film-steps button[aria-current=true]::before {background:var(--gold)}
+.triptych figcaption {font-size:clamp(16px,3.1vw,62px)}
+.triptych .slide {border-color:var(--paper)}
+.mask-marquee {background:var(--ink);color:var(--paper)}
+.mask-marquee.gold {margin:0;color:var(--ink)}
+.marquee-pause {background:var(--paper);color:var(--ink)}
+.marquee-pause:hover {background:var(--gold)}
+.living h2 {font-size:7vw}
+.mask-gallery {padding-inline:1vw;padding-bottom:5vw}
+.mask-grid .mask-tile[data-flipped] {box-shadow:5px 6px var(--scarlet)}
+.mask-tile:focus-within {outline-color:var(--ink)}
+
+/* Mask workshop */
+.mask-studio {
+  background:var(--gold) url("./assets/hero/ink.png");
+  --ink:#141316;
+  --line:#534f46;
+  padding-block:3vw;
+}
+.studio-orbit>svg {fill:var(--ink);font-size:44px}
+.studio-orbit::before {color:var(--ink)}
+.studio-orbit .studio-shell {
+  background:radial-gradient(ellipse at 27% 49%,#473c2e 0%,transparent 47%),var(--ink);
+}
+.studio-orbit .studio-camera,.studio-orbit .studio-mode[aria-selected=true] {
+  background:var(--gold); color:var(--ink);
+}
+.studio-orbit .studio-camera:hover,.studio-orbit .studio-mode:not([aria-selected=true]):hover {
+  background:var(--paper);color:var(--ink)
+}
+.studio-orbit .studio-camera {box-shadow:3px 3px var(--scarlet)}
+.studio-orbit .studio-design-panel {border-color:var(--paper);box-shadow:5px 5px var(--scarlet)}
+.studio-orbit .studio-mode {font-family:var(--display);font-weight:400;letter-spacing:.02em;font-size:clamp(15px,1.35vw,24px)}
+.studio-orbit .studio-modes,.shape-row button,.creator-export,.editor-select select {background:#2b2927}
+.studio-orbit .studio-option:has(:checked) {border-color:var(--gold)}
+.studio-orbit .studio-option:has(:checked) span {color:var(--ink);background:var(--gold)}
+.editor-range input {accent-color:var(--gold)}
+.studio-orbit .creator-export-actions [data-action=share-mask] {box-shadow:3px 3px var(--scarlet)}
+.studio-orbit .creator-export-actions [data-action=share-mask]:hover {background:var(--paper);translate:0 -2px}
+.mask-studio :is(button,input,select):focus-visible {outline-color:var(--paper)}
+
+/* Archive prints and sign-off */
+.community-archives {width:100%;max-width:none}
+.archives-toolbar .archive-button,.archive-dialog button[type=submit] {border:2px solid var(--ink);box-shadow:4px 4px var(--ink)}
+.archives-toolbar .archive-button:hover,.archive-dialog button[type=submit]:hover {background:var(--ink);color:var(--gold);box-shadow:4px 4px var(--scarlet)}
+.archives-status,.archives-status a,.archive-text-button {color:var(--ink)}
+.archive-card {background:var(--ink);color:var(--paper);border:2px solid var(--ink)}
+.archive-arrow {color:var(--gold)}
+.archive-dialog {background:var(--ink);color:var(--paper);border-color:var(--paper)}
+.archive-dialog h2 span {color:var(--gold)}
+.community-archives :is(a,button):focus-visible {outline-color:var(--ink)}
+.site-footer {border-top:3px solid var(--ink)}
+.site-footer nav a:is(:hover,:focus-visible) {background:var(--ink);color:var(--gold)}
+.footer-type {padding:0;font-size:18vw;line-height:1.12}
+.footer-type span:nth-child(even) {rotate:-3deg}
+.footer-type span:nth-child(odd) {rotate:2deg}
+.footer-home:hover svg {color:var(--scarlet)}
+@media (max-width:900px) {
+  .studio-orbit .studio-shell {padding-block:20px}
+  .studio-orbit .studio-design-panel {box-shadow:none}
+  .studio-orbit::before {padding-block:.1em .2em}
+  .origin .slides {height:42vw}
+}
+@media (max-width:620px) {
+  .story h2 {font-size:8.65vw}
+  .living h2 {font-size:7.65vw}
+  .behind h2 {font-size:15vw}
+  .story,.community-archives {padding-block:10vw}
+  .triptych figcaption {font-size:3.8vw}
+  .archives-heading h2 {font-size:12.8vw}
+  .mask-gallery {padding-inline:2vw}
+  .footer-line {font-size:clamp(9px,2.6vw,12px)}
+}
