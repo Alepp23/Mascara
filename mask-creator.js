@@ -269,6 +269,29 @@
     drawEmblem(target);
   }
 
+  // One half of the pattern, mirrored around the centre seam.
+  const patterns = {
+    wings: new Path2D("M68 84 Q140 153 207 151 L232 188 Q159 178 68 116Z M50 135 Q84 166 128 179 L109 197 Q76 179 50 167Z M48 195 Q98 228 152 243 Q138 291 177 325 Q113 299 109 251Z M100 282 Q119 314 164 337 L196 428 Q142 391 100 282"),
+    rays: new Path2D("M40 14 L115 14 L201 156Z M137 5 L190 5 L222 157Z M50 96 L154 162 L64 140Z M51 244 L185 237 L79 276Z M92 305 L195 247 L136 371Z M153 396 L218 269 L199 462Z"),
+    strike: new Path2D("M111 8 L224 143 L184 139 L218 168 L119 141 L158 138 L59 30Z M62 182 L165 249 L131 252 L219 393 L74 235 L103 233Z")
+  };
+  function drawPattern(target) {
+    const pattern = patterns[value("pattern")];
+    if (!pattern) return;
+    target.save();
+    target.fillStyle = value("trim");
+    target.strokeStyle = "#191119";
+    target.lineWidth = 6;
+    target.lineJoin = "round";
+    for (let side = 0; side < 2; side++) {
+      target.stroke(pattern);
+      target.fill(pattern);
+      target.translate(512,0);
+      target.scale(-1,1);
+    }
+    target.restore();
+  }
+
   function fabric() {
     const material = value("material");
     const strength = number("finish") / 100;
@@ -311,6 +334,7 @@
     ctx.clearRect(0, 0, 512, 512);
     ctx.fillStyle = value("base");
     ctx.fillRect(0, 0, 512, 512);
+    drawPattern(ctx);
     fabric();
     drawDetails(ctx);
     ctx.drawImage(paint, 0, 0);
@@ -320,6 +344,7 @@
     regionContext.clearRect(0, 0, 512, 512);
     regionContext.fillStyle = value("base");
     regionContext.fillRect(0, 0, 512, 512);
+    drawPattern(regionContext);
     drawDetails(regionContext);
     regionContext.drawImage(paint, 0, 0);
     cutOpenings(regionContext);
@@ -486,6 +511,7 @@
   }));
   panel.addEventListener("input", event => {
     const control = event.target;
+    if (control.id === "created-mask-name") return;
     if (control.type === "range") control.previousElementSibling.querySelector("output").textContent = control.value + control.dataset.unit;
     if (control.name === "brush") {
       panel.querySelectorAll("[data-color]").forEach(item => item.setAttribute("aria-pressed", String(item.dataset.color === control.value)));
@@ -511,4 +537,95 @@
   });
   panel.querySelector('[name="tolerance"]').closest("label").hidden = true;
   refresh();
+})();
+
+/* One visible tool group keeps the canvas, export controls and preview in place. */
+(() => {
+  const panel = document.querySelector("#create-panel");
+  const tabs = [...panel.querySelectorAll(".design-tabs button")];
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => {
+      tab.parentElement.style.setProperty("--index",index);
+      for (const item of tabs) {
+        const selected = item === tab;
+        item.tabIndex = selected ? 0 : -1;
+        item.setAttribute("aria-selected", String(selected));
+        document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
+      }
+    });
+    tab.addEventListener("keydown", event => {
+      const next = { ArrowLeft:(index+tabs.length-1)%tabs.length, ArrowRight:(index+1)%tabs.length,
+        Home:0, End:tabs.length-1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      tabs[next].focus();
+      tabs[next].click();
+    });
+  });
+
+  const face = "M4 10C4 -1 20 -1 20 10L19 17Q12 27 5 17Z";
+  const holes = "M6 9l5 1v2H7ZM18 9l-5 1v2h4Z";
+  const icons = {
+    full:face+holes, mouth:face+holes+"M9 18Q12 12 15 18Z",
+    half:"M4 10C4 -1 20 -1 20 10L19 16L12 14L5 16Z"+holes,
+    domino:"M1 7L12 9L23 7L21 14L16 16L12 13L8 16L3 14Z"+holes,
+    classic:"M1 12Q12 1 23 12Q12 23 1 12Z", angular:"M1 6L20 11L23 17L5 15Z",
+    round:"M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0",
+    cat:"M1 16Q5 6 23 5Q18 19 1 16Z", diamond:"M1 12L12 2L23 12L12 22Z",
+    star:"M12 1L15 9H23L16 14L19 23L12 17L5 23L8 14L1 9H9Z",
+    bolt:"M13 1L3 14H11L9 23L21 9H13L16 1Z", cross:"M9 2H15V9H22V15H15V22H9V15H2V9H9Z",
+    flame:"M12 1Q15 5 14 11L19 7C26 28 -2 26 5 9L8 13Z",
+    crown:"M2 5L8 11L12 3L16 11L22 5L20 19H4Z", heart:"M12 7C6 -3 -7 8 12 22C31 8 18 -3 12 7Z",
+    none:"M3 11H21V13H3Z"
+  };
+  // Keep the original selects as the data source for drawing and JPG export.
+  for (const select of panel.querySelectorAll("select:is([name=coverage],[name=eyes],[name=emblem])")) {
+    const row = document.createElement("div");
+    row.className = "shape-row " + select.name;
+    row.setAttribute("role","group");
+    row.setAttribute("aria-label", select.parentNode.firstChild.textContent.trim());
+    const buttons = [...select.options].map(option => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.title = option.textContent;
+      item.setAttribute("aria-label", item.title);
+      item.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="'+icons[option.value]+'"/></svg>';
+      if (select.name !== "emblem") item.append(option.value === "mouth" ? "Open mouth" : option.textContent);
+      item.setAttribute("aria-pressed", String(option.selected));
+      item.onclick = () => {
+        select.value = option.value;
+        select.dispatchEvent(new Event("input", {bubbles:true}));
+        buttons.forEach(b => b.setAttribute("aria-pressed", String(item === b)));
+      };
+      row.append(item);
+      return item;
+    });
+    const label = select.closest("label");
+    label.hidden = true;
+    label.after(row);
+  }
+  for (const input of panel.querySelectorAll(".editor-section-body [type=color]")) {
+    const label = input.closest("label");
+    const row = document.createElement("div");
+    row.className = "color-line";
+    label.before(row);
+    row.append(label);
+    const colors = [input.value, "#fc518f", "#ff9d00", "#ffdf31", "#52da9f", "#4778ff", "#8d52f4", "#faf7ef", "#111111"];
+    const chips = colors.map(color => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.style.background = color;
+      chip.setAttribute("aria-label", label.textContent.trim() + " " + color);
+      chip.title = color;
+      chip.onclick = () => {
+        input.value = color;
+        input.dispatchEvent(new Event("input",{bubbles:true}));
+      };
+      row.append(chip);
+      return chip;
+    });
+    const update = () => chips.forEach((chip,i) => chip.setAttribute("aria-pressed", String(input.value === colors[i])));
+    input.addEventListener("input", update);
+    update();
+  }
 })();

@@ -11,7 +11,6 @@
 .mask-gallery { padding-block-end: 24px; }
 .mask-grid { grid-template-rows: none; grid-auto-rows: auto; row-gap: calc(12 * var(--design-px)); }
 .mask-tile, .mask-tile:nth-child(n) { block-size: auto; aspect-ratio: 351 / 381; border-radius: 0; transition: scale 220ms ease, filter 220ms ease; }
-.mask-tile:hover, .mask-tile:focus-within { scale: 1.025; z-index: 1; filter: drop-shadow(0 8px 10px #0009); }
 .mask-front img { object-fit: cover; }
 .mask-back { background: var(--card-bg, #ddd); color: var(--card-text, #000); border: 0; }
 .mask-notes { overscroll-behavior: auto; scrollbar-color: currentColor transparent; font-size: clamp(11px, 1.08cqw, 19px); line-height: 1.27; }
@@ -49,10 +48,6 @@
   .mask-gallery { padding-top: 16px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-header, .hero-art, .hero-description { animation: hero-arrive 900ms both; }
-  .hero-header { animation-delay: 50ms; }
-  .hero-art { animation-delay: 140ms; }
-  .hero-description { animation-delay: 260ms; }
   [data-reveal] { opacity: 0; }
   [data-reveal].has-entered { animation: hero-arrive 650ms both; animation-delay: var(--fade-delay, 0ms); }
   @keyframes hero-arrive { from { opacity: 0; } to { opacity: 1; } }

@@ -14,6 +14,16 @@ let scene;
 let frame;
 let activeCard;
 let scrollingUntil = 0;
+let hoverTimer;
+let lastProgress;
+
+function considerFlip(card) {
+  if (hoverTimer || activeCard === card || activeCard?.back.contains(document.activeElement)) return;
+  hoverTimer = setTimeout(() => {
+    hoverTimer = undefined;
+    if (card.hovered && performance.now() >= scrollingUntil) revealCard(card);
+  }, 115);
+}
 
 function setFlipped(card, flipped) {
   if (!flipped && card.back.contains(document.activeElement)) {
@@ -36,20 +46,28 @@ for (const tile of grid.children) {
   const card = { tile, toggle, back: tile.querySelector(".mask-back"), hovered: false };
   toggle.hidden = false;
 
-
   tile.addEventListener("pointerenter", (event) => {
     if (event.pointerType !== "mouse") return;
     card.hovered = true;
-    if (performance.now() > scrollingUntil && !activeCard?.back.contains(document.activeElement)) revealCard(card);
+    considerFlip(card);
   });
 
+  tile.addEventListener("pointermove", event => {
+    if (event.pointerType === "mouse" && !activeCard && performance.now() >= scrollingUntil) considerFlip(card);
+  });
   tile.addEventListener("pointerleave", (event) => {
     if (event.pointerType !== "mouse") return;
     card.hovered = false;
+    clearTimeout(hoverTimer);
+    hoverTimer = undefined;
     if (activeCard === card && !tile.contains(document.activeElement)) revealCard(null);
   });
 
-  toggle.addEventListener("click", () => revealCard(activeCard === card ? null : card));
+  toggle.addEventListener("click", () => {
+    clearTimeout(hoverTimer);
+    hoverTimer = undefined;
+    revealCard(activeCard === card ? null : card);
+  });
   tile.addEventListener("focusout", (event) => {
     if (activeCard === card && !card.hovered && !tile.contains(event.relatedTarget)) revealCard(null);
   });
@@ -92,6 +110,8 @@ function draw() {
   const scroll = window.scrollY - start;
   const progress = clamp(scroll / distance);
 
+  if (lastProgress === progress) return;
+  lastProgress = progress;
   if (progress === 1) {
     grid.removeAttribute("style");
     return;
@@ -114,6 +134,7 @@ function draw() {
 }
 
 function measure() {
+  lastProgress = undefined;
   if (frame !== undefined) cancelAnimationFrame(frame);
 
   const viewport = document.documentElement.clientHeight;
@@ -137,7 +158,7 @@ function measure() {
 
   const columns = Number(gridStyle.getPropertyValue("--columns"));
   const leadTile = grid.children[Math.floor(columns / 2)];
-  const distance = Math.round(viewport * 1.75);
+  const distance = Math.round(viewport * 1.52);
 
   // The extra scroll distance shrinks as the transformed grid moves into place.
   gallery.style.setProperty("--motion-room", `${distance - entryTop + exitTop}px`);
@@ -153,6 +174,7 @@ function measure() {
 }
 
 window.addEventListener("scroll", () => {
+  scrollingUntil = performance.now() + 100;
   if (scene && frame === undefined) frame = requestAnimationFrame(draw);
 }, { passive: true });
 window.addEventListener("resize", measure);
@@ -172,6 +194,7 @@ pauseBanner.addEventListener("click", () => {
   pauseBanner.textContent = paused ? "▶" : "Ⅱ";
 });
 
+const cols = Number(getComputedStyle(grid).getPropertyValue("--columns"));
 const entranceObserver = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
@@ -182,10 +205,6 @@ const entranceObserver = new IntersectionObserver((entries) => {
 for (const [index, tile] of Array.from(grid.children).entries()) {
   const front = tile.querySelector(".mask-front");
   front.dataset.reveal = "";
-  front.style.setProperty("--fade-delay", `${index % 7 * 45}ms`);
+  front.style.setProperty("--fade-delay", `${Math.abs(index % cols - Math.floor(cols / 2)) * 40}ms`);
   entranceObserver.observe(front);
-}
-for (const part of document.querySelectorAll(".mask-marquee, .studio-intro, .studio-viewer, .studio-design-panel")) {
-  part.dataset.reveal = "";
-  entranceObserver.observe(part);
 }

@@ -10,25 +10,6 @@
       {duration:380,iterations:3});
   });
 
-  const fadeText = new IntersectionObserver(entries => {
-    for (const {target,isIntersecting} of entries) {
-      target.classList.toggle("in-view",isIntersecting);
-    }
-  });
-  const registerText = root => {
-    root.querySelectorAll("h1,h2,h3,p,summary,legend,label,figcaption,.archives-toolbar,.archive-card,.credits,.studio-mode,.studio-indicator,.creator-export-actions,.studio-camera,.bell").forEach(el => {
-      if (el.closest(".rise,.film,.marquee-track,dialog,.archive-card *")) return;
-      el.classList.add("scroll-copy");
-      fadeText.observe(el);
-    });
-  };
-  registerText(document);
-  document.querySelectorAll('.hero-nav,.mask-marquee,.studio-orbit svg').forEach(el=>{ el.classList.add('scroll-copy'); fadeText.observe(el); });
-  new MutationObserver(() => registerText(document.querySelector("#archives-grid")))
-    .observe(document.querySelector("#archives-grid"),{childList:true});
-  document.querySelectorAll(".rise").forEach(el => {
-    new IntersectionObserver(([entry]) => el.classList.toggle("seen",entry.isIntersecting)).observe(el);
-  });
   // Derive the reverse face from the visible crop, including new portraits.
   const sample = document.createElement("canvas");
   sample.width = sample.height = 16;
@@ -67,7 +48,7 @@
     for (const {target,isIntersecting} of entries) {
       clearInterval(target.timer);
       if (isIntersecting) target.timer = setInterval(() => {
-        if (!document.hidden) target.classList.toggle("alternate");
+        if (!document.hidden && !motion.matches) target.classList.toggle("alternate");
       },3000);
     }
   });
@@ -85,6 +66,11 @@
   const loop = document.createElementNS("http://www.w3.org/2000/svg","animate");
   for (const [attr,value] of Object.entries({attributeName:"startOffset",from:0,to:lap,dur:"36s",repeatCount:"indefinite"}))
     loop.setAttribute(attr,value);
+  const orbit = label.ownerSVGElement;
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) orbit.unpauseAnimations();
+    else orbit.pauseAnimations();
+  }).observe(orbit);
   function motionChanged() {
     if (motion.matches) loop.remove();
     else label.append(loop);
@@ -145,30 +131,69 @@
     const upcoming = videos[next+1];
     if (upcoming && !navigator.connection?.saveData) upcoming.preload = "metadata";
   }
+  const steps = document.createElement("div");
+  steps.className = "film-steps";
+  steps.setAttribute("role","group");
+  steps.setAttribute("aria-label","Choose highlight");
+  stage.append(steps);
+  const buttons = films.map((film,i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.title = film.querySelector("strong").textContent;
+    button.setAttribute("aria-label",(i+1) + ". " + button.title);
+    button.onclick = () => {
+      const target = deck.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(stage).top)
+        + (deck.offsetHeight - stage.offsetHeight) * (i+.5) / films.length;
+      window.scrollTo({top: target, behavior: "instant"});
+    };
+    steps.append(button);
+    return button;
+  });
+  let shown = -1;
+  let nearby = false;
+  let playTimer;
+  let requested = -1;
   function drawStack() {
     queued = false;
+    if (!nearby || document.hidden) return;
     const bounds = deck.getBoundingClientRect();
     const rect = stage.getBoundingClientRect();
-    const progress = Math.max(0, Math.min(1, (parseFloat(getComputedStyle(stage).top)-bounds.top) / Math.max(1,bounds.height-rect.height)));
-    const position = Math.max(0, progress * films.length - .55);
-    const index = Math.min(films.length-1, Math.floor(position+.25));
-    films.forEach((film,i) => {
-      const entry = Math.min(1,Math.max(0, (i-position)*1.7));
-      const depth = Math.min(5,Math.max(0,position-i-.15));
-      film.style.transform = motion.matches ? "none" :
-        "translateY("+ (entry*116-depth*2.7) +"%) scale("+(1-depth*.045)+")";
-      film.style.opacity = motion.matches ? Number(i===index) : Math.min(1,(1-entry)*3);
-      film.classList.toggle("past",i<index);
-      film.style.pointerEvents = i===index ? "auto" : "none";
-    });
-    activate(!document.hidden && rect.top < innerHeight*.62 && rect.bottom > innerHeight*.38 ? index : -1);
+    const progress = (rect.top - bounds.top) / Math.max(1,bounds.height-rect.height);
+    const index = Math.min(films.length-1, Math.max(0,Math.floor(progress * films.length)));
+    // Settle on a whole card, even when the wheel stops between two highlights.
+    if (shown !== index) {
+      shown = index;
+      films.forEach((film,i) => {
+        film.style.setProperty("--depth", Math.min(4, Math.max(0,index-i)));
+        film.classList.toggle("past", i < index);
+        film.classList.toggle("upcoming", i > index);
+        film.classList.toggle("buried", i < index-4 || i > index+1);
+        buttons[i].setAttribute("aria-current", String(i === index));
+      });
+    }
+    const next = rect.top < innerHeight*.62 && rect.bottom > innerHeight*.38 ? index : -1;
+    if (next !== requested) {
+      requested = next;
+      clearTimeout(playTimer);
+      activate(-1);
+      // Don't start a dozen audio tracks while jumping to a distant section.
+      if (next >= 0) playTimer = setTimeout(() => {
+        if (nearby && !document.hidden) activate(next);
+      }, 85);
+    }
   }
   function schedule() {
-    if (!queued) requestAnimationFrame(drawStack);
+    if (!nearby || queued) return;
     queued = true;
+    requestAnimationFrame(drawStack);
   }
+  function stopHighlights() { requested = -1; clearTimeout(playTimer); activate(-1); }
+  new IntersectionObserver(([entry]) => {
+    nearby = entry.isIntersecting;
+    if (nearby) schedule();
+    else stopHighlights();
+  }, {rootMargin:"250px 0px"}).observe(deck);
   window.addEventListener("scroll",schedule,{passive:true});
   window.addEventListener("resize",schedule);
-  document.addEventListener("visibilitychange",() => document.hidden ? activate(-1) : schedule());
-  drawStack();
+  document.addEventListener("visibilitychange",() => document.hidden ? stopHighlights() : schedule());
 })();

@@ -1,0 +1,226 @@
+/* Keep the editor inside the safe area of the moving oval. */
+.mask-studio {
+  --ink:#101012;
+  --line:#3b383e;
+  --red:var(--pink);
+  --work-height:clamp(410px, 55svh, 510px);
+  padding:1vw 1.5vw;
+  scroll-margin-top: max(48px,4.5vw);
+}
+.studio-orbit {padding:4.2% 5%}
+@media(min-width:901px) {
+  .studio-orbit .studio-shell {clip-path:ellipse(50% 50% at center)}
+}
+.studio-orbit .studio-shell {border:0;box-shadow:none}
+.studio-orbit .studio-viewer,.studio-orbit .studio-shell:has(.mask-creator:not([hidden])) .studio-viewer {position:static;padding:0}
+.studio-orbit .studio-design-panel {padding:0;overflow:hidden}
+.studio-orbit .studio-modes {margin:0;border:0}
+.studio-mode {text-transform:uppercase;font-weight:bold}
+.studio-orbit .studio-option {border:2px solid transparent}
+.studio-orbit .studio-option:has(:checked) {border-color:var(--gold)}
+.studio-orbit .studio-camera {color:#000}
+.studio-orbit [data-action=share-mask] {background:var(--gold);color:#000}
+.studio-orbit [data-action=save-jpg] {background:#111;color:white}
+.studio-orbit .studio-shell {
+  grid-template-columns:minmax(0, 44fr) minmax(0, 56fr);
+  gap:2.6%;
+  height:calc(var(--work-height) * 1.66);
+  align-items:center;
+  padding:0 11.5% 0 7.5%;
+  background:radial-gradient(ellipse at 27% 49%,#3e323f 0%,transparent 47%),#121114;
+}
+.studio-orbit .studio-viewer,.studio-orbit .studio-shell:has(.mask-creator:not([hidden])) .studio-viewer {
+  align-self:center; min-width:0;
+}
+.studio-orbit .studio-stage {
+  min-block-size:0; aspect-ratio:auto;
+  height:calc(var(--work-height) - 64px);
+  background:transparent;
+}
+.studio-stage::before {background:none}
+.studio-guide {inset:7% 3%;opacity:.45}
+.studio-orbit .studio-indicator {
+  top:3%; bottom:auto; right:auto; left:50%;
+  translate:-50%; padding:4px 8px; border:0; background:#171418;
+  white-space:nowrap; font-size:10px;
+}
+.studio-orbit .studio-mask-name {
+  top:auto; bottom:0; left:50%; translate:-50%; text-align:center;
+  width:85%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  font-size:clamp(19px,1.8vw,34px); letter-spacing:-.06em;
+}
+.studio-orbit .studio-controls {
+  display:grid; justify-content:center;justify-items:center; gap:6px;
+  padding:10px 0 0; min-block-size:0; text-align:center;
+}
+.studio-orbit .studio-camera {min-block-size:38px; width:auto; padding-inline:18px; order:-1; background:var(--pink)}
+.studio-camera:hover {background:var(--gold)}
+.studio-controls .studio-status {font-size:11px; color:#d1c6ce}
+.studio-orbit .studio-design-panel {
+  display:grid;grid-template-rows:44px minmax(0,1fr);
+  align-self:center; height:var(--work-height);
+  color:white; background:var(--ink); border:1px solid var(--line);
+  box-shadow:6px 6px #060606;
+}
+.studio-orbit .studio-modes {
+  padding:0; gap:0; background:#282528;
+}
+.studio-orbit .studio-mode {
+  display:flex; align-items:center; justify-content:center; gap:8px; min-height:0;
+  border:0; color:#fff; font-size:clamp(13px,1.1vw,18px); letter-spacing:-.04em;
+  transition:background .23s,color .23s;
+}
+.studio-orbit .studio-mode::before {content:"★";font-size:.95em}
+.studio-orbit .studio-mode:not([aria-selected=true])::before {display:none}
+.studio-orbit .studio-mode:hover {background:#494147}
+.studio-orbit .studio-mode[aria-selected=true] {background:var(--pink);color:black;border:0}
+.studio-orbit .studio-options {
+  height:100%;max-height:none;grid-auto-rows:max-content;align-content:start;overscroll-behavior:auto;scrollbar-color:var(--pink) #151515;grid-template-columns:repeat(3,minmax(0,1fr));
+  padding:7px; gap:5px; scroll-padding:7px;scrollbar-width:thin;
+}
+.studio-orbit .studio-option {align-self:start; background:#222; transition:border-color .22s}
+.studio-orbit .studio-option img {height:clamp(104px,10vw,176px);transition:scale .55s var(--ease)}
+.studio-orbit .studio-option span {font-size:12px; min-height:28px;padding:5px 7px;position:relative; background:inherit}
+.studio-option:has(:checked) span {background:var(--gold);color:black}
+.studio-option:has(:checked) span::after {background:black}
+.studio-orbit .studio-option:hover {border-color:var(--pink)}
+.studio-option:hover img {scale:1.06}
+.studio-picker {min-height:0; height:100%}
+#try-on [hidden] {display:none}
+.studio-orbit #create-panel:not([hidden]) {
+  display:grid;grid-template-rows:40px minmax(0,1fr) auto;
+  height:auto; min-height:0; overflow:visible; padding:0; gap:0; background:var(--ink);
+}
+.studio-orbit #create-panel::after {display:none}
+.studio-orbit #create-panel>* {margin:0;min-width:0}
+.design-tabs {display:flex;position:relative;border-bottom:1px solid var(--line)}
+.design-tabs::after {
+  content:"";position:absolute;bottom:0;left:0;pointer-events:none;
+  width:20%;height:3px;background:var(--gold);
+  transform:translateX(calc(var(--index,0) * 100%));transition:transform .4s var(--out);
+}
+.design-tabs button,.shape-row button {
+  background:none; border:none; color:#cbc7cc; font:700 13px Helvetica,Arial,sans-serif;
+  letter-spacing:-.03em; cursor:pointer; flex:1; min-width:0;
+  transition:color .24s,background-color .24s,box-shadow .24s;
+}
+.design-tabs button[aria-selected=true] {color:var(--gold)}
+.design-tabs button:hover,.shape-row button:hover,.paint-tool:hover {background:#373236;color:white}
+#try-on :is(button,select,input,canvas):focus-visible {outline:2px solid white; outline-offset:-3px}
+.editor-section-body,.studio-orbit .paint-workspace {
+  align-content:center; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(8px,1.38svh,16px) 18px; padding:9px 16px;overflow:auto;
+  scrollbar-width:thin;scrollbar-color:var(--pink) var(--ink);
+}
+.editor-section-body {align-content:safe center}
+.editor-section-body :is(.editor-color,.editor-range span,.editor-select,.editor-range output) {color:#f4f0f1}
+.editor-section-body .editor-range output,.paint-workspace .editor-range output {color:var(--gold)}
+.editor-section-body .editor-select {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+.editor-select select {background:#242125;border:1px solid #575157;width:65%;min-height:32px;cursor:pointer}
+.editor-range {gap:3px}
+.editor-range input {accent-color:var(--pink);height:18px}
+.shape-row,.color-line {display:flex;grid-column:1/-1; align-items:center;gap:5px}
+.shape-row button {display:grid;justify-items:center;align-content:center;gap:5px;font-size:11px;background:#292629;height:54px;padding:0}
+.shape-row button[aria-pressed=true],.paint-workspace .paint-tool[aria-pressed=true] {background:var(--gold);color:#0c0a09}
+.shape-row svg {width:23px;height:23px;transition:scale .4s var(--ease)}
+.shape-row button:hover svg {scale:1.15}
+.color-line {gap:clamp(3px,.4vw,8px);padding-block:3px}
+.color-line label {flex:1;gap:4px;color:white}
+.color-line button,.paint-swatches button,.editor-color input {
+  width:clamp(20px,1.9vw,32px);height:clamp(22px,1.9vw,32px);border:1px solid #fff4;
+  border-radius:0; cursor:pointer; padding:0; transition:translate .28s var(--ease);
+}
+.editor-color input {background:conic-gradient(#ff4148,#ffe400,#38ffac,#6070ff,#ff4148);padding:2px}
+.editor-color input::-webkit-color-swatch-wrapper {padding:1px}
+.color-line button:hover,.paint-swatches button:hover {translate:0 -2px}
+.color-line button[aria-pressed=true],.paint-swatches button[aria-pressed=true] {outline:1px solid white;outline-offset:2px}
+.studio-orbit .creator-export {
+  background:#211e23; padding:10px; display:grid; grid-template-columns:minmax(0,1fr) auto;
+  border:0;border-top:1px solid var(--line);gap:0 6px;
+}
+.creator-export .mask-name-field input {border:1px solid #524c53; min-height:40px; height:100%; font-size:13px;padding:8px}
+.creator-export .creator-export-actions {gap:5px;flex-wrap:nowrap}
+.studio-orbit .creator-export-actions .archive-button {white-space:nowrap;font-size:12px;padding:7px 10px;gap:8px;min-height:40px;box-shadow:none}
+.creator-export-actions .archive-button:hover:not(:disabled){background:white;color:#111;transform:none;box-shadow:none}
+.creator-export .export-status {grid-column:1/-1;color:white}
+.studio-orbit .paint-workspace {
+  display:grid; grid-template-columns: minmax(0,1fr) minmax(175px,1fr);
+  gap:8px 12px; border:0; padding:8px; align-content:safe center;
+}
+.studio-orbit .paint-paper {grid-column:1;grid-row:1/6;align-self:center;width:100%;max-height:none;margin:0}
+.studio-orbit .creator-paint {max-height:none;width:min(100%,calc(var(--work-height) - 170px));height:auto}
+.paint-workspace .paint-toolbar {padding:0;gap:1px}
+.paint-workspace .paint-tool {font-size:10px;padding-block:6px}
+.paint-workspace .paint-palette {padding:0; gap:6px}
+.paint-palette label span {position:absolute;clip-path:inset(100%)}
+.paint-swatches {display:flex;gap:5px;flex:1}
+.paint-workspace .paint-swatches button {width:auto;height:22px;flex:1}
+.paint-workspace .paint-settings {grid-template-columns:1fr;gap:4px}
+.paint-workspace .paint-history {margin:0;gap:4px}
+.paint-history button {padding:6px 8px}
+.paint-workspace .creator-hint {font-size:11px;line-height:1.25}
+@media(max-width:1080px) {
+  .studio-orbit .studio-shell {padding-inline:6% 11%;grid-template-columns:minmax(0,38fr) minmax(0,62fr)}
+  .studio-orbit .creator-export-actions .archive-button {padding-inline:7px}
+  .creator-export-actions span {display:none}
+}
+@media(max-width:900px) {
+  .mask-studio {padding:20px 3%;--work-height:420px}
+  .studio-orbit {padding:0}
+  .studio-orbit .studio-shell {grid-template-columns:minmax(0,1fr);gap:0;height:auto;padding:0;border-radius:0}
+  .studio-orbit .studio-stage {height:clamp(170px,25svh,315px)}
+  .studio-orbit .studio-controls {display:flex;justify-content:space-between;padding:8px 12px;gap:8px}
+  .studio-orbit .studio-camera {order:1}
+  .studio-orbit .studio-status {text-align:left;flex-basis:100px}
+  .studio-orbit .studio-design-panel {box-shadow:none}
+  .studio-orbit .studio-options {height:100%}
+  .studio-orbit .studio-option img {height:clamp(105px,23vw,190px)}
+}
+@media(max-width:520px) {
+  .mask-studio {--work-height:clamp(380px,49svh,420px)}
+  .design-tabs button {font-size:12px;padding-inline:2px}
+  .studio-orbit .studio-mode {font-size:12px}
+  .studio-orbit .studio-option span {font-size:10px}
+  .editor-section-body {padding:7px;gap:7px}
+  .color-line {gap:4px}
+  .shape-row button {font-size:10px}
+  .studio-orbit .creator-export {padding:7px}
+  .studio-orbit .creator-export-actions .archive-button {font-size:11px;padding-inline:8px}
+  .studio-orbit .paint-workspace {grid-template-columns:minmax(0,1fr) minmax(148px,.95fr);gap:9px 6px;padding:6px}
+  .paint-tool {letter-spacing:-.05em}
+  .paint-workspace .paint-tool {font-size:9px}
+  .paint-history button {padding:6px}
+  .paint-swatches {gap:3px}
+  .paint-workspace .paint-paper {grid-row:2/5}
+  .paint-workspace :is(.paint-toolbar,.creator-hint) {grid-column:1/-1}
+}
+@media(prefers-reduced-motion:no-preference){
+  #create-panel [role=tabpanel]:not([hidden]),.studio-picker:not([hidden]) {animation:tool-enter .38s var(--ease)}
+  @keyframes tool-enter {from {opacity:0; transform:translateY(7px)}}
+}
+
+#edit-mask .editor-select:has([name=pattern]),#edit-mask .editor-select:has([name=mouth-shape]) {grid-column:auto;flex-wrap:wrap;gap:4px}
+#edit-mask .editor-select select {width:100%}
+#edit-mask .editor-select:has([name=pattern]):not(:has(~ .editor-select:not([hidden]))) {grid-column:1/-1;flex-wrap:nowrap}
+#edit-mask .editor-select:has([name=pattern]):not(:has(~ .editor-select:not([hidden]))) select {width:65%}
+#edit-mask .color-line,#edit-eyes .color-line {padding-block:5px}
+@media(max-width:370px){
+  .color-line button,.color-line input {width:17px}
+  .studio-orbit .creator-export {grid-template-columns:minmax(0,1fr) auto}
+  .creator-export .mask-name-field input {padding:4px;font-size:11px}
+  .studio-orbit .creator-export-actions .archive-button {font-size:10px;padding-inline:5px}
+  .paint-workspace .paint-settings span {font-size:10px}
+}
+@media(min-width:901px) and (max-height:670px){
+  .mask-studio {scroll-margin-top:-55px}
+}
+
+@media(pointer:coarse) {
+  .shape-row button {min-height:46px}
+  .color-line button,.color-line input,.paint-workspace .paint-swatches button {height:28px}
+  .paint-history button {min-height:32px}
+  .creator-export .mask-name-field input {font-size:16px}
+}
+.studio-orbit .studio-option {isolation:isolate}
+.studio-orbit .studio-option input {z-index:1}
+.studio-orbit .studio-option:has(input:focus-visible){outline-offset:-2px}

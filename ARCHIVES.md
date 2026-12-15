@@ -4,9 +4,9 @@ The website stays on GitHub Pages. Shared masks live in the public Máscara Gues
 
 ## Share a mask
 
-1. In **Try On → Create your own**, finish the design and optionally name it.
+1. In **Create → Create mask**, finish the design and optionally name it.
 2. Choose **Save JPG** for a 1024 × 1024 image of the 3D mask on a dark background. The export uses a separate render and never includes webcam frames. If WebGL is unavailable, it exports the flat artwork instead.
-3. Choose **Share to Archives**. Check the preview, name your mask, and optionally add a creator name and a short description.
+3. Choose **Save to Archives**. Check the preview, name your mask, and optionally add a creator name and a short description.
 4. Choose **Publish mask**. The generated JPG is uploaded directly; every visitor sees it in Archives. There is no GitHub upload or login step.
 
 The gallery starts empty until people share actual designs. It has no fabricated community entries. Newest submissions appear first, with cursor pagination. JPG download remains separate from publishing.

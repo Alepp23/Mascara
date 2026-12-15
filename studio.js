@@ -32,7 +32,7 @@
   let yaw = -0.20;
   let pitch = 0;
   let mask = picker.querySelector(":checked").value;
-  let creating = false;
+  let creating = !creator.hidden;
   let customTexture;
 
   function writeStatus(message) {
@@ -243,6 +243,14 @@
 
   function revealStudio() {
     scrollFrame = undefined;
+    // The desktop ellipse clips the preview. Measure its actual viewport bounds,
+    // including when loading directly at #try-on or returning via history.
+    const bounds = stage.getBoundingClientRect();
+    const inView = bounds.bottom > 0 && bounds.top < innerHeight;
+    if (visible !== inView) {
+      visible = inView;
+      scheduleFrame();
+    }
     if (motion.matches) {
       revealProgress = 1;
       studio.style.removeProperty("--studio-heading");
@@ -250,15 +258,15 @@
       return;
     }
     const { top } = studio.getBoundingClientRect();
+    if ((top > innerHeight && revealProgress === 0) || (top < 0 && revealProgress === 1)) return;
     const viewport = document.documentElement.clientHeight;
     const remaining = document.documentElement.scrollHeight - viewport - scrollY;
     const start = viewport * 0.93;
     const end = Math.max(viewport * 0.19, top - remaining);
     const progress = Math.max(0, Math.min(1, (start - top) / Math.max(1, start - end)));
     const eased = 1 - (1 - progress) ** 2.35;
-    const heading = Math.min(1, eased * 1.55);
+    if (eased === revealProgress && studio.style.getPropertyValue("--studio-reveal")) return;
     revealProgress = eased;
-    studio.style.setProperty("--studio-heading", heading.toFixed(4));
     studio.style.setProperty("--studio-reveal", eased.toFixed(4));
   }
 
@@ -286,16 +294,21 @@
     picker.hidden = creating;
     creator.hidden = !creating;
     if (creating) {
-      title.textContent = "Your mask";
+      title.textContent = creator.querySelector("#created-mask-name").value.trim() || "Your mask";
       if (customTexture) renderer?.updateCustom(customTexture);
+      if (!renderer) fallback.src = creator.querySelector("canvas").toDataURL();
     } else {
       selectMask(picker.querySelector(":checked"));
     }
     scheduleFrame();
   }));
+  creator.querySelector("#created-mask-name").addEventListener("input", event => {
+    title.textContent = event.target.value.trim() || "Your mask";
+  });
   studio.addEventListener("mask-design-change", (event) => {
     customTexture = event.detail.canvas;
     if (creating) {
+      if (!renderer) fallback.src = creator.querySelector("canvas").toDataURL();
       renderer?.updateCustom(customTexture);
       scheduleFrame();
     }
@@ -325,12 +338,8 @@
   });
   canvas.addEventListener("webglcontextrestored", initializeRenderer);
 
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    scheduleFrame();
-  }).observe(stage);
-  new ResizeObserver(scheduleFrame).observe(stage);
-  document.addEventListener("visibilitychange", scheduleFrame);
+  new ResizeObserver(() => { scheduleReveal(); scheduleFrame(); }).observe(stage);
+  document.addEventListener("visibilitychange", () => { scheduleReveal(); scheduleFrame(); });
   window.addEventListener("scroll", scheduleReveal, { passive: true });
   window.addEventListener("resize", scheduleReveal);
   window.addEventListener("pageshow", scheduleReveal);

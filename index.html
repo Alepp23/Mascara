@@ -7,20 +7,41 @@
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="./styles.css?v=42">
     <link rel="stylesheet" href="./studio.css">
-    <link rel="stylesheet" href="./updates.css">
+    <link rel="stylesheet" href="./updates.css?v=flow">
     <link rel="stylesheet" href="./studio-modern.css">
     <link rel="stylesheet" href="./archives.css?v=guest-1">
-    <script src="./gallery.js?v=42" defer></script>
+    <script src="./gallery.js?v=flow" defer></script>
     <script src="./assets/studio/face-mesh.js" defer></script>
     <script src="./mask-materials.js" defer></script>
     <script src="./mask-renderer.js" defer></script>
-    <script src="./studio.js" defer></script>
-    <script src="./mask-creator.js?v=guest-1" defer></script>
+    <script src="./studio.js?v=flow" defer></script>
+    <script src="./mask-creator.js?v=flow" defer></script>
     <script src="./archives.js?v=stack" type="module"></script>
-    <link rel="stylesheet" href="./story.css?v=sound">
-    <script src="./story.js?v=sound" defer></script>
+    <link rel="stylesheet" href="./story.css?v=flow">
+    <link rel="stylesheet" href="./motion.css?v=flow">
+    <link rel="stylesheet" href="./workbench.css?v=flow">
+    <script src="./assets/lenis/lenis.min.js" defer></script>
+    <script src="./motion.js?v=flow" defer></script>
+    <script src="./story.js?v=flow" defer></script>
   </head>
   <body>
+    <div class="intro-loader" aria-hidden="true">
+      <div><span>★</span> MÁSCARA <span>★</span></div>
+    </div>
+    <script>
+      // Only the opening photograph matters here. Never wait for films, tracking or archives.
+      if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const root = document.documentElement;
+        root.classList.add("loading");
+        const release = () => root.classList.remove("loading");
+        setTimeout(release, 1800);
+        const photo = new Image();
+        photo.fetchPriority = "high";
+        photo.src = "./assets/hero/wrestling.png";
+        const beat = new Promise(resolve => setTimeout(resolve, 650));
+        Promise.all([beat, photo.decode()]).then(release, release);
+      }
+    </script>
     <main class="hero" id="top">
       <header class="hero-header">
         <nav class="hero-nav" aria-label="Primary">
@@ -39,19 +60,21 @@
           <img class="hero-photo" src="./assets/hero/wrestling.png" alt="" width="1920" height="1080" fetchpriority="high">
           <div class="hero-fade"></div>
         </div>
-        <h1 class="hero-description" id="about">Explore Mexican lucha libre culture, create your own mask, and try it on through your webcam. Discover unique designs made by the community.</h1>
+        <h1 class="masthead" id="about">MÁSCARA</h1>
+        <p class="hero-description">Explore Mexican lucha libre culture, create your own mask, and try it on through your webcam. Discover unique designs made by the community.</p>
+        <a class="explore" href="#origin" aria-label="Where it began"><svg width="32" height="40" viewBox="0 0 32 40" aria-hidden="true"><path d="M16 1v35M2 22l14 14 14-14" stroke="currentColor" stroke-width="3" fill="none"/></svg></a>
         <button class="bell" type="button">RING THE BELL <img src="./assets/story/bell.png" alt=""></button>
       </section>
 
-      <section class="story origin">
+      <section class="story origin" id="origin">
         <h2 class="rise"><i aria-hidden="true">★</i>WHERE IT BEGAN<i aria-hidden="true">★</i></h2>
         <p class="rise">Lucha libre masks started as an occasional novelty in wrestling and grew into one of Mexico&#39;s most iconic cultural symbols during the 1930s.</p>
         <div class="slides rise"><div class="slide" tabindex="0"><img src="./assets/story/64.png" alt="Two early masked wrestlers"><img src="./assets/story/w14.jpg" alt="El Santo"></div>
 <div class="slide" tabindex="0"><img src="./assets/story/65.png" alt="Masked wrestler in a cape"><img src="./assets/story/w28.jpg" alt="Blue Demon in film"></div>
 <div class="slide" tabindex="0"><img src="./assets/story/66.png" alt="Historic wrestling newspaper photograph"><img src="./assets/story/w26.jpg" alt="Arena México"></div></div>
       </section>
-      <section class="story behind">
-        <header><h2 class="rise">BEHIND<br>THE MASK <i aria-hidden="true">★</i></h2><p class="rise">A mask gives a luchador a second identity. Its design helps tell the character’s story, while years of performances build its meaning for fans. Over time, that mask can carry a reputation, family legacy and a connection shared across generations.</p></header>
+      <section class="story behind" id="behind">
+        <header><h2 class="rise"><span>BEHIND</span> <span>THE MASK <i aria-hidden="true">★</i></span></h2><p class="rise">A mask gives a luchador a second identity. Its design helps tell the character’s story, while years of performances build its meaning for fans. Over time, that mask can carry a reputation, family legacy and a connection shared across generations.</p></header>
         <div class="feature-film" id="moments"><div class="stars"><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i><i aria-hidden="true">★</i></div><div class="film-stage">
             <figure class="film" inert>
               <figcaption id="moment-double619"><b>01</b><strong>Double 619</strong><span>Rey &amp; Dominik Mysterio</span></figcaption>
@@ -713,7 +736,7 @@
               <canvas class="studio-render" aria-hidden="true"></canvas>
               <div class="studio-guide" aria-hidden="true"></div>
               <span class="studio-indicator" aria-hidden="true">3D PREVIEW</span>
-              <p class="studio-mask-name">Rey Mysterio</p>
+              <p class="studio-mask-name">Your mask</p>
             </div>
             <div class="studio-controls">
               <p class="studio-status" role="status">Your video stays on this device.</p>
@@ -724,11 +747,10 @@
 
           <div class="studio-design-panel">
             <div class="studio-modes" role="tablist" aria-label="Mask design">
-              <button class="studio-mode" role="tab" id="preset-tab" type="button" aria-selected="true" aria-controls="preset-panel" data-mode="gallery">Collection</button>
-
-              <button class="studio-mode" role="tab" id="create-tab" type="button" aria-selected="false" aria-controls="create-panel" data-mode="create">Create your own</button>
-</div>
-          <fieldset class="studio-picker" id="preset-panel" aria-labelledby="preset-tab" disabled>
+              <button class="studio-mode" role="tab" id="create-tab" aria-label="Create mask" type="button" aria-selected="true" aria-controls="create-panel" data-mode="create">Create mask</button>
+              <button class="studio-mode" role="tab" id="preset-tab" aria-label="Collection" type="button" aria-selected="false" aria-controls="preset-panel" data-mode="gallery">Collection</button>
+            </div>
+          <fieldset class="studio-picker" id="preset-panel" aria-labelledby="preset-tab" hidden disabled>
             <legend class="visually-hidden">Choose a mask</legend>
             <div class="studio-options">
               <label class="studio-option">
@@ -793,134 +815,130 @@
               </label>
             </div>
           </fieldset>
-          <div class="mask-creator" id="create-panel" role="tabpanel" aria-labelledby="create-tab" hidden>
-<div class="creator-export">
-  <label class="mask-name-field" for="created-mask-name">Name your mask
-    <input id="created-mask-name" type="text" maxlength="60" placeholder="Untitled mask" autocomplete="off">
-  </label>
-  <div class="creator-export-actions">
-    <button type="button" class="archive-button" data-action="save-jpg">Save JPG <span aria-hidden="true">↘</span></button>
-    <button type="button" class="archive-button archive-button-dark" data-action="share-mask">Save to Archives <span aria-hidden="true">↗</span></button>
-  </div>
-  <p class="export-status" role="status" aria-live="polite">1024 × 1024 JPG · Your mask, ready to keep.</p>
-</div>
-<div class="paint-workspace">
-<div class="paint-toolbar" role="group" aria-label="Painting tools">
-<button type="button" class="paint-tool" data-tool="pen" aria-pressed="true" title="Solid round brush"><span class="tool-icon tool-icon-pen" aria-hidden="true"></span>Pen</button>
-<button type="button" class="paint-tool" data-tool="marker" aria-pressed="false" title="Flat marker brush"><span class="tool-icon tool-icon-marker" aria-hidden="true"></span>Marker</button>
-<button type="button" class="paint-tool" data-tool="airbrush" aria-pressed="false" title="Soft airbrush"><span class="tool-icon tool-icon-airbrush" aria-hidden="true"></span>Airbrush</button>
-<button type="button" class="paint-tool" data-tool="eraser" aria-pressed="false" title="Erase your drawing"><span class="tool-icon tool-icon-eraser" aria-hidden="true"></span>Erase</button>
-<button type="button" class="paint-tool" data-tool="fill" aria-pressed="false" title="Fill a connected area"><span class="tool-icon tool-icon-fill" aria-hidden="true"></span>Fill</button>
-</div>
-<div class="paint-paper"><canvas class="creator-paint" width="512" height="512" tabindex="0" aria-label="Draw on your mask using a mouse or touch"></canvas></div>
-<div class="paint-palette">
-<label class="editor-color"><span>Paint color</span><input type="color" name="brush" value="#ffffff"></label>
-<div class="paint-swatches" role="group" aria-label="Quick paint colors">
-<button type="button" data-color="#ffffff" style="--swatch:#ffffff" aria-label="Paint #ffffff"></button>
-<button type="button" data-color="#10121b" style="--swatch:#10121b" aria-label="Paint #10121b"></button>
-<button type="button" data-color="#ff4148" style="--swatch:#ff4148" aria-label="Paint #ff4148"></button>
-<button type="button" data-color="#f5c461" style="--swatch:#f5c461" aria-label="Paint #f5c461"></button>
-<button type="button" data-color="#4269ed" style="--swatch:#4269ed" aria-label="Paint #4269ed"></button>
-<button type="button" data-color="#a16bf5" style="--swatch:#a16bf5" aria-label="Paint #a16bf5"></button>
-</div></div>
-<div class="paint-settings">
-<label class="editor-range" for="control-size"><span>Brush size<output for="control-size">8 px</output></span>
-  <input id="control-size" type="range" name="size" min="2" max="64" value="8" data-unit=" px">
-</label>
-<label class="editor-range" for="control-opacity"><span>Opacity<output for="control-opacity">100%</output></span>
-  <input id="control-opacity" type="range" name="opacity" min="10" max="100" value="100" data-unit="%">
-</label>
-<label class="editor-range" for="control-tolerance"><span>Fill tolerance<output for="control-tolerance">24</output></span>
-  <input id="control-tolerance" type="range" name="tolerance" min="0" max="100" value="24" data-unit="">
-</label>
-</div>
-<div class="paint-history"><div><button type="button" data-action="undo" disabled>Undo</button><button type="button" data-action="redo" disabled>Redo</button></div><button type="button" data-action="clear" disabled>Clear artwork</button></div>
-<p class="creator-hint" role="status">Draw an outline, then choose Fill to color the enclosed area.</p>
-</div>
-<div class="editor-customize">
-<details class="editor-section" open>
-<summary>Mask & coverage<span aria-hidden="true">+</span></summary>
-<div class="editor-section-body">
-<label class="editor-select">Coverage
-  <select name="coverage"><option value="full">Full face</option><option value="mouth">Full face · open mouth</option><option value="half">Half mask</option><option value="domino">Eye mask</option></select>
-</label>
-<label class="editor-color"><span>Mask color</span><input type="color" name="base" value="#8e172b"></label>
-<label class="editor-select">Mouth shape
-  <select name="mouth-shape"><option value="oval">Oval</option><option value="round">Round</option><option value="angular">Angular</option></select>
-</label>
-<label class="editor-range" for="control-mouth-width"><span>Mouth width<output for="control-mouth-width">100%</output></span>
-  <input id="control-mouth-width" type="range" name="mouth-width" min="65" max="140" value="100" data-unit="%">
-</label>
-<label class="editor-range" for="control-mouth-height"><span>Mouth height<output for="control-mouth-height">100%</output></span>
-  <input id="control-mouth-height" type="range" name="mouth-height" min="65" max="160" value="100" data-unit="%">
-</label>
-<label class="editor-range" for="control-cutoff"><span>Half-mask length<output for="control-cutoff">290</output></span>
-  <input id="control-cutoff" type="range" name="cutoff" min="270" max="340" value="290" data-unit="">
-</label>
-</div>
-</details>
-<details class="editor-section">
-<summary>Eyes<span aria-hidden="true">+</span></summary>
-<div class="editor-section-body">
-<label class="editor-select">Eye shape
-  <select name="eyes"><option value="classic">Classic</option><option value="angular">Angular</option><option value="round">Round</option><option value="cat">Cat eye</option><option value="diamond">Diamond</option></select>
-</label>
-<label class="editor-color"><span>Eye trim color</span><input type="color" name="trim" value="#f0cc79"></label>
-<label class="editor-range" for="control-eye-width"><span>Width<output for="control-eye-width">100%</output></span>
-  <input id="control-eye-width" type="range" name="eye-width" min="65" max="150" value="100" data-unit="%">
-</label>
-<label class="editor-range" for="control-eye-height"><span>Height<output for="control-eye-height">100%</output></span>
-  <input id="control-eye-height" type="range" name="eye-height" min="65" max="200" value="100" data-unit="%">
-</label>
-<label class="editor-range" for="control-eye-spacing"><span>Spacing<output for="control-eye-spacing">0</output></span>
-  <input id="control-eye-spacing" type="range" name="eye-spacing" min="-18" max="22" value="0" data-unit="">
-</label>
-<label class="editor-range" for="control-eye-tilt"><span>Tilt<output for="control-eye-tilt">0°</output></span>
-  <input id="control-eye-tilt" type="range" name="eye-tilt" min="-25" max="25" value="0" data-unit="°">
-</label>
-<label class="editor-range" for="control-eye-trim"><span>Trim thickness<output for="control-eye-trim">16 px</output></span>
-  <input id="control-eye-trim" type="range" name="eye-trim" min="0" max="30" value="16" data-unit=" px">
-</label>
-</div>
-</details>
-<details class="editor-section">
-<summary>Emblem<span aria-hidden="true">+</span></summary>
-<div class="editor-section-body">
-<label class="editor-select">Emblem
-  <select name="emblem"><option value="star">Star</option><option value="bolt">Lightning</option><option value="cross">Cross</option><option value="flame">Flame</option><option value="diamond">Diamond</option><option value="crown">Crown</option><option value="heart">Heart</option><option value="none">None</option></select>
-</label>
-<label class="editor-color"><span>Emblem color</span><input type="color" name="symbol" value="#f0cc79"></label>
-<label class="editor-range" for="control-emblem-size"><span>Size<output for="control-emblem-size">100%</output></span>
-  <input id="control-emblem-size" type="range" name="emblem-size" min="40" max="170" value="100" data-unit="%">
-</label>
-<label class="editor-range" for="control-emblem-x"><span>Horizontal position<output for="control-emblem-x">0</output></span>
-  <input id="control-emblem-x" type="range" name="emblem-x" min="-95" max="95" value="0" data-unit="">
-</label>
-<label class="editor-range" for="control-emblem-y"><span>Vertical position<output for="control-emblem-y">113</output></span>
-  <input id="control-emblem-y" type="range" name="emblem-y" min="65" max="165" value="113" data-unit="">
-</label>
-<label class="editor-range" for="control-emblem-angle"><span>Rotation<output for="control-emblem-angle">0°</output></span>
-  <input id="control-emblem-angle" type="range" name="emblem-angle" min="-180" max="180" value="0" data-unit="°">
-</label>
-</div>
-</details>
-<details class="editor-section">
-<summary>Material<span aria-hidden="true">+</span></summary>
-<div class="editor-section-body">
-<label class="editor-select">Finish
-  <select name="material"><option value="satin">Satin</option><option value="leather">Leather</option><option value="metallic">Metallic</option><option value="mesh">Mesh</option><option value="matte">Matte</option><option value="carbon">Carbon weave</option></select>
-</label>
-<label class="editor-color"><span>Material tint</span><input type="color" name="surface" value="#ffc9b8"></label>
-<label class="editor-range" for="control-finish"><span>Finish intensity<output for="control-finish">50%</output></span>
-  <input id="control-finish" type="range" name="finish" min="0" max="100" value="50" data-unit="%">
-</label>
-<label class="editor-range" for="control-texture-scale"><span>Texture scale<output for="control-texture-scale">6</output></span>
-  <input id="control-texture-scale" type="range" name="texture-scale" min="2" max="12" value="6" data-unit="">
-</label>
-</div>
-</details>
-</div>
-</div>
+          <div class="mask-creator" id="create-panel" role="tabpanel" aria-labelledby="create-tab">
+            <div class="design-tabs" role="tablist" aria-label="Customize mask">
+            <button type="button" role="tab" aria-selected="true" tabindex="0" id="tab-mask" aria-controls="edit-mask">Mask</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-eyes" aria-controls="edit-eyes">Eyes</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-emblem" aria-controls="edit-emblem">Emblem</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-material" aria-controls="edit-material">Material</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-paint" aria-controls="edit-paint">Paint</button>
+            </div>
+            <div class="editor-section-body" id="edit-mask" role="tabpanel" aria-labelledby="tab-mask">
+            <label class="editor-select">Coverage
+              <select name="coverage"><option value="full">Full face</option><option value="mouth">Full face · open mouth</option><option value="half">Half mask</option><option value="domino">Eye mask</option></select>
+            </label>
+            <label class="editor-color"><span>Mask color</span><input type="color" name="base" value="#991331"></label>
+            <label class="editor-select">Pattern
+              <select name="pattern"><option value="wings">Wings</option><option value="rays">Sunburst</option><option value="strike">Lightning</option><option value="plain">Plain</option></select>
+            </label>
+            <label class="editor-select">Mouth shape
+              <select name="mouth-shape"><option value="oval">Oval</option><option value="round">Round</option><option value="angular">Angular</option></select>
+            </label>
+            <label class="editor-range" for="control-mouth-width"><span>Mouth width<output for="control-mouth-width">100%</output></span>
+              <input id="control-mouth-width" type="range" name="mouth-width" min="65" max="140" value="100" data-unit="%">
+            </label>
+            <label class="editor-range" for="control-mouth-height"><span>Mouth height<output for="control-mouth-height">100%</output></span>
+              <input id="control-mouth-height" type="range" name="mouth-height" min="65" max="160" value="100" data-unit="%">
+            </label>
+            <label class="editor-range" for="control-cutoff"><span>Half-mask length<output for="control-cutoff">290</output></span>
+              <input id="control-cutoff" type="range" name="cutoff" min="270" max="340" value="290" data-unit="">
+            </label>
+            </div>
+            <div class="editor-section-body" id="edit-eyes" role="tabpanel" aria-labelledby="tab-eyes" hidden>
+            <label class="editor-select">Eye shape
+              <select name="eyes"><option value="classic">Classic</option><option value="angular">Angular</option><option value="round">Round</option><option value="cat">Cat eye</option><option value="diamond">Diamond</option></select>
+            </label>
+            <label class="editor-color"><span>Trim color</span><input type="color" name="trim" value="#f0cc79"></label>
+            <label class="editor-range" for="control-eye-width"><span>Width<output for="control-eye-width">100%</output></span>
+              <input id="control-eye-width" type="range" name="eye-width" min="65" max="150" value="100" data-unit="%">
+            </label>
+            <label class="editor-range" for="control-eye-height"><span>Height<output for="control-eye-height">100%</output></span>
+              <input id="control-eye-height" type="range" name="eye-height" min="65" max="200" value="100" data-unit="%">
+            </label>
+            <label class="editor-range" for="control-eye-spacing"><span>Spacing<output for="control-eye-spacing">0</output></span>
+              <input id="control-eye-spacing" type="range" name="eye-spacing" min="-18" max="22" value="0" data-unit="">
+            </label>
+            <label class="editor-range" for="control-eye-tilt"><span>Tilt<output for="control-eye-tilt">0°</output></span>
+              <input id="control-eye-tilt" type="range" name="eye-tilt" min="-25" max="25" value="0" data-unit="°">
+            </label>
+            <label class="editor-range" for="control-eye-trim"><span>Trim thickness<output for="control-eye-trim">16 px</output></span>
+              <input id="control-eye-trim" type="range" name="eye-trim" min="0" max="30" value="16" data-unit=" px">
+            </label>
+            </div>
+            <div class="editor-section-body" id="edit-emblem" role="tabpanel" aria-labelledby="tab-emblem" hidden>
+            <label class="editor-select">Emblem
+              <select name="emblem"><option value="star">Star</option><option value="bolt">Lightning</option><option value="cross">Cross</option><option value="flame">Flame</option><option value="diamond">Diamond</option><option value="crown">Crown</option><option value="heart">Heart</option><option value="none">None</option></select>
+            </label>
+            <label class="editor-color"><span>Emblem color</span><input type="color" name="symbol" value="#f0cc79"></label>
+            <label class="editor-range" for="control-emblem-size"><span>Size<output for="control-emblem-size">100%</output></span>
+              <input id="control-emblem-size" type="range" name="emblem-size" min="40" max="170" value="100" data-unit="%">
+            </label>
+            <label class="editor-range" for="control-emblem-x"><span>Horizontal position<output for="control-emblem-x">0</output></span>
+              <input id="control-emblem-x" type="range" name="emblem-x" min="-95" max="95" value="0" data-unit="">
+            </label>
+            <label class="editor-range" for="control-emblem-y"><span>Vertical position<output for="control-emblem-y">113</output></span>
+              <input id="control-emblem-y" type="range" name="emblem-y" min="65" max="165" value="113" data-unit="">
+            </label>
+            <label class="editor-range" for="control-emblem-angle"><span>Rotation<output for="control-emblem-angle">0°</output></span>
+              <input id="control-emblem-angle" type="range" name="emblem-angle" min="-180" max="180" value="0" data-unit="°">
+            </label>
+            </div>
+            <div class="editor-section-body" id="edit-material" role="tabpanel" aria-labelledby="tab-material" hidden>
+            <label class="editor-select">Finish
+              <select name="material"><option value="satin">Satin</option><option value="leather">Leather</option><option value="metallic">Metallic</option><option value="mesh">Mesh</option><option value="matte">Matte</option><option value="carbon">Carbon weave</option></select>
+            </label>
+            <label class="editor-color"><span>Material tint</span><input type="color" name="surface" value="#ffc9b8"></label>
+            <label class="editor-range" for="control-finish"><span>Finish intensity<output for="control-finish">50%</output></span>
+              <input id="control-finish" type="range" name="finish" min="0" max="100" value="50" data-unit="%">
+            </label>
+            <label class="editor-range" for="control-texture-scale"><span>Texture scale<output for="control-texture-scale">6</output></span>
+              <input id="control-texture-scale" type="range" name="texture-scale" min="2" max="12" value="6" data-unit="">
+            </label>
+            </div>
+            <div class="paint-workspace" id="edit-paint" role="tabpanel" aria-labelledby="tab-paint" hidden>
+            <div class="paint-toolbar" role="group" aria-label="Painting tools">
+            <button type="button" class="paint-tool" data-tool="pen" aria-pressed="true" title="Solid round brush"><span class="tool-icon tool-icon-pen" aria-hidden="true"></span>Pen</button>
+            <button type="button" class="paint-tool" data-tool="marker" aria-pressed="false" title="Flat marker brush"><span class="tool-icon tool-icon-marker" aria-hidden="true"></span>Marker</button>
+            <button type="button" class="paint-tool" data-tool="airbrush" aria-pressed="false" title="Soft airbrush"><span class="tool-icon tool-icon-airbrush" aria-hidden="true"></span>Airbrush</button>
+            <button type="button" class="paint-tool" data-tool="eraser" aria-pressed="false" title="Erase your drawing"><span class="tool-icon tool-icon-eraser" aria-hidden="true"></span>Erase</button>
+            <button type="button" class="paint-tool" data-tool="fill" aria-pressed="false" title="Fill a connected area"><span class="tool-icon tool-icon-fill" aria-hidden="true"></span>Fill</button>
+            </div>
+            <div class="paint-paper"><canvas class="creator-paint" width="512" height="512" tabindex="0" aria-label="Draw on your mask using a mouse or touch"></canvas></div>
+            <div class="paint-palette">
+            <label class="editor-color"><span>Color</span><input type="color" name="brush" value="#ffffff"></label>
+            <div class="paint-swatches" role="group" aria-label="Quick paint colors">
+            <button type="button" data-color="#ffffff" style="--swatch:#ffffff" aria-label="Paint #ffffff"></button>
+            <button type="button" data-color="#10121b" style="--swatch:#10121b" aria-label="Paint #10121b"></button>
+            <button type="button" data-color="#ff4148" style="--swatch:#ff4148" aria-label="Paint #ff4148"></button>
+            <button type="button" data-color="#f5c461" style="--swatch:#f5c461" aria-label="Paint #f5c461"></button>
+            <button type="button" data-color="#4269ed" style="--swatch:#4269ed" aria-label="Paint #4269ed"></button>
+            <button type="button" data-color="#a16bf5" style="--swatch:#a16bf5" aria-label="Paint #a16bf5"></button>
+            </div></div>
+            <div class="paint-settings">
+            <label class="editor-range" for="control-size"><span>Brush size<output for="control-size">8 px</output></span>
+              <input id="control-size" type="range" name="size" min="2" max="64" value="8" data-unit=" px">
+            </label>
+            <label class="editor-range" for="control-opacity"><span>Opacity<output for="control-opacity">100%</output></span>
+              <input id="control-opacity" type="range" name="opacity" min="10" max="100" value="100" data-unit="%">
+            </label>
+            <label class="editor-range" for="control-tolerance"><span>Fill tolerance<output for="control-tolerance">24</output></span>
+              <input id="control-tolerance" type="range" name="tolerance" min="0" max="100" value="24" data-unit="">
+            </label>
+            </div>
+            <div class="paint-history"><div><button type="button" data-action="undo" disabled>Undo</button><button type="button" data-action="redo" disabled>Redo</button></div><button type="button" data-action="clear" disabled>Clear</button></div>
+            <p class="creator-hint" role="status">Draw an outline, then choose Fill to color the enclosed area.</p>
+            </div>
+            <div class="creator-export">
+              <label class="mask-name-field" for="created-mask-name"><span class="visually-hidden">Name your mask</span>
+                <input id="created-mask-name" type="text" maxlength="60" placeholder="Name your mask" autocomplete="off">
+              </label>
+              <div class="creator-export-actions">
+                <button type="button" class="archive-button" data-action="save-jpg">Save JPG <span aria-hidden="true">↘</span></button>
+                <button type="button" class="archive-button archive-button-dark" data-action="share-mask">Save to Archives <span aria-hidden="true">↗</span></button>
+              </div>
+              <p class="export-status" role="status" aria-live="polite"></p>
+            </div>
+            </div>
           </div>
         </div>
       </div>
@@ -936,8 +954,27 @@
         <button type="button" class="archive-button archives-more" id="more-archives" hidden>Load more masks <span aria-hidden="true">↓</span></button>
         <noscript><p>Enable JavaScript to explore the community collection.</p></noscript>
       </section>
-      <a class="credits" href="https://github.com/Alepp23/Mascara/blob/main/PHOTOS.md">Credits ↗</a>
     </main>
+    <footer class="site-footer" id="footer">
+      <nav aria-label="Footer">
+        <a href="#origin">Origins</a>
+        <a href="#moments">Highlights</a>
+        <a href="#masks">Masks</a>
+        <a href="#try-on">Create</a>
+        <a href="#archives">Archives</a>
+        <a href="https://github.com/Alepp23/Mascara/blob/main/PHOTOS.md">Credits ↗</a>
+      </nav>
+      <a class="footer-home" href="#top" aria-label="Máscara — back to top">
+        <span class="footer-type" aria-hidden="true">MÁSCARA</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 96V10M6 55l44-44 44 44" stroke="currentColor" stroke-width="13" fill="none"/></svg>
+        <span class="footer-print" aria-hidden="true"></span>
+      </a>
+      <div class="footer-line">
+        <span>Lucha libre</span>
+        <span aria-hidden="true">★ ★ ★</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
     <dialog class="archive-dialog" id="share-mask-dialog" aria-labelledby="share-mask-title">
       <form method="dialog"><button class="dialog-close" aria-label="Close sharing instructions">×</button></form>
 
