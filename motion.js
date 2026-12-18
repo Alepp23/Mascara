@@ -55,7 +55,19 @@
     }
   }).observe(document.querySelector("#archives-grid"), {childList:true});
 
-  for (const link of document.querySelectorAll(".nav-label,.site-footer nav a")) {
+  const credits = document.getElementById("credits");
+  document.querySelector('[aria-controls="credits"]').addEventListener("click", () => {
+    credits.showModal();
+    credits.scrollTop = 0;
+  });
+  credits.addEventListener("click", event => {
+    if (event.target !== credits) return;
+    const box = credits.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) credits.close();
+  });
+
+  for (const link of document.querySelectorAll(".nav-label,.site-footer nav :is(a,button)")) {
     const label = document.createElement("span");
     label.textContent = label.dataset.label = link.textContent;
     link.setAttribute("aria-label",link.textContent);

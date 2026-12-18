@@ -206,7 +206,7 @@
 .archive-dialog h2 span {color:var(--gold)}
 .community-archives :is(a,button):focus-visible {outline-color:var(--ink)}
 .site-footer {border-top:3px solid var(--ink)}
-.site-footer nav a:is(:hover,:focus-visible) {background:var(--ink);color:var(--gold)}
+.site-footer nav :is(a,button):is(:hover,:focus-visible) {background:var(--ink);color:var(--gold)}
 .footer-type {padding:0;font-size:18vw;line-height:1.12}
 .footer-type span:nth-child(even) {rotate:-3deg}
 .footer-type span:nth-child(odd) {rotate:2deg}
@@ -226,4 +226,54 @@
   .archives-heading h2 {font-size:12.8vw}
   .mask-gallery {padding-inline:2vw}
   .footer-line {font-size:clamp(9px,2.6vw,12px)}
+}
+
+/* Footer credits */
+.site-footer nav button {
+  font:inherit;letter-spacing:inherit;text-transform:inherit;
+  border:0;padding:0;background:transparent;color:inherit;cursor:pointer;
+}
+html:has(#credits[open]) {overflow:hidden}
+#credits {
+  width:min(680px,92vw);max-height:80svh;padding:0;overscroll-behavior:contain;
+  background:var(--paper) url("./assets/hero/ink.png");color:var(--ink);
+  border:3px solid;box-shadow:7px 7px var(--scarlet);scroll-padding-top:90px;
+}
+#credits::backdrop {background:#100f12cc}
+#credits header {
+  position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;
+  background:var(--gold) url("./assets/hero/ink.png");border-bottom:3px solid;padding:12px 5%;
+}
+#credits h2 {margin:0;font:400 clamp(32px,5vw,54px)/1 var(--display);text-transform:uppercase}
+#credits button {
+  cursor:pointer;border:none;background:var(--ink);color:var(--gold);
+  width:44px;height:44px;font:700 32px/1 Arial;
+}
+#credits button:hover {background:var(--scarlet);color:white}
+#credits details+details {border-top:2px solid}
+#credits summary {
+  list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  padding:18px 5%;font:400 clamp(19px,3vw,28px)/1.1 var(--display);text-transform:uppercase;
+}
+#credits summary::-webkit-details-marker {display:none}
+#credits summary::after {content:"+";font:700 26px/1 Arial}
+#credits details[open] summary::after {content:"−"}
+#credits details[open] summary,#credits summary:hover {background:var(--ink);color:var(--gold)}
+#credits p {margin:0 5%;padding:14px 0;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+#credits .credit-entry {border-top:1px solid #14131644}
+#credits a {color:inherit;font-weight:700;text-underline-offset:3px}
+#credits a:hover {background:var(--gold)}
+@media(prefers-reduced-motion:no-preference) {
+  #credits[open] {animation:lift .4s var(--out)}
+  .site-footer.seen .footer-type span {
+    animation:lift .86s var(--out) calc(.04s * var(--letter)) backwards,
+      footer-wave 3.8s ease-in-out calc(.65s + .13s * var(--letter)) infinite;
+    transition:scale .32s var(--out),color .25s;
+  }
+  .footer-type span:hover {scale:1.09;color:var(--scarlet)}
+  @keyframes footer-wave {
+    0%,48%,100% {translate:0 0}
+    19% {translate:0 -6%}
+    34% {translate:0 2%}
+  }
 }
